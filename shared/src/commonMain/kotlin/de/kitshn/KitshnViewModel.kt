@@ -349,10 +349,9 @@ class KitshnViewModel(
 
     fun signIn(client: TandoorClient, credentials: TandoorCredentials) {
         session.signIn(client, credentials)
+        favorites.init(client)
 
         navHostController?.navigate("onboarding/welcome")
-
-        favorites.init(client)
     }
 
     /** Replace the active session credentials without re-running onboarding. */
