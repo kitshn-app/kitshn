@@ -515,4 +515,11 @@
     <string name="onboarding_sign_in_mtls_required_dialog_description">Der Server kann ohne Client-Zertifikat nicht erreicht werden. Das bedeutet meistens, dass der Server mTLS oder ein selbstsigniertes Zertifikat nutzt. Wähle eine PKCS12-Datei (.p12) aus, um fortzufahren.</string>
     <string name="onboarding_sign_in_error_client_certificate_required">Ein Client-Zertifikat (mTLS) wird benötigt um den Server zu erreichen.</string>
     <string name="action_select_certificate">Zertifikat wählen</string>
+    <string name="sync_pending_transition">In diesem Bereich gibt es noch nicht synchronisierte Änderungen. Synchronisiere sie, bevor du den Bereich wechselst oder dich abmeldest.</string>
+    <string name="local_edit_invalid_name">Gib einen Namen mit 1 bis 128 Zeichen ein.</string>
+    <string name="local_edit_ambiguous_name">Mehrere Einträge haben diesen Namen. Wähle einen vorhandenen Eintrag aus.</string>
+    <string name="local_edit_invalid_amount">Gib eine Menge im unterstützten Bereich ein.</string>
+    <string name="local_edit_missing_reference">Der ausgewählte Eintrag ist nicht mehr verfügbar.</string>
+    <string name="local_edit_inactive_scope">Öffne den aktiven Bereich, um diese Änderung vorzunehmen.</string>
+    <string name="local_edit_awaiting_sync">Die App prüft, ob eine frühere Änderung übernommen wurde. Versuche es nach der Synchronisierung erneut.</string>
 </resources>

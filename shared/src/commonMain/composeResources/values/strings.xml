@@ -544,4 +544,11 @@
         <item>at least</item>
         <item>up to</item>
     </string-array>
+    <string name="sync_pending_transition">There are unsynchronized changes in this space. Sync them before switching spaces or signing out.</string>
+    <string name="local_edit_invalid_name">Enter a name with 1 to 128 characters.</string>
+    <string name="local_edit_ambiguous_name">Several entries have this name. Choose an existing entry.</string>
+    <string name="local_edit_invalid_amount">Enter an amount within the supported range.</string>
+    <string name="local_edit_missing_reference">The selected item is no longer available.</string>
+    <string name="local_edit_inactive_scope">Open the active space to make this change.</string>
+    <string name="local_edit_awaiting_sync">The app is checking the outcome of an earlier change. Try again after it syncs.</string>
 </resources>

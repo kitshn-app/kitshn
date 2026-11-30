@@ -1,6 +1,7 @@
 package de.kitshn.repo
 
 import co.touchlab.kermit.Logger
+import de.kitshn.sync.MutationQueue
 import de.kitshn.AppDatabase
 import de.kitshn.api.tandoor.TandoorRequestsError
 import de.kitshn.api.tandoor.model.shopping.TandoorShoppingList
@@ -17,6 +18,7 @@ import kotlin.time.Duration.Companion.minutes
 class ShoppingListRepo(
     db: AppDatabase,
     private val session: TandoorSession,
+    private val mutations: MutationQueue,
     private val scope: CoroutineScope,
     periodicInterval: Duration? = null,
 ) : SyncableRepo(
@@ -43,15 +45,20 @@ class ShoppingListRepo(
     }
 
     override suspend fun performFullReconcile(): ReconcileResult? {
-        val client = session.client ?: return null
         return try {
+            val scope = mutations.captureScope() ?: return null
+            val client = session.verifiedClient() ?: return null
             val remote = client.shopping.listAllLists().results
-            dao.upsertAll(remote.map { it.toEntity() })
-            dao.deleteSyncedNotIn(remote.map { it.id })
+            mutations.reconcileScope(scope) { persist(remote) } ?: return null
             ReconcileResult(nextPage = 1)
         } catch (e: TandoorRequestsError) {
             logSyncFailure(e, "reconcile")
             null
         }
+    }
+
+    private suspend fun persist(remote: List<TandoorShoppingList>) {
+        dao.upsertAll(remote.map { it.toEntity() })
+        dao.deleteSyncedNotIn(remote.map { it.id })
     }
 }

@@ -89,6 +89,8 @@ abstract class SyncableRepo(
         itemSyncTimestamps[id] = Clock.System.now().toEpochMilliseconds()
     }
 
+    internal suspend fun <T> pauseSync(block: suspend () -> T): T = mutex.withLock { block() }
+
     internal fun resetLocalState() {
         cachedMeta = null
         itemSyncTimestamps.clear()

@@ -11,6 +11,8 @@ import kotlinx.serialization.json.JsonPrimitive
 import kotlinx.serialization.json.buildJsonObject
 
 class TandoorUnitRoute(client: TandoorClient) : TandoorBaseRoute(client) {
+    internal val mutationRoute = TandoorJsonResourceRoute(client, "/unit/")
+
 
     suspend fun create(name: String): TandoorUnit {
         val data = buildJsonObject { put("name", JsonPrimitive(name)) }

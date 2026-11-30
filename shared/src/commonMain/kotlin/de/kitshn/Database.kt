@@ -5,10 +5,15 @@ import androidx.room.Database
 import androidx.room.RoomDatabase
 import androidx.room.RoomDatabaseConstructor
 import androidx.room.TypeConverters
+import androidx.room.immediateTransaction
+import androidx.room.useWriterConnection
 import androidx.sqlite.SQLiteConnection
 import androidx.sqlite.driver.bundled.BundledSQLiteDriver
 import androidx.sqlite.execSQL
 import de.kitshn.db.Converters
+import de.kitshn.db.DraftMutationDowngrade
+import de.kitshn.db.MutationMigration
+import de.kitshn.db.dao.MutationDao
 import de.kitshn.db.dao.FoodDao
 import de.kitshn.db.dao.RepoMetaDao
 import de.kitshn.db.dao.ShoppingDao
@@ -16,6 +21,8 @@ import de.kitshn.db.dao.ShoppingListDao
 import de.kitshn.db.dao.SupermarketCategoryDao
 import de.kitshn.db.dao.SupermarketDao
 import de.kitshn.db.dao.UnitDao
+import de.kitshn.db.entity.MutationEntity
+import de.kitshn.db.entity.MutationGateEntity
 import de.kitshn.db.entity.FoodEntity
 import de.kitshn.db.entity.FoodPendingDeleteEntity
 import de.kitshn.db.entity.RepoMetaEntity
@@ -46,8 +53,10 @@ import kotlinx.coroutines.IO
         SupermarketEntity::class,
         SupermarketCategoryToSupermarketEntity::class,
         RepoMetaEntity::class,
+        MutationEntity::class,
+        MutationGateEntity::class,
     ],
-    version = 1,
+    version = 2,
     exportSchema = true
 )
 @TypeConverters(Converters::class)
@@ -60,10 +69,20 @@ abstract class AppDatabase: RoomDatabase() {
     abstract fun shoppingListDao(): ShoppingListDao
     abstract fun supermarketDao(): SupermarketDao
     abstract fun repoMetaDao(): RepoMetaDao
+    abstract fun mutationDao(): MutationDao
 
-    // Fallback for platforms where Room does not generate clearAllTables. Prefer wipeAllData
-    // Also make sure the order of foreign restrictions is correct.
-    suspend fun deleteAllData() {
+    suspend fun deleteAllData() = useWriterConnection {
+        it.immediateTransaction {
+            usePrepared("DROP TABLE IF EXISTS legacy_shopping_transaction") { it.step() }
+            usePrepared("DROP TABLE IF EXISTS legacy_shopping_item") { it.step() }
+            clearLocalData()
+        }
+    }
+
+    private suspend fun clearLocalData() {
+        val mutations = mutationDao()
+        mutations.clearMutations()
+        mutations.gate()?.let { mutations.putGate(it.copy(owner = null)) }
         shoppingDao().deleteAllTransactions()
         shoppingDao().deleteAll()
         foodDao().deleteAll()
@@ -86,7 +105,12 @@ expect object AppDatabaseConstructor: RoomDatabaseConstructor<AppDatabase> {
 fun getRoomDatabase(builder: RoomDatabase.Builder<AppDatabase>): AppDatabase {
     return builder
         .setDriver(BundledSQLiteDriver())
+        .addMigrations(MutationMigration, DraftMutationDowngrade)
         .addCallback(object : RoomDatabase.Callback() {
+            override fun onCreate(connection: SQLiteConnection) {
+                connection.execSQL("INSERT INTO mutation_gate (id, enabled, owner) VALUES (1, 1, NULL)")
+            }
+
             override fun onOpen(connection: SQLiteConnection) {
                 // should be on by default but just be sure since we need it
                 connection.execSQL("PRAGMA foreign_keys = ON")

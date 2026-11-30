@@ -211,6 +211,11 @@ kotlin.targets.configureEach {
     }
 }
 
+tasks.named<Test>("jvmTest") {
+    // Desktop repositories initialize platform preferences and a credential store.
+    systemProperty("user.home", temporaryDir.resolve("home").absolutePath)
+}
+
 room {
     schemaDirectory("$projectDir/schemas")
 }

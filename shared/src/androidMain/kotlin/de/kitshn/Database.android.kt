@@ -21,7 +21,7 @@ fun getDatabaseBuilder(context: PlatformContext): RoomDatabase.Builder<AppDataba
     )
 }
 
-actual suspend fun AppDatabase.wipeAllData() = clearAllTables()
+actual suspend fun AppDatabase.wipeAllData() = deleteAllData()
 
 actual fun AppDatabase.closeAndDelete() {
     try { close() } catch (_: Exception) { }

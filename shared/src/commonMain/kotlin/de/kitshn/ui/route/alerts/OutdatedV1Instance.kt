@@ -43,6 +43,7 @@ fun RouteAlertOutdatedV1Instance(
     LaunchedEffect(Unit) { hapticFeedback.performHapticFeedback(HapticFeedbackType.Reject) }
 
     val closeAppHandler = closeAppHandler()
+    de.kitshn.ui.dialog.PendingMutationNotice(p.vm.uiState)
 
     Scaffold(
         topBar = {
@@ -89,8 +90,7 @@ fun RouteAlertOutdatedV1Instance(
 
                 Button(
                     onClick = {
-                        p.vm.signOut()
-                        closeAppHandler()
+                        p.vm.signOut { closeAppHandler() }
                     }
                 ) {
                     Text(text = stringResource(Res.string.action_sign_out))

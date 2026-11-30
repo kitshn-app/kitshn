@@ -1,0 +1,20 @@
+<resources>
+    <string name="mutation_review_title">Review %1$s #%2$d</string>
+    <string name="mutation_review_create">The server may already have this item. Enter its server ID to link it.</string>
+    <string name="mutation_review_missing">The server no longer has this item.</string>
+    <string name="mutation_review_local">On this device</string>
+    <string name="mutation_review_remote">On the server</string>
+    <string name="mutation_review_id">Server ID</string>
+    <string name="mutation_review_link">Link item</string>
+    <string name="mutation_review_link_failed">Could not link this item. Check the ID and connection.</string>
+    <string name="mutation_review_use_remote">Use server version</string>
+    <string name="mutation_review_create_again">Create again</string>
+    <string name="mutation_review_keep">Keep local change</string>
+    <string name="mutation_review_later">Later</string>
+    <string name="mutation_review_collision">This item already has a local copy. Choose which changes to keep where they disagree.</string>
+    <string name="mutation_review_canonical">Existing local copy</string>
+    <string name="mutation_review_keep_canonical">Keep existing changes</string>
+    <string name="mutation_review_open">Review pending sync changes</string>
+    <string name="mutation_review_category">Supermarket category</string>
+    <string name="mutation_review_multiple_owners">More than one local item uses this server ID. Both copies are preserved for review.</string>
+</resources>

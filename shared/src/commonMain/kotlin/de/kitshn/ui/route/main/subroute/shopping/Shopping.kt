@@ -496,7 +496,9 @@ fun RouteMainSubrouteShopping(
                 }
             },
             onChangeCategory = { foodLocalId, category ->
-                p.vm.foodRepo.updateSupermarketCategory(foodLocalId, category)
+                actionRequestState.wrapRequest {
+                    p.vm.foodRepo.updateSupermarketCategory(foodLocalId, category)
+                }
             },
             onClickMealplan = { mealPlan -> mealPlanDetailsDialogState.open(mealPlan) },
             onClickRecipe = { recipe -> recipeLinkDialogState.open(recipe.toOverview()) },

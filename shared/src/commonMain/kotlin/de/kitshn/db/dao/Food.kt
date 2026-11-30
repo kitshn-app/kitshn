@@ -1,138 +1,104 @@
 package de.kitshn.db.dao
 
+import de.kitshn.repo.LocalEditException
+import de.kitshn.repo.LocalEditIssue
 import androidx.room.Dao
 import androidx.room.Insert
-import androidx.room.OnConflictStrategy
 import androidx.room.Query
 import androidx.room.Transaction
 import androidx.room.Update
-import androidx.room.Upsert
 import de.kitshn.db.entity.FoodEntity
-import de.kitshn.db.entity.FoodPendingDeleteEntity
 import de.kitshn.db.entity.FoodWithRelations
+import de.kitshn.db.toNormString
 import kotlinx.coroutines.flow.Flow
 
 @Dao
-interface FoodDao {
-    @Upsert
-    suspend fun upsert(entity: FoodEntity): Long
+abstract class FoodDao {
+    @Query("SELECT id FROM food WHERE remoteId = :remoteId ORDER BY id")
+    abstract suspend fun owners(remoteId: Int): List<Int>
+
+    @Query("UPDATE food SET supermarket_category_id = :canonical WHERE supermarket_category_id = :alias")
+    abstract suspend fun redirectCategory(alias: Int, canonical: Int)
+
+    @Query("UPDATE food SET properties_food_unit_id = :canonical WHERE properties_food_unit_id = :alias")
+    abstract suspend fun redirectUnit(alias: Int, canonical: Int)
+
+    @Query("SELECT EXISTS(SELECT 1 FROM food WHERE supermarket_category_id = :id)")
+    abstract suspend fun usesCategory(id: Int): Boolean
+
+    @Query("SELECT EXISTS(SELECT 1 FROM food WHERE properties_food_unit_id = :id)")
+    abstract suspend fun usesUnit(id: Int): Boolean
+
     @Insert
-    suspend fun insert(entity: FoodEntity): Long
+    abstract suspend fun insert(entity: FoodEntity): Long
 
     @Update
-    suspend fun update(entity: FoodEntity)
+    abstract suspend fun update(entity: FoodEntity)
 
-    @Transaction
-    suspend fun findOrInsert(entity: FoodEntity): Int {
-        entity.remoteId?.let { findByRemoteId(it) }?.let { return it.localId }
-        findByName(entity.name.lowercase())?.let { return it.localId }
-        return insert(entity).toInt()
-    }
+    @Query("SELECT * FROM food WHERE norm_name = :normName OR plural_name = :name COLLATE NOCASE")
+    abstract suspend fun matchingNames(normName: String, name: String): List<FoodEntity>
 
-    // Updates preserving existing values that are `null`
-    @Transaction
-    suspend fun upsertByRemoteId(entity: FoodEntity): Int {
-        val remoteId = requireNotNull(entity.remoteId) {
-            "upsertByRemoteId requires a non-null remoteId"
+    suspend fun findDefinition(name: String): FoodEntity? {
+        val matches = matchingNames(name.toNormString(), name).filter {
+            it.name.equals(name, ignoreCase = true) || it.plural_name.equals(name, ignoreCase = true)
         }
-        val existing = findByRemoteId(remoteId) ?: findStubByName(entity.name.lowercase())
-        return if (existing != null) {
-            update(
-                entity.copy(
-                    localId = existing.localId,
-                    plural_name = entity.plural_name ?: existing.plural_name,
-                    description = entity.description ?: existing.description,
-                    url = entity.url ?: existing.url,
-                    recipe_id = entity.recipe_id ?: existing.recipe_id,
-                    recipe_name = entity.recipe_name ?: existing.recipe_name,
-                    recipe_url = entity.recipe_url ?: existing.recipe_url,
-                    properties_food_amount = entity.properties_food_amount
-                        ?: existing.properties_food_amount,
-                    properties_food_unit_id = entity.properties_food_unit_id
-                        ?: existing.properties_food_unit_id,
-                    fdc_id = entity.fdc_id ?: existing.fdc_id,
-                    full_name = entity.full_name ?: existing.full_name,
-                    supermarket_category_id = entity.supermarket_category_id
-                        ?: existing.supermarket_category_id,
-                    ignore_shopping = entity.ignore_shopping || existing.ignore_shopping,
-                    open_data_slug = entity.open_data_slug ?: existing.open_data_slug,
-                )
-            )
-            existing.localId
-        } else {
-            insert(entity).toInt()
-        }
+        if (matches.size > 1) throw LocalEditException(LocalEditIssue.AMBIGUOUS_NAME)
+        return matches.singleOrNull()
     }
 
     @Query("SELECT * FROM food WHERE id = :localId LIMIT 1")
-    suspend fun findByLocalId(localId: Int): FoodEntity?
+    abstract suspend fun findByLocalId(localId: Int): FoodEntity?
 
-    @Query("SELECT * FROM food WHERE remoteId = :remoteId LIMIT 1")
-    suspend fun findByRemoteId(remoteId: Int): FoodEntity?
+    @Query("SELECT remoteId FROM food WHERE remoteId IS NOT NULL")
+    abstract suspend fun mappedRemoteIds(): List<Int>
 
     // Prefers a synced row over a stub when both exist.
-    @Query("SELECT * FROM food WHERE LOWER(name) = :lowercaseName ORDER BY remoteId IS NULL ASC LIMIT 1")
-    suspend fun findByName(lowercaseName: String): FoodEntity?
-
-    @Query("SELECT * FROM food WHERE remoteId IS NULL AND LOWER(name) = :lowercaseName LIMIT 1")
-    suspend fun findStubByName(lowercaseName: String): FoodEntity?
-
-    @Query("SELECT remoteId FROM food WHERE id = :localId LIMIT 1")
-    suspend fun remoteIdByLocalId(localId: Int): Int?
+    @Query("SELECT * FROM food WHERE norm_name = :normName AND NOT EXISTS (SELECT 1 FROM local_mutation WHERE type = 'FOOD' AND localId = food.id AND operation = 'DELETE') ORDER BY remoteId IS NULL ASC LIMIT 1")
+    protected abstract suspend fun findByNormName(normName: String): FoodEntity?
 
     @Query("SELECT id FROM food WHERE remoteId = :remoteId LIMIT 1")
-    suspend fun localIdByRemoteId(remoteId: Int): Int?
+    abstract suspend fun localIdByRemoteId(remoteId: Int): Int?
 
-    @Query("SELECT remoteId FROM food WHERE LOWER(name) = :lowercaseName ORDER BY remoteId IS NULL ASC LIMIT 1")
-    suspend fun remoteIdByName(lowercaseName: String): Int?
-
-    @Query("SELECT * FROM food WHERE remoteId IS NULL ORDER BY id ASC")
-    suspend fun getPendingCreates(): List<FoodEntity>
+    suspend fun remoteIdByName(name: String): Int? {
+        return findByNormName(name.toNormString())?.remoteId
+    }
 
     @Transaction
     @Query("SELECT * FROM food WHERE id = :localId")
-    suspend fun getWithRelationsByLocalId(localId: Int): FoodWithRelations?
+    abstract suspend fun getWithRelationsByLocalId(localId: Int): FoodWithRelations?
 
     @Transaction
-    @Query("SELECT * FROM food ORDER BY name ASC")
-    fun getAllWithRelations(): Flow<List<FoodWithRelations>>
-
-    @Query("DELETE FROM food WHERE remoteId IS NOT NULL AND remoteId NOT IN (:serverIds)")
-    suspend fun deleteSyncedNotIn(serverIds: List<Int>)
+    @Query("SELECT * FROM food WHERE NOT EXISTS (SELECT 1 FROM local_mutation WHERE type = 'FOOD' AND localId = food.id AND operation = 'DELETE') ORDER BY name ASC")
+    abstract fun getAllWithRelations(): Flow<List<FoodWithRelations>>
 
     @Query("DELETE FROM food WHERE id = :localId")
-    suspend fun deleteByLocalId(localId: Int)
-
-    @Insert(onConflict = OnConflictStrategy.REPLACE)
-    suspend fun insertPendingDelete(tombstone: FoodPendingDeleteEntity)
-
-    @Query("SELECT * FROM food_pending_delete")
-    suspend fun getPendingDeletes(): List<FoodPendingDeleteEntity>
-
-    @Query("SELECT remoteId FROM food_pending_delete")
-    suspend fun getPendingDeleteRemoteIds(): List<Int>
-
-    @Query("DELETE FROM food_pending_delete WHERE remoteId = :remoteId")
-    suspend fun deletePendingDelete(remoteId: Int)
+    abstract suspend fun deleteByLocalId(localId: Int)
 
     @Query("DELETE FROM food")
-    suspend fun deleteAll()
+    abstract suspend fun deleteAll()
 
     @Query("DELETE FROM food_pending_delete")
-    suspend fun deleteAllPendingDeletes()
+    abstract suspend fun deleteAllPendingDeletes()
 
     @Transaction
     @Query("""
         SELECT * FROM food
-        WHERE name LIKE '%' || :query || '%' OR plural_name LIKE '%' || :query || '%'
+        WHERE NOT EXISTS (SELECT 1 FROM local_mutation WHERE type = 'FOOD' AND localId = food.id AND operation = 'DELETE')
+          AND (norm_name LIKE '%' || :normQuery || '%' OR name LIKE '%' || :query || '%' OR plural_name LIKE '%' || :query || '%')
         ORDER BY
             CASE
-                WHEN LOWER(name) = LOWER(:query) THEN 0
-                WHEN LOWER(name) LIKE LOWER(:query) || '%' THEN 1
-                ELSE 2
+                WHEN norm_name = :normQuery THEN 0
+                WHEN norm_name LIKE :normQuery || '%' THEN 1
+                WHEN LOWER(name) = LOWER(:query) THEN 2
+                WHEN LOWER(name) LIKE LOWER(:query) || '%' THEN 3
+                ELSE 4
             END,
             LENGTH(name) ASC
         LIMIT 50
     """)
-    fun searchWithRelations(query: String): Flow<List<FoodWithRelations>>
+    protected abstract fun searchWithRelationsNorm(query: String, normQuery: String): Flow<List<FoodWithRelations>>
+
+    fun searchWithRelations(query: String): Flow<List<FoodWithRelations>> {
+        return searchWithRelationsNorm(query, query.toNormString())
+    }
 }

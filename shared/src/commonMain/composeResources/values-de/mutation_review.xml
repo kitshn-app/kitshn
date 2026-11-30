@@ -1,0 +1,20 @@
+<resources>
+    <string name="mutation_review_title">%1$s Nr. %2$d überprüfen</string>
+    <string name="mutation_review_create">Der Eintrag ist möglicherweise bereits auf dem Server. Gib die Server-ID ein, um ihn zu verknüpfen.</string>
+    <string name="mutation_review_missing">Der Eintrag ist auf dem Server nicht mehr vorhanden.</string>
+    <string name="mutation_review_local">Auf diesem Gerät</string>
+    <string name="mutation_review_remote">Auf dem Server</string>
+    <string name="mutation_review_id">Server-ID</string>
+    <string name="mutation_review_link">Eintrag verknüpfen</string>
+    <string name="mutation_review_link_failed">Verknüpfung fehlgeschlagen. Prüfe die ID und die Verbindung.</string>
+    <string name="mutation_review_use_remote">Serverversion übernehmen</string>
+    <string name="mutation_review_create_again">Erneut erstellen</string>
+    <string name="mutation_review_keep">Lokale Änderung behalten</string>
+    <string name="mutation_review_later">Später</string>
+    <string name="mutation_review_collision">Für diesen Eintrag gibt es bereits eine lokale Kopie. Wähle bei abweichenden Änderungen die zu behaltenden Werte.</string>
+    <string name="mutation_review_canonical">Vorhandene lokale Kopie</string>
+    <string name="mutation_review_keep_canonical">Vorhandene Änderungen behalten</string>
+    <string name="mutation_review_open">Ausstehende Änderungen überprüfen</string>
+    <string name="mutation_review_category">Supermarktkategorie</string>
+    <string name="mutation_review_multiple_owners">Mehrere lokale Einträge verwenden diese Server-ID. Die Einträge bleiben zur Überprüfung erhalten.</string>
+</resources>
