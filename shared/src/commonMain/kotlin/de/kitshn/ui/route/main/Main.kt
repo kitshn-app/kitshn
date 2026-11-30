@@ -75,7 +75,6 @@ enum class AppDestinations(
 
 @Composable
 fun RouteMain(p: RouteParameters) {
-    de.kitshn.ui.dialog.MutationReviewDialog()
     if(p.vm.tandoorClient == null) return
 
     var currentDestination by rememberSaveable { mutableStateOf(AppDestinations.HOME) }

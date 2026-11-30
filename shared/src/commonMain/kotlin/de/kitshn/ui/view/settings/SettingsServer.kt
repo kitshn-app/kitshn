@@ -33,7 +33,6 @@ import androidx.compose.material3.Text
 import androidx.compose.material3.TopAppBarDefaults
 import androidx.compose.material3.rememberTopAppBarState
 import androidx.compose.runtime.Composable
-import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
@@ -76,10 +75,8 @@ import kitshn.shared.generated.resources.settings_section_server_delete_and_mana
 import kitshn.shared.generated.resources.settings_section_server_delete_and_manage_data_dialog_line_3
 import kitshn.shared.generated.resources.settings_section_server_delete_and_manage_data_label
 import kitshn.shared.generated.resources.settings_section_server_label
-import de.kitshn.sync.MutationQueue
-import de.kitshn.ui.dialog.MutationReviewDialog
+import de.kitshn.ui.dialog.LocalMutationReview
 import kitshn.shared.generated.resources.mutation_review_open
-import org.koin.compose.koinInject
 import kotlinx.coroutines.launch
 import org.jetbrains.compose.resources.stringResource
 
@@ -94,10 +91,7 @@ fun ViewSettingsServer(
     val launchWebsiteHandler = launchWebsiteHandler()
     val closeAppHandler = closeAppHandler()
     de.kitshn.ui.dialog.PendingMutationNotice(p.vm.uiState)
-    val mutationQueue = koinInject<MutationQueue>()
-    val mutationIssues by mutationQueue.issues.collectAsState(emptyList())
-    var showMutationReview by remember { mutableStateOf(false) }
-    if (showMutationReview) MutationReviewDialog { showMutationReview = false }
+    val mutationReview = LocalMutationReview.current
 
     val serverVersion = p.vm.tandoorClient?.container?.serverSettings?.version
     val compatibilityState =
@@ -170,8 +164,8 @@ fun ViewSettingsServer(
                     contentPadding = PaddingValues(16.dp),
                     verticalArrangement = Arrangement.spacedBy(ListItemDefaults.SegmentedGap)
                 ) {
-                    if (mutationIssues.isNotEmpty()) item {
-                        androidx.compose.material3.TextButton(onClick = { showMutationReview = true }) {
+                    if (mutationReview.hasIssues) item {
+                        androidx.compose.material3.TextButton(onClick = mutationReview.reopen) {
                             Text(stringResource(Res.string.mutation_review_open))
                         }
                     }
