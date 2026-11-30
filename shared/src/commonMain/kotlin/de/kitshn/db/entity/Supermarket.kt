@@ -13,7 +13,7 @@ import de.kitshn.api.tandoor.model.shopping.TandoorSupermarketCategoryToSupermar
 @Entity(
     tableName = "supermarket",
     indices = [
-        Index(value = ["remoteId"], unique = true)
+        Index(value = ["remoteId"])
     ]
 )
 data class SupermarketEntity(

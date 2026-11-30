@@ -25,7 +25,7 @@ data class TandoorParsedIngredient(
 )
 
 @Serializable
-class TandoorShoppingListEntry(
+data class TandoorShoppingListEntry(
     val id: Int,
     val list_recipe: Long? = null,
     val shopping_lists: List<TandoorShoppingList> = listOf(),
@@ -37,7 +37,8 @@ class TandoorShoppingListEntry(
     var _checked: Boolean,
     val created_by: TandoorShoppingListEntryCreatedBy,
     val created_at: String? = null,
-    val list_recipe_data: TandoorShoppingListEntryListRecipeData? = null
+    val list_recipe_data: TandoorShoppingListEntryListRecipeData? = null,
+    val mealplan_id: Int? = null,
 ) {
     @Transient
     var client: TandoorClient? = null

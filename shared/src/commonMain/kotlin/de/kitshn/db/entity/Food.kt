@@ -10,6 +10,7 @@ import androidx.room.Relation
 import de.kitshn.api.tandoor.model.TandoorFood
 import de.kitshn.api.tandoor.model.TandoorFoodRecipe
 import de.kitshn.api.tandoor.model.shopping.TandoorShoppingListEntryFood
+import de.kitshn.db.toNormString
 
 // Two ids: see [UnitEntity] doc — same convention. `properties_food_unit_id` and
 // `supermarket_category_id` are FKs to the *localId* columns of unit / supermarket_category.
@@ -30,8 +31,8 @@ import de.kitshn.api.tandoor.model.shopping.TandoorShoppingListEntryFood
         ),
     ],
     indices = [
-        Index(value = ["remoteId"], unique = true),
-        Index("name"),
+        Index(value = ["remoteId"]),
+        Index("norm_name"),
         Index("properties_food_unit_id"),
         Index("supermarket_category_id"),
     ],
@@ -41,6 +42,8 @@ data class FoodEntity(
     @PrimaryKey(autoGenerate = true) @ColumnInfo(name = "id") val localId: Int = 0,
     val remoteId: Int? = null,
     val name: String,
+    // necessary because room has no unicode LOWER. use `toNormString`
+    val norm_name: String = name.toNormString(),
     val plural_name: String? = null,
     val description: String? = null,
     val url: String? = null,
@@ -93,20 +96,10 @@ fun FoodWithRelations.toShoppingListEntryFood() =
         supermarket_category = supermarketCategory?.toModel(),
     )
 
-fun TandoorShoppingListEntryFood.toFood() = TandoorFood(
-    id = id,
-    name = name,
-    plural_name = plural_name,
-    supermarket_category = supermarket_category,
-)
-
-fun TandoorFood.toEntity(
-    localId: Int = 0,
-    unitLocalId: Int? = null,
-    categoryLocalId: Int? = null,
-) = FoodEntity(
+/** Relationship IDs have already been translated to local IDs. */
+internal fun TandoorFood.toEntity(localId: Int, remoteId: Int?) = FoodEntity(
     localId = localId,
-    remoteId = id,
+    remoteId = remoteId,
     name = name,
     plural_name = plural_name,
     description = description,
@@ -115,10 +108,10 @@ fun TandoorFood.toEntity(
     recipe_name = recipe?.name,
     recipe_url = recipe?.url,
     properties_food_amount = properties_food_amount,
-    properties_food_unit_id = unitLocalId,
+    properties_food_unit_id = properties_food_unit?.id,
     fdc_id = fdc_id,
     full_name = full_name,
-    supermarket_category_id = categoryLocalId,
+    supermarket_category_id = supermarket_category?.id,
     ignore_shopping = ignore_shopping,
     open_data_slug = open_data_slug,
 )
@@ -127,20 +120,4 @@ fun TandoorFood.toEntity(
 data class FoodPendingDeleteEntity(
     @PrimaryKey val remoteId: Int,
     val name: String,
-)
-
-fun FoodEntity.toMinimalModel() = TandoorFood(
-    id = localId,
-    name = name,
-    plural_name = plural_name,
-    description = description,
-    url = url,
-    recipe = recipe_id?.let { TandoorFoodRecipe(id = it, name = recipe_name ?: "", url = recipe_url) },
-    properties_food_amount = properties_food_amount,
-    properties_food_unit = null,
-    fdc_id = fdc_id,
-    full_name = full_name,
-    supermarket_category = null,
-    ignore_shopping = ignore_shopping,
-    open_data_slug = open_data_slug,
 )

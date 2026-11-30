@@ -12,6 +12,9 @@ import coil3.network.ktor3.KtorNetworkFetcherFactory
 import de.kitshn.SettingsViewModel
 import de.kitshn.api.tandoor.TandoorClient
 import de.kitshn.api.tandoor.TandoorCredentials
+import io.ktor.http.Url
+import kotlinx.coroutines.sync.Mutex
+import kotlinx.coroutines.sync.withLock
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.flow.SharingStarted
 import kotlinx.coroutines.flow.StateFlow
@@ -34,6 +37,54 @@ class TandoorSession(
 ) {
     var client: TandoorClient? by mutableStateOf(null)
 
+    private var authenticated: TandoorClient? = null
+    private var verified: TandoorClient? = null
+    private val verification = Mutex()
+    val connected = networkObserver.isConnected
+    var foreground = true
+
+    val mutationOwner: String?
+        get() {
+            val active = authenticated?.takeIf { it === client } ?: return null
+            val credentials = active.credentials
+            val user = credentials.syncUserId ?: return null
+            val space = credentials.syncSpaceId ?: return null
+            val url = Url(credentials.instanceUrl)
+            return "${url.protocol.name}://${url.host}:${url.port}${url.encodedPath.trimEnd('/')}|$user|$space"
+        }
+
+    /** Only a signed-in client may bind local work. Preview and onboarding clients also use [client]. */
+    suspend fun verifiedClient(force: Boolean = false): TandoorClient? = verification.withLock {
+        val active = authenticated?.takeIf { it === client } ?: return@withLock null
+        if (!connected.value || !foreground) return@withLock null
+        if (!force && verified === active) return@withLock active
+        val user = active.userPreference.fetch().user.id
+        val space = active.space.current().id
+        if (active !== client || active !== authenticated) return@withLock null
+        val credentials = active.credentials
+        if ((credentials.syncUserId != null && credentials.syncUserId != user) ||
+            (credentials.syncSpaceId != null && credentials.syncSpaceId != space)) {
+            verified = null
+            return@withLock null
+        }
+        if (credentials.syncUserId == null || credentials.syncSpaceId == null) {
+            credentials.syncUserId = user
+            credentials.syncSpaceId = space
+            settings.saveTandoorCredentials(credentials)
+        }
+        verified = active
+        active
+    }
+
+    fun invalidateVerification() { verified = null }
+
+    fun switchedSpace(active: TandoorClient, spaceId: Int) {
+        check(client === active && authenticated === active)
+        active.credentials.syncSpaceId = spaceId
+        verified = null
+        settings.saveTandoorCredentials(active.credentials)
+    }
+
     val isSignedIn: Boolean get() = client != null
 
     /**
@@ -55,6 +106,7 @@ class TandoorSession(
     fun hydrate(credentials: TandoorCredentials) {
         if (client == null) {
             val newClient = TandoorClient(credentials)
+            authenticated = newClient
             client = newClient
             updateCoilImageLoader(newClient)
         }
@@ -62,6 +114,7 @@ class TandoorSession(
 
     /** Completed sign-in new client and persist credentials */
     fun signIn(client: TandoorClient, credentials: TandoorCredentials) {
+        authenticated = client
         this.client = client
         settings.saveTandoorCredentials(credentials)
         updateCoilImageLoader(client)
@@ -69,6 +122,7 @@ class TandoorSession(
 
     fun updateCredentials(credentials: TandoorCredentials) {
         val newClient = TandoorClient(credentials)
+        authenticated = newClient
         client = newClient
         settings.saveTandoorCredentials(credentials)
         updateCoilImageLoader(newClient)
@@ -77,6 +131,8 @@ class TandoorSession(
     /** Drop client and wipe persisted credentials */
     @OptIn(DelicateCoilApi::class)
     fun signOut() {
+        authenticated = null
+        verified = null
         client = null
         settings.saveTandoorCredentials(null)
         // setSafe can only be used once and we *need* to clear / replace it here

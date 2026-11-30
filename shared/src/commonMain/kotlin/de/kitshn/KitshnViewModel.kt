@@ -18,6 +18,7 @@ import de.kitshn.repo.SupermarketCategoryRepo
 import de.kitshn.repo.SupermarketRepo
 import de.kitshn.repo.SyncableRepo
 import de.kitshn.repo.UnitRepo
+import de.kitshn.sync.MutationQueue
 import de.kitshn.session.TandoorSession
 import de.kitshn.ui.route.RouteParameters
 import de.kitshn.ui.route.main.clearRememberAlternateNavController
@@ -34,6 +35,7 @@ import kotlinx.coroutines.flow.combine
 import kotlinx.coroutines.flow.drop
 import kotlinx.coroutines.flow.filter
 import kotlinx.coroutines.flow.first
+import kotlinx.coroutines.withContext
 import kotlinx.coroutines.launch
 import kotlin.time.Clock
 import kotlin.time.ExperimentalTime
@@ -54,6 +56,7 @@ class KitshnViewModel(
     val db: AppDatabase,
     val settings: SettingsViewModel,
     private val session: TandoorSession,
+    private val mutations: MutationQueue,
     val unitRepo: UnitRepo,
     val supermarketCategoryRepo: SupermarketCategoryRepo,
     val foodRepo: FoodRepo,
@@ -238,17 +241,50 @@ class KitshnViewModel(
             foodRepo,
         )
 
+    private suspend fun <T> pauseRepositorySync(
+        repos: List<SyncableRepo> = syncableRepos,
+        action: suspend () -> T,
+    ): T {
+        val next = repos.firstOrNull() ?: return action()
+        return next.pauseSync { pauseRepositorySync(repos.drop(1), action) }
+    }
+
     fun resetLocalDatabase() {
         applicationScope.launch {
-            db.wipeAllData()
-            syncableRepos.forEach { it.resetLocalState() }
+            pauseRepositorySync {
+                mutations.transition(requireEmpty = false) {
+                    db.wipeAllData()
+                    syncableRepos.forEach { it.resetLocalState() }
+                }
+            }
             sync()
             reconcile()
         }
     }
 
-    fun deleteLocalDatabase() {
-        db.closeAndDelete()
+    suspend fun switchSpace(spaceId: Int): Boolean = pauseRepositorySync {
+        mutations.transition {
+            val client = session.client ?: return@transition false
+            session.invalidateVerification()
+            client.space.switch(spaceId)
+            db.wipeAllData()
+            syncableRepos.forEach { it.resetLocalState() }
+            session.switchedSpace(client, spaceId)
+            true
+        } ?: false
+    }
+
+    fun deleteLocalDatabase(afterDelete: () -> Unit) {
+        applicationScope.launch {
+            pauseRepositorySync {
+                mutations.transition(requireEmpty = false) {
+                    mutations.stop()
+                    db.wipeAllData()
+                    db.closeAndDelete()
+                }
+            }
+            withContext(Dispatchers.Main) { afterDelete() }
+        }
     }
 
     private var periodicSyncStarted = false
@@ -257,6 +293,26 @@ class KitshnViewModel(
     fun startPeriodicSync() {
         if (periodicSyncStarted) return
         periodicSyncStarted = true
+
+        viewModelScope.launch {
+            snapshotFlow { uiState.isInForeground to session.client }
+                .combine(session.connected) { (active, client), online ->
+                    session.foreground = active
+                    Triple(active, client, online)
+                }.collect { (active, client, online) ->
+                    session.invalidateVerification()
+                    if (active && online && client != null) {
+                        try {
+                            if (session.verifiedClient() != null) {
+                                mutations.wake()
+                                sync()
+                            }
+                        } catch (e: TandoorRequestsError) {
+                            Logger.w { "Mutation sync is waiting for the active account" }
+                        }
+                    }
+                }
+        }
 
         syncableRepos.forEach { repo ->
             val interval = repo.periodicInterval ?: return@forEach
@@ -293,25 +349,34 @@ class KitshnViewModel(
 
     fun signIn(client: TandoorClient, credentials: TandoorCredentials) {
         session.signIn(client, credentials)
+        favorites.init(client)
 
         navHostController?.navigate("onboarding/welcome")
-
-        favorites.init(client)
     }
 
     /** Replace the active session credentials without re-running onboarding. */
     fun updateCredentials(credentials: TandoorCredentials) {
-        session.updateCredentials(credentials)
-    }
-
-    fun signOut() {
-        settings.setOnboardingCompleted(false)
-        session.signOut()
-        // Runs on the application scope so the teardown completes even if the
-        // VM's own scope is cancelled by navigation away from the host screen.
         applicationScope.launch {
-            db.closeAndDelete()
+            pauseRepositorySync {
+                mutations.transition(requireEmpty = false) {
+                    session.updateCredentials(credentials)
+                }
+            }
         }
     }
 
+    fun signOut(onSignedOut: () -> Unit) {
+        applicationScope.launch {
+            val signedOut = pauseRepositorySync {
+                mutations.transition {
+                    db.wipeAllData()
+                    settings.setOnboardingCompleted(false)
+                    session.signOut()
+                    true
+                }
+            }
+            if (signedOut == true) withContext(Dispatchers.Main) { onSignedOut() }
+            else uiState.pendingChangesPreventSignOut = true
+        }
+    }
 }

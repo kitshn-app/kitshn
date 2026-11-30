@@ -30,6 +30,8 @@ class UiStateLink<T> {
 
 class UiStateModel : ViewModel() {
 
+    var pendingChangesPreventSignOut by mutableStateOf(false)
+
     var blockUI by mutableStateOf(false)
 
     var isInForeground by mutableStateOf(true)

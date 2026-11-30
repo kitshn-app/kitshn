@@ -1,5 +1,6 @@
 package de.kitshn.db.entity
 
+import androidx.room.ColumnInfo
 import androidx.room.Embedded
 import androidx.room.Entity
 import androidx.room.ForeignKey
@@ -26,7 +27,7 @@ import de.kitshn.api.tandoor.model.shopping.TandoorShoppingListEntryListRecipeDa
             onDelete = ForeignKey.CASCADE
         )],
     indices = [
-        Index("remoteId", unique = true),
+        Index("remoteId"),
         Index("unit_id"),
         Index("food_id")
     ]
@@ -46,6 +47,7 @@ data class ShoppingItemEntity(
     val list_recipe_data: TandoorShoppingListEntryListRecipeData? = null,
     val meal_plan_id: Int? = null,
     val lastSyncError: String? = null,
+    @ColumnInfo(defaultValue = "1") val inCollection: Boolean = true,
 )
 
 data class ShoppingItemWithRelations(
@@ -69,32 +71,24 @@ fun ShoppingItemWithRelations.toModel(): TandoorShoppingListEntry? {
         _checked = item.checked,
         created_by = item.created_by,
         created_at = item.created_at,
-        list_recipe_data = item.list_recipe_data
+        list_recipe_data = item.list_recipe_data,
+        mealplan_id = item.meal_plan_id,
     )
 }
 
-// Caller must pre-translate the wire-format FK ids (food.id / unit?.id are remoteIds
-// from the server) to *localIds* — typically via foodRepo.localIdByRemoteId(...) and
-// unitRepo.localIdByRemoteId(...). The FK columns reference the local PKs.
-//
-// `localId` must be the existing row's PK when this entity is meant to update an
-// already-present row (resolved via ShoppingDao.localIdByRemoteId / by reusing the
-// offline-stub id). Default 0 lets Room auto-generate for fresh inserts.
-fun TandoorShoppingListEntry.toEntity(
-    foodLocalId: Int,
-    unitLocalId: Int?,
-    localId: Int = 0,
-) = ShoppingItemEntity(
+/** Relationship IDs have already been translated to local IDs. */
+internal fun TandoorShoppingListEntry.toEntity(localId: Int, remoteId: Int?) = ShoppingItemEntity(
     id = localId,
-    remoteId = id,
+    remoteId = remoteId,
     list_recipe = list_recipe,
     shopping_lists = shopping_lists,
-    food_id = foodLocalId,
-    unit_id = unitLocalId,
+    food_id = food.id,
+    unit_id = unit?.id,
     amount = amount,
     order = order,
     checked = checked,
     created_by = created_by,
     created_at = created_at,
     list_recipe_data = list_recipe_data,
+    meal_plan_id = mealplan_id,
 )

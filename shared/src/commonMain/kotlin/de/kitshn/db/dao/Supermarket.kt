@@ -14,6 +14,17 @@ import kotlinx.coroutines.flow.Flow
 
 @Dao
 interface SupermarketDao {
+    @Query("""DELETE FROM supermarket_category_to_supermarket WHERE categoryLocalId = :alias
+        AND supermarketLocalId IN (SELECT supermarketLocalId FROM supermarket_category_to_supermarket
+        WHERE categoryLocalId = :canonical)""")
+    suspend fun removeDuplicateMemberships(alias: Int, canonical: Int)
+
+    @Query("UPDATE supermarket_category_to_supermarket SET categoryLocalId = :canonical WHERE categoryLocalId = :alias")
+    suspend fun redirectCategory(alias: Int, canonical: Int)
+
+    @Query("SELECT EXISTS(SELECT 1 FROM supermarket_category_to_supermarket WHERE categoryLocalId = :id)")
+    suspend fun usesCategory(id: Int): Boolean
+
     @Upsert
     suspend fun upsertSupermarkets(entities: List<SupermarketEntity>)
 

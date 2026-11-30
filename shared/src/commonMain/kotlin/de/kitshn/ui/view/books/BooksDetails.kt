@@ -45,7 +45,6 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.input.nestedscroll.nestedScroll
 import androidx.compose.ui.platform.LocalHapticFeedback
 import androidx.compose.ui.unit.dp
-import co.touchlab.kermit.Logger
 import de.kitshn.api.tandoor.TandoorRequestState
 import de.kitshn.api.tandoor.model.TandoorKeywordOverview
 import de.kitshn.api.tandoor.model.TandoorRecipeBook
@@ -101,16 +100,10 @@ fun ViewBooksDetails(
         rememberRecipeBookEditDialogState(key = "RouteMainSubrouteBooks/details/editDialogState")
 
     val recipes = remember { mutableStateListOf<TandoorRecipeBookEntry>() }
-    LaunchedEffect(book.entries.toList()) {
+    LaunchedEffect(book.entries.toList(), isFavoriteBook) {
         recipes.clear()
         recipes.addAll(book.entries)
-
-        try {
-            val favoritesRecipeBookId = p.vm.favorites.getFavoritesRecipeBookId()
-            if(book.id == favoritesRecipeBookId) recipes.reverse()
-        } catch(e: Error) {
-            Logger.e("BooksDetails.kt", e)
-        }
+        if (isFavoriteBook) recipes.reverse()
     }
 
     val listFilterRecipesRequestState = rememberTandoorRequestState()

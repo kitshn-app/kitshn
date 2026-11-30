@@ -18,6 +18,7 @@ import org.jetbrains.compose.resources.stringResource
 @Composable
 fun SpaceSwitchIconButton(
     client: TandoorClient?,
+    switchSpace: suspend (Int) -> Boolean,
     onRefresh: () -> Unit
 ) {
     var showDialog by rememberSaveable { mutableStateOf(false) }
@@ -30,6 +31,7 @@ fun SpaceSwitchIconButton(
 
     if(showDialog) SpaceSwitchDialog(
         client = client,
+        switchSpace = switchSpace,
         onRefresh = onRefresh,
         onDismiss = {
             showDialog = false

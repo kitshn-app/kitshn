@@ -14,9 +14,10 @@ import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.Shape
 import androidx.compose.ui.unit.dp
+import dev.chrisbanes.haze.HazeInput
 import dev.chrisbanes.haze.HazeState
-import dev.chrisbanes.haze.LocalHazeStyle
-import dev.chrisbanes.haze.hazeEffect
+import dev.chrisbanes.haze.blur.HazeBlurStyle
+import dev.chrisbanes.haze.blur.hazeBlur
 
 @Composable
 fun RecipeCardInfoTag(
@@ -28,12 +29,12 @@ fun RecipeCardInfoTag(
         Modifier
             .padding(4.dp)
             .clip(shape)
-            .hazeEffect(
-                state = hazeState,
-                style = LocalHazeStyle.current.copy(
-                    backgroundColor = Color.White.copy(alpha = 0.5f),
-                    blurRadius = 16.dp
-                )
+            .hazeBlur(
+                input = HazeInput.Backdrop(hazeState),
+                style = HazeBlurStyle {
+                    backgroundColor(Color.White.copy(alpha = 0.5f))
+                    blurRadius(16.dp)
+                }
             ),
         shape = shape,
         color = Color.White.copy(alpha = 0.5f),
