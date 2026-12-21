@@ -451,24 +451,37 @@ fun MealPlanCreationAndEditDialog(
                                 from_date = startDate!!,
                                 to_date = endDate,
                                 meal_type = client.container.mealType[mealTypeId]!!,
-                                addshopping = if(reviewAddToShopping) {
-                                    false
-                                } else {
-                                    addToShopping
-                                }
+                                // server-side addshopping is broken in Tandoor 2.7.10,
+                                // so shopping entries are always added client-side below
+                                addshopping = false
                             )
                         }
 
                         if(mealPlan != null) {
-                            if(addToShopping && reviewAddToShopping && recipeId != null) {
-                                recipeAddToShoppingDialogRecipe = client.recipe.retrieve(recipeId!!)
-                                recipeAddToShoppingDialogMealPlan = mealPlan
+                            if(addToShopping && recipeId != null) {
+                                if(reviewAddToShopping) {
+                                    recipeAddToShoppingDialogRecipe = client.recipe.retrieve(recipeId!!)
+                                    recipeAddToShoppingDialogMealPlan = mealPlan
 
-                                recipeAddToShoppingDialogState.open(
-                                    recipe = recipeAddToShoppingDialogRecipe!!,
-                                    servings = servings!!
-                                )
-                                return@launch
+                                    recipeAddToShoppingDialogState.open(
+                                        recipe = recipeAddToShoppingDialogRecipe!!,
+                                        servings = servings!!
+                                    )
+                                    return@launch
+                                }
+
+                                requestRecipeAddToShoppingState.wrapRequest {
+                                    val recipe = client.recipe.retrieve(recipeId!!)
+                                    recipe.addToShopping(
+                                        entries = recipe.steps
+                                            .flatMap { it.ingredients }
+                                            .filter { it.food != null && !it.food.ignore_shopping },
+                                        servings = servings!!,
+                                        mealplan = mealPlan
+                                    )
+                                }
+
+                                hapticFeedback.handleTandoorRequestState(requestRecipeAddToShoppingState)
                             }
 
                             onRefresh()
@@ -509,8 +522,8 @@ fun MealPlanCreationAndEditDialog(
         onSubmit = { ingredients, mServings ->
             coroutineScope.launch {
                 requestRecipeAddToShoppingState.wrapRequest {
-                    recipeAddToShoppingDialogRecipe?.shopping(
-                        ingredients = ingredients.map { it.id },
+                    recipeAddToShoppingDialogRecipe?.addToShopping(
+                        entries = ingredients,
                         servings = mServings,
                         mealplan = recipeAddToShoppingDialogMealPlan
                     )

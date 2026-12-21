@@ -31,7 +31,6 @@ import kotlinx.serialization.Serializable
 import kotlinx.serialization.Transient
 import kotlinx.serialization.json.JsonArray
 import kotlinx.serialization.json.JsonObject
-import kotlinx.serialization.json.JsonPrimitive
 import kotlinx.serialization.json.buildJsonArray
 import kotlinx.serialization.json.buildJsonObject
 import kotlinx.serialization.json.decodeFromJsonElement
@@ -159,7 +158,8 @@ class TandoorRecipe(
 
     suspend fun addToShopping(
         entries: List<TandoorIngredient>,
-        servings: Double
+        servings: Double,
+        mealplan: TandoorMealPlan? = null
     ) {
         if(client == null) return
 
@@ -167,6 +167,7 @@ class TandoorRecipe(
             val response = client!!.postObject("/shopping-list-recipe/", buildJsonObject {
                 put("recipe", id)
                 put("servings", servings)
+                if(mealplan != null) put("mealplan", mealplan.id)
             })
 
             val id = response["id"]!!.jsonPrimitive.content
@@ -186,30 +187,6 @@ class TandoorRecipe(
                 })
 
                 put("shopping_lists_ids", buildJsonArray {  })
-            })
-        } catch (ex: Exception) {
-            // prevent HTTP 204 had non-zero Content-Length exception
-            if(ex.message?.contains("HTTP 204") == true) return
-            throw ex
-        }
-    }
-
-    suspend fun shopping(
-        ingredients: List<Int>? = null,
-        mealplan: TandoorMealPlan? = null,
-        servings: Double? = null
-    ) {
-        if(client == null) return
-
-        try {
-            client!!.put("/recipe/${id}/shopping/", buildJsonObject {
-                if(ingredients != null) put("ingredients", buildJsonArray {
-                    ingredients.forEach { add(JsonPrimitive(it)) }
-                })
-                if(mealplan != null) put("mealplan", buildJsonObject {
-                    put("id", mealplan.id)
-                })
-                if(servings != null) put("servings", servings)
             })
         } catch (ex: Exception) {
             // prevent HTTP 204 had non-zero Content-Length exception
