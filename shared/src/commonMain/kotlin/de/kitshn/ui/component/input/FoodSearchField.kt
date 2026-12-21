@@ -53,6 +53,7 @@ fun BaseFoodSearchField(
 
     var searchText by rememberSaveable { mutableStateOf("") }
     var fromDropdown by remember { mutableStateOf(false) }
+    var isFocused by remember { mutableStateOf(false) }
 
     val foodList = remember { mutableStateListOf<TandoorFood>() }
 
@@ -63,7 +64,8 @@ fun BaseFoodSearchField(
         foodRepo.search(searchText).collect { results ->
             foodList.clear()
             foodList.addAll(results.take(DROPDOWN_RESULT_LIMIT))
-            if (foodList.isNotEmpty()) isExpanded = true
+            // results can arrive after focus moved on (e.g. once a sync finishes), don't reopen then
+            if (foodList.isNotEmpty() && isFocused) isExpanded = true
         }
     }
 
@@ -76,7 +78,10 @@ fun BaseFoodSearchField(
     ) {
         content(
             modifier.menuAnchor(ExposedDropdownMenuAnchorType.PrimaryEditable, true)
-                .onFocusChanged { if(!it.isFocused) isExpanded = false },
+                .onFocusChanged {
+                    isFocused = it.isFocused
+                    if(!it.isFocused) isExpanded = false
+                },
             value ?: searchText
         ) {
             fromDropdown = false

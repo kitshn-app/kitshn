@@ -51,6 +51,7 @@ fun BaseUnitSearchField(
     var isExpanded by remember { mutableStateOf(false) }
     var searchText by rememberSaveable { mutableStateOf("") }
     var fromDropdown by remember { mutableStateOf(false) }
+    var isFocused by remember { mutableStateOf(false) }
 
     LaunchedEffect(Unit) {
         unitRepo.sync()
@@ -62,8 +63,9 @@ fun BaseUnitSearchField(
         else unitRepo.search(searchText)
     }.collectAsState(emptyList())
 
+    // results can arrive after focus moved on (e.g. once a sync finishes), don't reopen then
     LaunchedEffect(unitList) {
-        if (unitList.isNotEmpty()) isExpanded = true
+        if (unitList.isNotEmpty() && isFocused) isExpanded = true
     }
 
     ExposedDropdownMenuBox(
@@ -73,7 +75,10 @@ fun BaseUnitSearchField(
     ) {
         content(
             modifier.menuAnchor(ExposedDropdownMenuAnchorType.PrimaryEditable, true)
-                .onFocusChanged { if (!it.isFocused) isExpanded = false },
+                .onFocusChanged {
+                    isFocused = it.isFocused
+                    if (!it.isFocused) isExpanded = false
+                },
             value ?: searchText
         ) {
             fromDropdown = false
