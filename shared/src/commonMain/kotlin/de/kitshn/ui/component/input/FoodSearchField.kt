@@ -31,7 +31,8 @@ import de.kitshn.api.tandoor.model.TandoorFood
 import de.kitshn.repo.FoodRepo
 import org.koin.compose.koinInject
 
-private const val DROPDOWN_RESULT_LIMIT = 3
+// kept small so the dropdown doesn't end up behind the keyboard
+internal const val DROPDOWN_RESULT_LIMIT = 3
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable

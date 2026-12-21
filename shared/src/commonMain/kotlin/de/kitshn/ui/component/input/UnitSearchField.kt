@@ -30,6 +30,7 @@ import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.input.VisualTransformation
 import de.kitshn.repo.UnitRepo
 import kotlinx.coroutines.flow.flowOf
+import kotlinx.coroutines.flow.map
 import org.koin.compose.koinInject
 
 @OptIn(ExperimentalMaterial3Api::class)
@@ -60,7 +61,7 @@ fun BaseUnitSearchField(
     // fromDropdown is a key so picking an entry that equals the typed text still clears the list (#432)
     val unitList by remember(searchText, fromDropdown) {
         if (searchText.isBlank() || fromDropdown) flowOf(emptyList())
-        else unitRepo.search(searchText)
+        else unitRepo.search(searchText).map { it.take(DROPDOWN_RESULT_LIMIT) }
     }.collectAsState(emptyList())
 
     // results can arrive after focus moved on (e.g. once a sync finishes), don't reopen then
