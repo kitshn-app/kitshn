@@ -10,9 +10,9 @@ import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.ModalBottomSheet
 import androidx.compose.material3.Slider
+import androidx.compose.material3.SliderState
 import androidx.compose.material3.Text
 import androidx.compose.material3.rememberModalBottomSheetState
-import androidx.compose.material3.rememberSliderState
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.MutableState
 import androidx.compose.runtime.mutableStateOf
@@ -92,11 +92,13 @@ fun LaunchTimerRangeBottomSheet(
                 val initStep = state.value / stepSize
                 val sliderSteps = maxOf(0, toStep - fromStep - 1)
 
-                val sliderState = rememberSliderState(
-                    value = initStep.toFloat(),
-                    steps = sliderSteps,
-                    valueRange = fromStep.toFloat()..toStep.toFloat(),
-                )
+                val sliderState = remember(initStep, sliderSteps, fromStep, toStep) {
+                    SliderState(
+                        value = initStep.toFloat(),
+                        steps = sliderSteps,
+                        trackRange = fromStep.toFloat()..toStep.toFloat(),
+                    )
+                }
 
                 AnimatedContent(
                     targetState = sliderState.value.roundToInt() * stepSize
@@ -108,7 +110,10 @@ fun LaunchTimerRangeBottomSheet(
                     )
                 }
 
-                Slider(state = sliderState)
+                Slider(
+                    state = sliderState,
+                    onValueChange = { sliderState.value = it }
+                )
 
                 Button(
                     modifier = Modifier.fillMaxWidth(),

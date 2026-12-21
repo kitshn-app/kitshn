@@ -19,7 +19,9 @@ dependencies {
 
 android {
     namespace = "de.kitshn"
-    compileSdk = 37
+    compileSdk {
+        version = release(37) { minorApiLevel = 1 }
+    }
 
     defaultConfig {
         minSdk = 24

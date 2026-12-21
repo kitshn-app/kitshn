@@ -7,7 +7,8 @@ import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.ExposedDropdownMenuBox
 import androidx.compose.material3.ExposedDropdownMenuBoxScope
 import androidx.compose.material3.LocalTextStyle
-import androidx.compose.material3.MenuAnchorType
+import androidx.compose.material3.ExposedDropdownMenu
+import androidx.compose.material3.ExposedDropdownMenuAnchorType
 import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.OutlinedTextFieldDefaults
 import androidx.compose.material3.Text
@@ -129,7 +130,7 @@ fun OutlinedUserSearchField(
 ) { v, vc ->
     OutlinedTextField(
         value = v,
-        modifier = modifier.menuAnchor(MenuAnchorType.PrimaryEditable, true),
+        modifier = modifier.menuAnchor(ExposedDropdownMenuAnchorType.PrimaryEditable, true),
         enabled = true,
         readOnly = false,
         singleLine = true,
@@ -179,7 +180,7 @@ fun UserSearchField(
 ) { v, vc ->
     TextField(
         value = v,
-        modifier = modifier.menuAnchor(MenuAnchorType.PrimaryEditable, true),
+        modifier = modifier.menuAnchor(ExposedDropdownMenuAnchorType.PrimaryEditable, true),
         enabled = true,
         readOnly = false,
         singleLine = true,
