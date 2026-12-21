@@ -5,6 +5,7 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.ui.Modifier
+import androidx.navigation.compose.DefaultNavTransitions
 import androidx.navigation.compose.NavHost
 import androidx.navigation.compose.composable
 import androidx.navigation.compose.currentBackStackEntryAsState
@@ -13,6 +14,8 @@ import de.kitshn.KitshnViewModel
 import de.kitshn.saveBreadcrumb
 import de.kitshn.ui.IOSBackGestureHandler
 import de.kitshn.ui.route.RouteParameters
+import de.kitshn.ui.route.predictivePopEnterTransition
+import de.kitshn.ui.route.predictivePopExitTransition
 import de.kitshn.ui.route.routes
 
 @Composable
@@ -31,7 +34,9 @@ fun PrimaryNavigation(
     NavHost(
         modifier = Modifier.fillMaxSize(),
         navController = controller,
-        startDestination = "main"
+        startDestination = "main",
+        predictivePopEnterTransition = routes.predictivePopEnterTransition(DefaultNavTransitions.enterTransition),
+        predictivePopExitTransition = routes.predictivePopExitTransition(DefaultNavTransitions.exitTransition)
     ) {
         routes.forEach { route ->
             composable(

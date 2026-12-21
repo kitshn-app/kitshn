@@ -8,6 +8,8 @@ import androidx.navigation.compose.NavHost
 import androidx.navigation.compose.composable
 import de.kitshn.KitshnViewModel
 import de.kitshn.ui.route.RouteParameters
+import de.kitshn.ui.route.predictivePopEnterTransition
+import de.kitshn.ui.route.predictivePopExitTransition
 
 @Composable
 fun MainSubrouteNavigation(
@@ -20,7 +22,9 @@ fun MainSubrouteNavigation(
         navController = controller,
         startDestination = "home",
         enterTransition = { fadeIn() },
-        exitTransition = { fadeOut() }
+        exitTransition = { fadeOut() },
+        predictivePopEnterTransition = mainSubroutes.predictivePopEnterTransition { fadeIn() },
+        predictivePopExitTransition = mainSubroutes.predictivePopExitTransition { fadeOut() }
     ) {
         mainSubroutes.forEach { route ->
             composable(

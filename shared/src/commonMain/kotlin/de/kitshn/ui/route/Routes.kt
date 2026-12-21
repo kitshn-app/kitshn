@@ -138,3 +138,24 @@ enum class Animation(
     ),
     NONE
 }
+/**
+ * Navigation 2.10 no longer uses the pop transitions for predictive back gestures and instead
+ * falls back to a default scale-out that abruptly disappears on commit. Resolve the predictive
+ * transitions from each route's own pop transitions so the gesture matches the regular back
+ * animation (like it did in Navigation 2.9).
+ */
+fun List<Route>.predictivePopEnterTransition(
+    fallback: AnimatedContentTransitionScope<NavBackStackEntry>.() -> EnterTransition
+): AnimatedContentTransitionScope<NavBackStackEntry>.(Int) -> EnterTransition = {
+    val route = targetState.destination.route
+    firstOrNull { it.route == route }?.animation?.popEnterTransition?.invoke(this)
+        ?: fallback(this)
+}
+
+fun List<Route>.predictivePopExitTransition(
+    fallback: AnimatedContentTransitionScope<NavBackStackEntry>.() -> ExitTransition
+): AnimatedContentTransitionScope<NavBackStackEntry>.(Int) -> ExitTransition = {
+    val route = initialState.destination.route
+    firstOrNull { it.route == route }?.animation?.popExitTransition?.invoke(this)
+        ?: fallback(this)
+}
