@@ -1,0 +1,40 @@
+# Throwaway Tandoor instance for Taste (Tandoor compatibility tests).
+# Version is selected with TANDOOR_VERSION (any vabene1111/recipes tag), e.g.
+#   TANDOOR_VERSION=2.6.15 docker compose up -d
+# Postgres runs on tmpfs, so every `down` starts from a clean slate.
+
+name: kitshn-taste
+
+services:
+  db:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_USER: tandoor
+      POSTGRES_PASSWORD: tandoor
+      POSTGRES_DB: tandoor
+    tmpfs:
+      - /var/lib/postgresql/data
+    healthcheck:
+      test: [ "CMD-SHELL", "pg_isready -U tandoor" ]
+      interval: 2s
+      timeout: 2s
+      retries: 30
+
+  tandoor:
+    image: vabene1111/recipes:${TANDOOR_VERSION:-latest}
+    environment:
+      SECRET_KEY: taste-only-not-secret
+      DB_ENGINE: django.db.backends.postgresql
+      POSTGRES_HOST: db
+      POSTGRES_PORT: 5432
+      POSTGRES_USER: tandoor
+      POSTGRES_PASSWORD: tandoor
+      POSTGRES_DB: tandoor
+      ALLOWED_HOSTS: '*'
+      DEBUG: 0
+      GUNICORN_MEDIA: 1
+    ports:
+      - "${TASTE_PORT:-8090}:80"
+    depends_on:
+      db:
+        condition: service_healthy

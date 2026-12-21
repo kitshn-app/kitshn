@@ -5,12 +5,22 @@ import coil3.request.ImageRequest
 import coil3.request.crossfade
 import de.kitshn.api.tandoor.TandoorClient
 import de.kitshn.api.tandoor.model.TandoorKeywordOverview
-import de.kitshn.api.tandoor.route.TandoorUser
 import de.kitshn.json
 import kotlinx.serialization.Serializable
 import kotlinx.serialization.Transient
 import kotlinx.serialization.json.JsonObject
 import kotlinx.serialization.json.decodeFromJsonElement
+
+/**
+ * Author of a recipe. Only [display_name] is guaranteed: recipes opened through a
+ * public share link (no account) only expose the display name since Tandoor 2.7.
+ */
+@Serializable
+data class TandoorRecipeCreatedBy(
+    val id: Int? = null,
+    val username: String? = null,
+    val display_name: String = ""
+)
 
 @Serializable
 class TandoorRecipeOverview(
@@ -24,7 +34,7 @@ class TandoorRecipeOverview(
     val keywords: List<TandoorKeywordOverview>,
     val working_time: Int,
     val waiting_time: Int,
-    val created_by: TandoorUser? = null,
+    val created_by: TandoorRecipeCreatedBy? = null,
     val created_at: String,
     val updated_at: String,
     val internal: Boolean,

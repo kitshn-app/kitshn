@@ -1,0 +1,141 @@
+name: Taste · Tandoor compatibility
+
+# Runs kitshn's API client against real Tandoor servers to catch breaking
+# changes in new Tandoor releases. See e2e/taste/README.md.
+
+on:
+  schedule:
+    - cron: '0 3 * * *' # nightly, picks up new Tandoor releases via "latest"
+  push:
+    branches: [ main ]
+    paths:
+      - 'shared/src/commonMain/kotlin/de/kitshn/api/**'
+      - 'shared/src/jvmTest/kotlin/de/kitshn/taste/**'
+      - 'e2e/taste/**'
+      - '.github/workflows/taste.yml'
+  pull_request:
+    paths:
+      - 'shared/src/commonMain/kotlin/de/kitshn/api/**'
+      - 'shared/src/jvmTest/kotlin/de/kitshn/taste/**'
+      - 'e2e/taste/**'
+      - '.github/workflows/taste.yml'
+  workflow_dispatch:
+    inputs:
+      tandoor_version:
+        description: 'Only test this Tandoor image tag (e.g. 2.7.11, develop). Empty = full matrix.'
+        required: false
+        default: ''
+
+concurrency:
+  group: taste-${{ github.ref }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+
+jobs:
+  matrix:
+    name: "Select Tandoor versions"
+    runs-on: ubuntu-latest
+    outputs:
+      versions: ${{ steps.select.outputs.versions }}
+    steps:
+      - id: select
+        env:
+          ONLY: ${{ inputs.tandoor_version }}
+        run: |
+          if [[ -n "$ONLY" ]]; then
+            echo "versions=[{\"tandoor\":\"$ONLY\",\"experimental\":false}]" >> "$GITHUB_OUTPUT"
+          else
+            # Oldest supported release without known server bugs, newest patch of
+            # each recent minor, the current release and Tandoor's development
+            # branch (early warning, allowed to fail).
+            # 2.4.0–2.5.0 are left out: Tandoor itself returns 500 when a shopping
+            # entry creates a new food (fixed upstream in 2.5.1).
+            versions='[
+              {"tandoor":"2.5.1",   "experimental":false},
+              {"tandoor":"2.6",     "experimental":false},
+              {"tandoor":"latest",  "experimental":false},
+              {"tandoor":"develop", "experimental":true}
+            ]'
+            echo "versions=$(echo "$versions" | jq -c .)" >> "$GITHUB_OUTPUT"
+          fi
+
+  taste:
+    name: "Tandoor ${{ matrix.tandoor }}"
+    needs: matrix
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    continue-on-error: ${{ matrix.experimental }}
+    strategy:
+      fail-fast: false
+      matrix:
+        include: ${{ fromJSON(needs.matrix.outputs.versions) }}
+    steps:
+      - uses: actions/checkout@v7
+
+      - name: Set up JDK 21
+        uses: actions/setup-java@v6
+        with:
+          java-version: '21'
+          distribution: 'temurin'
+
+      - name: Set up Gradle
+        uses: gradle/actions/setup-gradle@v6
+        with:
+          cache-read-only: ${{ github.ref != 'refs/heads/main' }}
+
+      # compile while Tandoor boots, so the two overlap
+      - name: Compile tests
+        run: ./gradlew :shared:jvmTestClasses
+
+      - name: Start Tandoor ${{ matrix.tandoor }}
+        id: tandoor
+        run: e2e/taste/up.sh "${{ matrix.tandoor }}"
+
+      - name: Run Taste
+        run: ./gradlew :shared:taste
+
+      - name: Summary
+        if: always()
+        run: python3 e2e/taste/summary.py "${{ steps.tandoor.outputs.version || matrix.tandoor }}" >> "$GITHUB_STEP_SUMMARY"
+
+      - name: Collect Tandoor logs
+        if: failure()
+        run: docker compose -f e2e/taste/docker-compose.yml logs --no-color tandoor > tandoor.log 2>&1 || true
+
+      - name: Upload reports
+        if: failure()
+        uses: actions/upload-artifact@v7
+        with:
+          name: taste-${{ matrix.tandoor }}
+          path: |
+            shared/build/reports/tests/taste/
+            shared/build/test-results/taste/
+            tandoor.log
+          retention-days: 14
+
+  report:
+    name: "Report nightly failure"
+    needs: taste
+    if: failure() && github.event_name == 'schedule'
+    runs-on: ubuntu-latest
+    permissions:
+      issues: write
+    steps:
+      - name: Open or update issue
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+          RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+        run: |
+          gh label create taste --color D93F0B --description "Tandoor compatibility (Taste)" --force
+          existing=$(gh issue list --label taste --state open --json number --jq '.[0].number')
+          body="The nightly Taste run (Tandoor compatibility tests) failed against at least one Tandoor version: $RUN_URL
+
+          The run summary lists the failing tests and the exact field/endpoint that changed."
+          if [[ -n "$existing" ]]; then
+            gh issue comment "$existing" --body "Still failing: $RUN_URL"
+          else
+            gh issue create --label taste --title "Taste: Tandoor compatibility broken" --body "$body"
+          fi

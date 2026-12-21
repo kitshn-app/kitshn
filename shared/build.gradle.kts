@@ -200,6 +200,35 @@ kotlin {
     }
 }
 
+// Taste — Tandoor compatibility tests: run kitshn's API client against a real Tandoor
+// instance (see e2e/taste). They need a running server, so they are kept out
+// of the regular jvmTest run and only executed by `taste`.
+val tasteClasses = "de/kitshn/taste/**"
+
+tasks.named<Test>("jvmTest") {
+    exclude(tasteClasses)
+}
+
+tasks.register<Test>("taste") {
+    group = "verification"
+    description = "Taste: runs the Tandoor compatibility tests against a Tandoor server (TASTE_URL, default http://localhost:8090)."
+
+    val jvmTest = tasks.named<Test>("jvmTest")
+    testClassesDirs = jvmTest.get().testClassesDirs
+    classpath = jvmTest.get().classpath
+    dependsOn("jvmTestClasses")
+
+    include(tasteClasses)
+    environment("TASTE_URL", System.getenv("TASTE_URL") ?: "http://localhost:8090")
+
+    // results depend on the server, not on the inputs Gradle can see
+    outputs.upToDateWhen { false }
+    testLogging {
+        events("passed", "failed", "skipped")
+        exceptionFormat = org.gradle.api.tasks.testing.logging.TestExceptionFormat.FULL
+    }
+}
+
 // Library/license list shown in Settings → About. Generated on every build (not committed)
 // and fed into the compose resources as files/aboutlibraries.json for all targets.
 val aboutLibrariesDir = layout.buildDirectory.dir("generated/aboutLibrariesResources")

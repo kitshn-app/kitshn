@@ -15,15 +15,18 @@ class TandoorServerVersionCompatibilityTest {
     @Test
     fun knownVersionsUseTheMatrix() {
         assertEquals(INCOMPATIBLE, stateOf("2.0.0"))
+        assertEquals(MIXED_COMPATIBILITY, stateOf("2.4.0"))
         assertEquals(FULL_COMPATIBILITY, stateOf("2.5.2"))
         assertEquals(MIXED_COMPATIBILITY, stateOf("2.6.4"))
+        assertEquals(FULL_COMPATIBILITY, stateOf("2.7.11"))
     }
 
     @Test
     fun unknownPatchFallsBackToClosestLowerPatch() {
-        assertEquals(FULL_COMPATIBILITY, stateOf("2.4.9"))
+        assertEquals(MIXED_COMPATIBILITY, stateOf("2.4.9"))
         assertEquals(FULL_COMPATIBILITY, stateOf("2.5.7"))
         assertEquals(MIXED_COMPATIBILITY, stateOf("2.6.15"))
+        assertEquals(FULL_COMPATIBILITY, stateOf("2.7.12"))
     }
 
     @Test

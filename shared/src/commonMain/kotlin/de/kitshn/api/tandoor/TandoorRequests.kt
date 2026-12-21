@@ -33,7 +33,7 @@ class TandoorRequestsError(
                 throwable?.message
                     ?: (response?.request?.url.toString() + " | " + response?.request?.method.toString() + " | " + response?.status.toString())
                 )
-                + additionalText + throwable?.stackTraceToString())
+                + additionalText + throwable?.stackTraceToString().orEmpty())
 
     /** Server answered with 4xx/5xx — reachable, but refused. */
     val isServerRefused: Boolean get() = response != null

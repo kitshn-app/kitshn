@@ -706,12 +706,23 @@ fun ViewRecipeDetails(
                                 .fillMaxWidth(),
                             contentAlignment = Alignment.Center
                         ) {
+                            // shared recipes (no account) only expose the author's name, not their id
+                            val author = recipeOverview.created_by?.let { createdBy ->
+                                createdBy.id?.let { id ->
+                                    TandoorUser(
+                                        id = id,
+                                        username = createdBy.username.orEmpty(),
+                                        display_name = createdBy.display_name
+                                    )
+                                }
+                            }
+
                             Text(
                                 modifier = Modifier.run {
-                                    when(recipeOverview.created_by) {
+                                    when(author) {
                                         null -> this
                                         else -> clip(RoundedCornerShape(4.dp)).clickable {
-                                            onClickUser(recipeOverview.created_by)
+                                            onClickUser(author)
                                         }
                                     }
                                 },

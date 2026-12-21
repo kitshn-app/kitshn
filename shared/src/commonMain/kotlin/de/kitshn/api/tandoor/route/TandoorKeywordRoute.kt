@@ -59,7 +59,7 @@ class TandoorKeywordRoute(client: TandoorClient) : TandoorBaseRoute(client) {
         updatedAt: String? = null,
         onPageReceived: (suspend (List<TandoorKeyword>) -> Boolean)? = null,
         ): TandoorPagedResponse<TandoorKeyword> = listAllPages<TandoorKeyword>(
-        path = "food/",
+        path = "keyword/",
         pageSize = 200,
         extraParams = listOf("updated_at" to updatedAt),
     ) { page ->
