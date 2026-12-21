@@ -159,3 +159,5 @@ actual val Throwable.isTlsException: Boolean
         val name = it::class.simpleName.orEmpty()
         name.contains("SSL") || name.contains("TLS")
     }
+
+actual val RegexCommentsOption: RegexOption = RegexOption.COMMENTS

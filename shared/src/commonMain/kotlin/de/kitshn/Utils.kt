@@ -496,3 +496,9 @@ fun String.extractUrl(delimiters: String = " ") = this
     .firstOrNull { it.startsWith("http://") || it.startsWith("https://") }
 
 expect val Throwable.isTlsException: Boolean
+
+/**
+ * [RegexOption.COMMENTS] exists on every kitshn target (JVM, Android, Native)
+ * but not in the common stdlib, so it is provided per platform.
+ */
+expect val RegexCommentsOption: RegexOption

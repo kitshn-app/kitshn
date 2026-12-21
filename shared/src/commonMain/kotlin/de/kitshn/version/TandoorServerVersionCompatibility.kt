@@ -118,18 +118,17 @@ enum class TandoorServerVersionCompatibility(
                 try { return parseVersion("$major.$minor.$p").state } catch (_: NullPointerException) {}
             }
 
-            // walk down minor and if found anything return at least MIXED or the more severe state
+            // walk down minor (using its highest known patch) and if found anything return at least MIXED or the more severe state
             for (m in (minor - 1) downTo 0) {
-                for (p in (patch - 1) downTo 0){
-                    try {
-                        val state = parseVersion("$major.$m.$p").state
+                val state = entries
+                    .filter { it.version.startsWith("$major.$m.") }
+                    .maxByOrNull { it.version.substringAfterLast(".").toInt() }
+                    ?.state ?: continue
 
-                        return if (state == TandoorServerVersionCompatibilityState.FULL_COMPATIBILITY) {
-                            TandoorServerVersionCompatibilityState.MIXED_COMPATIBILITY
-                        } else {
-                            state
-                        }
-                    } catch (_: NullPointerException) {}
+                return if (state == TandoorServerVersionCompatibilityState.FULL_COMPATIBILITY) {
+                    TandoorServerVersionCompatibilityState.MIXED_COMPATIBILITY
+                } else {
+                    state
                 }
             }
 

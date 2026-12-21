@@ -194,3 +194,5 @@ actual val Throwable.isTlsException: Boolean
         generateSequence(this) { it.cause }.any {
             it is javax.net.ssl.SSLException || it is java.security.cert.CertificateException
         }
+
+actual val RegexCommentsOption: RegexOption = RegexOption.COMMENTS

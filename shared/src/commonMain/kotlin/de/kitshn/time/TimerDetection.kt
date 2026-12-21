@@ -1,5 +1,7 @@
 package de.kitshn.time
 
+import de.kitshn.RegexCommentsOption
+
 data class TimerDetectionDefs(
     val hourDefs: Set<String>,
     val andDefs: Set<String>,
@@ -70,7 +72,7 @@ fun detectTimers(markdown: String, defs: TimerDetectionDefs): String {
         | # Seconds only: "45s" / "30 Sekündchen"
         (?<secondsOnly>$number)\s*(?:$seconds)(?!\w)
         """,
-        setOf(RegexOption.IGNORE_CASE, RegexOption.COMMENTS)
+        setOf(RegexOption.IGNORE_CASE, RegexCommentsOption)
     )
 
     return markdown.replace(pattern) { m ->
