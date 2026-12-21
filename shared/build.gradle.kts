@@ -1,5 +1,7 @@
 import com.android.build.gradle.internal.tasks.CompileArtProfileTask
+import com.mikepenz.aboutlibraries.plugin.AboutLibrariesTask
 import java.util.Properties
+import java.util.regex.Pattern
 
 plugins {
     alias(libs.plugins.multiplatform)
@@ -196,8 +198,41 @@ kotlin {
     }
 }
 
+// Library/license list shown in Settings → About. Generated on every build (not committed)
+// and fed into the compose resources as files/aboutlibraries.json for all targets.
+val aboutLibrariesDir = layout.buildDirectory.dir("generated/aboutLibrariesResources")
+
 aboutLibraries {
-    export.excludeFields.add("generated")
+    // never fetch licenses from the network, so (F-Droid) builds stay offline and deterministic
+    offlineMode = true
+
+    export {
+        excludeFields.add("generated")
+    }
+
+    library {
+        // resolved for the build machine's OS via compose.desktop.currentOs; excluded so the
+        // generated list is identical on Linux, macOS and Windows (reproducible builds)
+        exclusionPatterns.addAll(
+            Pattern.compile("org\\.jetbrains\\.compose\\.desktop:desktop-jvm-.*"),
+            Pattern.compile("org\\.jetbrains\\.skiko:skiko-awt-runtime-.*"),
+        )
+    }
+}
+
+val exportLibraryDefinitions = tasks.named<AboutLibrariesTask>("exportLibraryDefinitions") {
+    configureOutputFile(aboutLibrariesDir.map { it.file("files/aboutlibraries.json") })
+}
+
+compose.resources {
+    // customDirectory replaces a source set's default resource dir, so the generated file is
+    // attached to the platform source sets (which have no own composeResources) instead of commonMain
+    listOf("mobileMain", "jvmMain").forEach { sourceSet ->
+        customDirectory(
+            sourceSetName = sourceSet,
+            directoryProvider = exportLibraryDefinitions.map { aboutLibrariesDir.get() }
+        )
+    }
 }
 
 dependencies {
