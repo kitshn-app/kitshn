@@ -225,7 +225,6 @@ fun HomeDynamicLayout(
                     SettingsListItem(
                         modifier = Modifier.padding(16.dp),
                         label = { Text(text = stringResource(Res.string.action_show_all_recipes)) },
-                        description = { },
                         icon = Icons.AutoMirrored.Rounded.List,
                         contentDescription = "",
                         alternativeColors = supportsMultiplePanes,

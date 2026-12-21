@@ -33,7 +33,8 @@ fun ListItemPositionNeedsPadding(position: SettingsListItemPosition): Boolean {
 fun SettingsListItem(
     modifier: Modifier = Modifier,
     position: SettingsListItemPosition = SettingsListItemPosition.SINGULAR,
-    overlineContent: @Composable () -> Unit = { },
+    // null when unused: an empty slot still counts as a line for the list item's height
+    overlineContent: (@Composable () -> Unit)? = null,
     label: @Composable () -> Unit,
     description: @Composable (() -> Unit)? = null,
     icon: ImageVector? = null,
