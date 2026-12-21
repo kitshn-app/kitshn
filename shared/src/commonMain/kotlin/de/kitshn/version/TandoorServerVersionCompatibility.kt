@@ -103,8 +103,9 @@ enum class TandoorServerVersionCompatibility(
             // versions precedence:
             // 1. Version found in version matrix -> use that
             // 2. walk patch to 0 -> if found something use that
-            // 3. walk minor to 0 (including patches) -> at least MIXED_COMPATIBILITY or worse
-            // else Unknown
+            //    (patch releases rarely change the API)
+            // else Unknown: a new minor release hasn't been checked yet (see e2e/taste),
+            // so no compatibility is assumed from older minors
 
             val parts = version.split(".").map { it.toIntOrNull() ?: return TandoorServerVersionCompatibilityState.UNKNOWN }
             if (parts.size != 3) return TandoorServerVersionCompatibilityState.UNKNOWN
@@ -116,20 +117,6 @@ enum class TandoorServerVersionCompatibility(
             // walk down bugfix and use that
             for (p in (patch - 1) downTo 0){
                 try { return parseVersion("$major.$minor.$p").state } catch (_: NullPointerException) {}
-            }
-
-            // walk down minor (using its highest known patch) and if found anything return at least MIXED or the more severe state
-            for (m in (minor - 1) downTo 0) {
-                val state = entries
-                    .filter { it.version.startsWith("$major.$m.") }
-                    .maxByOrNull { it.version.substringAfterLast(".").toInt() }
-                    ?.state ?: continue
-
-                return if (state == TandoorServerVersionCompatibilityState.FULL_COMPATIBILITY) {
-                    TandoorServerVersionCompatibilityState.MIXED_COMPATIBILITY
-                } else {
-                    state
-                }
             }
 
             return TandoorServerVersionCompatibilityState.UNKNOWN

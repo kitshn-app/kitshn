@@ -27,11 +27,11 @@ class TandoorServerVersionCompatibilityTest {
     }
 
     @Test
-    fun unknownMinorFallsBackToPreviousMinor() {
-        // independent of the patch number of the unknown version
-        assertEquals(MIXED_COMPATIBILITY, stateOf("2.7.0"))
-        assertEquals(MIXED_COMPATIBILITY, stateOf("2.7.1"))
-        assertEquals(MIXED_COMPATIBILITY, stateOf("2.7.12"))
+    fun unknownMinorIsUnknown() {
+        // a new minor release hasn't been checked yet; nothing is assumed from the previous minor
+        assertEquals(UNKNOWN, stateOf("2.8.0"))
+        assertEquals(UNKNOWN, stateOf("2.8.1"))
+        assertEquals(UNKNOWN, stateOf("2.8.15"))
     }
 
     @Test
