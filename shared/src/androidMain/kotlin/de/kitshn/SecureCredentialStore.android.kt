@@ -8,6 +8,7 @@ import de.kitshn.api.tandoor.TandoorCredentials
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.MutableStateFlow
 import org.koin.mp.KoinPlatform.getKoin
+import javax.crypto.AEADBadTagException
 
 private const val PREFS_FILE = CREDENTIALS_STORE_NAME
 private const val KEY_CREDENTIALS = "credentials"
@@ -44,12 +45,22 @@ actual class SecureCredentialStore actual constructor() {
 
     actual fun getCredentials(): Flow<TandoorCredentials?> = credentialsFlow
 
+    @Synchronized
     actual fun saveCredentials(credentials: TandoorCredentials?) {
-        if(credentials == null) {
-            prefs.edit().remove(KEY_CREDENTIALS).apply()
-        } else {
-            prefs.edit().putString(KEY_CREDENTIALS, json.encodeToString(credentials)).apply()
+        val writablePrefs = try {
+            prefs
+        } catch (error: AEADBadTagException) {
+            // A restored keyset may belong to a different Android Keystore key.
+            if (!getKoin().get<Context>().deleteSharedPreferences(PREFS_FILE)) throw error
+            prefs
         }
+        val edit = writablePrefs.edit()
+        if (credentials == null) {
+            edit.remove(KEY_CREDENTIALS)
+        } else {
+            edit.putString(KEY_CREDENTIALS, json.encodeToString(credentials))
+        }
+        edit.apply()
         credentialsFlow.value = credentials
     }
 }

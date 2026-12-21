@@ -256,6 +256,7 @@ fun RouteShoppingMode(
             client = it,
             showFractionalValues = ingredientsShowFractionalValues.value,
             state = shoppingListEntryDetailsBottomSheetState,
+            currentEntries = vm.entries,
             isOffline = !p.vm.isOnline.collectAsState().value,
             onCheck = { entries ->
                 val allChecked = entries.all { it.checked }
@@ -280,16 +281,14 @@ fun RouteShoppingMode(
             onChangeAmount = { entry, amount ->
                 coroutineScope.launch {
                     actionRequestState.wrapRequest {
-                        val newEntry = shoppingRepo.updateAmount(entry.id, amount)
-                            ?: return@wrapRequest
-
-                        val idx = shoppingListEntryDetailsBottomSheetState.entries.indexOf(entry)
-                        if (idx >= 0) shoppingListEntryDetailsBottomSheetState.entries[idx] = newEntry
+                        shoppingRepo.updateAmount(entry.id, amount)
                     }
                 }
             },
             onChangeCategory = { foodLocalId, category ->
-                p.vm.foodRepo.updateSupermarketCategory(foodLocalId, category)
+                actionRequestState.wrapRequest {
+                    p.vm.foodRepo.updateSupermarketCategory(foodLocalId, category)
+                }
             },
             onClickMealplan = { mealPlan -> mealPlanDetailsDialogState.open(mealPlan) },
             onClickRecipe = { recipe -> recipeLinkDialogState.open(recipe.toOverview()) },

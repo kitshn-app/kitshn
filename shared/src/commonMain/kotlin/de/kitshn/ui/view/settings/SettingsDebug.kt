@@ -140,8 +140,7 @@ fun ViewSettingsDebug(
             confirmButton = {
                 TextButton(onClick = {
                     showDeleteConfirm = false
-                    p.vm.deleteLocalDatabase()
-                    closeApp()
+                    p.vm.deleteLocalDatabase { closeApp() }
                 }) { Text("Delete & close") }
             },
             dismissButton = {

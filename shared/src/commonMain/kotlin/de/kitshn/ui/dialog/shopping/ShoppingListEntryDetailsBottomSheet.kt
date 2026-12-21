@@ -56,6 +56,7 @@ import de.kitshn.handleTandoorRequestState
 import de.kitshn.ui.TandoorRequestErrorHandler
 import de.kitshn.ui.component.icons.IconWithState
 import de.kitshn.ui.component.model.shopping.IndividualShoppingListEntryDetailCard
+import de.kitshn.ui.dialog.LocalMutationReview
 import de.kitshn.ui.dialog.select.SelectSupermarketCategoryDialog
 import de.kitshn.ui.dialog.select.rememberSelectSupermarketCategoryDialogState
 import kitshn.shared.generated.resources.Res
@@ -74,11 +75,11 @@ fun rememberShoppingListEntryDetailsBottomSheetState(): ShoppingListEntryDetails
 
 class ShoppingListEntryDetailsBottomSheetState(
     val shown: MutableState<Boolean> = mutableStateOf(false),
-    val entries: SnapshotStateList<TandoorShoppingListEntry> = mutableStateListOf()
+    val entryIds: SnapshotStateList<Int> = mutableStateListOf()
 ) {
     fun open(entries: List<TandoorShoppingListEntry>) {
-        this.entries.clear()
-        this.entries.addAll(entries)
+        this.entryIds.clear()
+        this.entryIds.addAll(entries.map { it.id })
         this.shown.value = true
     }
 
@@ -93,6 +94,7 @@ fun ShoppingListEntryDetailsBottomSheet(
     client: TandoorClient,
     showFractionalValues: Boolean,
     state: ShoppingListEntryDetailsBottomSheetState,
+    currentEntries: List<TandoorShoppingListEntry>,
     isOffline: Boolean,
     onCheck: (entries: List<TandoorShoppingListEntry>) -> Unit,
     onDelete: (entries: List<TandoorShoppingListEntry>) -> Unit,
@@ -104,25 +106,24 @@ fun ShoppingListEntryDetailsBottomSheet(
 ) {
     val coroutineScope = rememberCoroutineScope()
     val hapticFeedback = LocalHapticFeedback.current
+    val shoppingListEntryChangeDialogState = rememberShoppingListEntryChangeDialogState()
+    if (LocalMutationReview.current.showing || state.entryIds.isEmpty()) return
 
     val modalBottomSheetState = rememberModalBottomSheetState()
-    val shoppingListEntryChangeDialogState = rememberShoppingListEntryChangeDialogState()
-
-    val entries = state.entries
-    if(entries.isEmpty()) return
-
-    val food = state.entries.first().food
-
-    LaunchedEffect(
-        state.shown.value
-    ) {
-        if(state.shown.value) {
+    val entriesById = currentEntries.associateBy { it.id }
+    val entries = state.entryIds.mapNotNull(entriesById::get)
+    LaunchedEffect(state.shown.value, entries.isEmpty()) {
+        if (state.shown.value && entries.isNotEmpty()) {
             modalBottomSheetState.show()
         } else {
             modalBottomSheetState.hide()
-            state.entries.clear()
+            state.dismiss()
+            state.entryIds.clear()
+            shoppingListEntryChangeDialogState.dismiss()
         }
     }
+    if (entries.isEmpty() || (!state.shown.value && !modalBottomSheetState.isVisible)) return
+    val food = entries.first().food
 
     val amountChips = remember { mutableStateListOf<Pair<String, Boolean>>() }
 
@@ -341,10 +342,16 @@ fun ShoppingListEntryDetailsBottomSheet(
         }
     }
 
-    ShoppingListEntryChangeDialog(
-        state = shoppingListEntryChangeDialogState,
-        onChangeAmount = onChangeAmount
-    )
+    val editingEntry = entries.firstOrNull { it.id == shoppingListEntryChangeDialogState.entry.value?.id }
+    if (editingEntry != null) {
+        ShoppingListEntryChangeDialog(
+            state = shoppingListEntryChangeDialogState,
+            entry = editingEntry,
+            onChangeAmount = onChangeAmount
+        )
+    } else if (shoppingListEntryChangeDialogState.shown.value) {
+        LaunchedEffect(Unit) { shoppingListEntryChangeDialogState.dismiss() }
+    }
 
     TandoorRequestErrorHandler(categoryChangeRequestState)
 

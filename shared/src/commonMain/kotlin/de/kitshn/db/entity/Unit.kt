@@ -5,6 +5,7 @@ import androidx.room.Entity
 import androidx.room.Index
 import androidx.room.PrimaryKey
 import de.kitshn.api.tandoor.model.TandoorUnit
+import de.kitshn.db.toNormString
 
 // Two ids in play:
 //   - localId: stable local PK (column kept as "id" so existing FKs / @Relation
@@ -16,14 +17,16 @@ import de.kitshn.api.tandoor.model.TandoorUnit
 @Entity(
     tableName = "unit",
     indices = [
-        Index(value = ["remoteId"], unique = true),
-        Index(value = ["name"], unique = true),
+        Index(value = ["remoteId"]),
+        Index(value = ["norm_name"]),
     ],
 )
 data class UnitEntity(
     @PrimaryKey(autoGenerate = true) @ColumnInfo(name = "id") val localId: Int = 0,
     val remoteId: Int? = null,
     val name: String,
+    // necessary because room has no Unicode LOWER. use `toNormString`
+    val norm_name: String = name.toNormString(),
     val plural_name: String? = null,
     val description: String? = null,
     val base_unit: String? = null,
@@ -39,9 +42,9 @@ fun UnitEntity.toModel() = TandoorUnit(
     open_data_slug = open_data_slug,
 )
 
-fun TandoorUnit.toEntity(localId: Int = 0) = UnitEntity(
+internal fun TandoorUnit.toEntity(localId: Int, remoteId: Int?) = UnitEntity(
     localId = localId,
-    remoteId = id,
+    remoteId = remoteId,
     name = name,
     plural_name = plural_name,
     description = description,

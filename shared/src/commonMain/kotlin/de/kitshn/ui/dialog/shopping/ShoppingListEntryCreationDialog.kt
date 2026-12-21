@@ -51,6 +51,7 @@ import de.kitshn.ui.component.input.FoodSearchField
 import de.kitshn.ui.component.input.NumberField
 import de.kitshn.ui.component.input.UnitSearchField
 import de.kitshn.ui.dialog.AdaptiveFullscreenDialog
+import de.kitshn.ui.dialog.LocalMutationReview
 import kitshn.shared.generated.resources.Res
 import kitshn.shared.generated.resources.action_add
 import kitshn.shared.generated.resources.action_add_to_shopping
@@ -105,6 +106,7 @@ fun ShoppingListEntryCreationDialog(
     var isLoading by remember { mutableStateOf(false) }
 
     val addRequestState = rememberTandoorRequestState()
+    if (LocalMutationReview.current.showing) return
 
     fun create() {
         coroutineScope.launch {

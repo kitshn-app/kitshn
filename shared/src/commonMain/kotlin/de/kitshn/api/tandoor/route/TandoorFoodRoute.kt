@@ -14,6 +14,8 @@ import kotlinx.serialization.json.JsonPrimitive
 import kotlinx.serialization.json.buildJsonObject
 
 class TandoorFoodRoute(client: TandoorClient) : TandoorBaseRoute(client) {
+    internal val mutationRoute = TandoorJsonResourceRoute(client, "/food/")
+
 
     suspend fun create(name: String): TandoorFood {
         val data = buildJsonObject { put("name", JsonPrimitive(name)) }
@@ -35,9 +37,15 @@ class TandoorFoodRoute(client: TandoorClient) : TandoorBaseRoute(client) {
             put("name", JsonPrimitive(food.name))
             put("supermarket_category", category?.let {
                 buildJsonObject {
-                    if (it.id != null) put("id", JsonPrimitive(it.id))
-                    put("name", JsonPrimitive(it.name))
-                    put("description", JsonPrimitive(it.description))
+                    if (it.id != null) {
+                        // update only the id, so that we do not overwrite renames or description
+                        put("id", JsonPrimitive(it.id))
+                    } else {
+                        put("name", JsonPrimitive(it.name))
+                        it.description?.let { description ->
+                            put("description", JsonPrimitive(description))
+                        }
+                    }
                 }
             } ?: JsonNull)
         }

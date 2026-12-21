@@ -12,6 +12,8 @@ import androidx.navigation.compose.rememberNavController
 import de.kitshn.KitshnViewModel
 import de.kitshn.saveBreadcrumb
 import de.kitshn.ui.IOSBackGestureHandler
+import de.kitshn.ui.dialog.LocalMutationReview
+import de.kitshn.ui.dialog.MutationReviewHost
 import de.kitshn.ui.route.RouteParameters
 import de.kitshn.ui.route.routes
 
@@ -23,37 +25,42 @@ fun PrimaryNavigation(
     vm.navHostController = controller
 
     val destination by controller.currentBackStackEntryAsState()
+    val routeName = destination?.destination?.route
     LaunchedEffect(destination) {
         val route = destination?.destination?.route ?: ""
         saveBreadcrumb("navRoute", route)
     }
 
-    NavHost(
-        modifier = Modifier.fillMaxSize(),
-        navController = controller,
-        startDestination = "main"
+    MutationReviewHost(
+        enabled = vm.tandoorClient != null && (routeName == "main" || routeName == "shopping/shoppingMode"),
     ) {
-        routes.forEach { route ->
-            composable(
-                route = route.route,
-                arguments = route.arguments,
-                deepLinks = route.deepLinks,
-                content = {
-                    IOSBackGestureHandler(
-                        isEnabled = controller.previousBackStackEntry != null,
-                        onBack = {
-                            controller.popBackStack()
+        NavHost(
+            modifier = Modifier.fillMaxSize(),
+            navController = controller,
+            startDestination = "main"
+        ) {
+            routes.forEach { route ->
+                composable(
+                    route = route.route,
+                    arguments = route.arguments,
+                    deepLinks = route.deepLinks,
+                    content = {
+                        IOSBackGestureHandler(
+                            isEnabled = controller.previousBackStackEntry != null && !LocalMutationReview.current.showing,
+                            onBack = {
+                                controller.popBackStack()
+                            }
+                        ) {
+                            val p = RouteParameters(vm, it, { controller.popBackStack() })
+                            route.content(this, p)
                         }
-                    ) {
-                        val p = RouteParameters(vm, it, { controller.popBackStack() })
-                        route.content(this, p)
-                    }
-                },
-                enterTransition = route.animation.enterTransition,
-                exitTransition = route.animation.exitTransition,
-                popEnterTransition = route.animation.popEnterTransition,
-                popExitTransition = route.animation.popExitTransition
-            )
+                    },
+                    enterTransition = route.animation.enterTransition,
+                    exitTransition = route.animation.exitTransition,
+                    popEnterTransition = route.animation.popEnterTransition,
+                    popExitTransition = route.animation.popExitTransition
+                )
+            }
         }
     }
 }

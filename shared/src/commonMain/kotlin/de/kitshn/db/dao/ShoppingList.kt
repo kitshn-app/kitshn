@@ -14,6 +14,9 @@ interface ShoppingListDao {
     @Query("SELECT * FROM shopping_list ORDER BY name ASC")
     fun getAllAsFlow(): Flow<List<ShoppingListEntity>>
 
+    @Query("SELECT COUNT(*) FROM shopping_list WHERE id IN (:ids)")
+    suspend fun countKnown(ids: List<Long>): Int
+
     @Query("DELETE FROM shopping_list WHERE id NOT IN (:serverIds)")
     suspend fun deleteSyncedNotIn(serverIds: List<Long>)
 

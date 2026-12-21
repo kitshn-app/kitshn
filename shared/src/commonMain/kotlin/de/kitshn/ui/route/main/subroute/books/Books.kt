@@ -24,7 +24,6 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.testTag
-import co.touchlab.kermit.Logger
 import de.kitshn.TestTagRepository
 import de.kitshn.api.tandoor.model.TandoorRecipeBook
 import de.kitshn.api.tandoor.rememberTandoorRequestState
@@ -77,21 +76,14 @@ fun RouteMainSubrouteBooks(
     var favoritesBook by remember { mutableStateOf<TandoorRecipeBook?>(null) }
 
     var lastUpdate by remember { mutableLongStateOf(0L) }
-    LaunchedEffect(lastUpdate) {
+    LaunchedEffect(client, lastUpdate) {
         pageLoadingState = ErrorLoadingSuccessState.LOADING
 
         mainFetchRequestState.wrapRequest {
             books.clear()
-            books.addAll(p.vm.tandoorClient!!.recipeBook.listAll().results)
+            books.addAll(client.recipeBook.listAll().results)
 
-            val favoriteRecipeBookId = try {
-                p.vm.favorites.getFavoritesRecipeBookId()
-            } catch(e: Error) {
-                Logger.e("Books.kt", e)
-
-                -1
-            }
-
+            val favoriteRecipeBookId = p.vm.favorites.getFavoritesRecipeBookId()
             favoritesBook = books.firstOrNull { it.id == favoriteRecipeBookId }
             books.remove(favoritesBook)
 

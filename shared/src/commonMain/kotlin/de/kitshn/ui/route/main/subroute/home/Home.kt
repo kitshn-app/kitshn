@@ -163,6 +163,7 @@ fun RouteMainSubrouteHome(
                             }
 
                             SpaceSwitchIconButton(
+                                switchSpace = p.vm::switchSpace,
                                 client = p.vm.tandoorClient
                             ) {
                                 p.vm.refreshApp()

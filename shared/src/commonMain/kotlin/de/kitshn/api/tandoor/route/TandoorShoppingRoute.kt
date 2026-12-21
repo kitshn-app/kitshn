@@ -17,6 +17,8 @@ private const val PATH = "shopping-list-entry/"
 private const val LIST_PATH = "shopping-list/"
 
 class TandoorShoppingRoute(client: TandoorClient) : TandoorBaseRoute(client) {
+    internal val mutationRoute = TandoorJsonResourceRoute(client, "/shopping-list-entry/")
+
 
     suspend fun list(
         page: Int = 1,

@@ -10,6 +10,7 @@ import de.kitshn.repo.SupermarketCategoryRepo
 import de.kitshn.repo.SupermarketRepo
 import de.kitshn.repo.UnitRepo
 import de.kitshn.session.TandoorSession
+import de.kitshn.sync.MutationQueue
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.IO
@@ -46,20 +47,29 @@ private val sessionModule = module {
 }
 
 private val repositoryModule = module {
-    single { UnitRepo(db = get(), session = get(), scope = get(APPLICATION_SCOPE_QUALIFIER)) }
+    single {
+        val session = get<TandoorSession>()
+        MutationQueue(
+            db = get(),
+            client = { session.verifiedClient(force = true) },
+            scope = get(APPLICATION_SCOPE_QUALIFIER),
+            identity = { session.mutationOwner },
+        )
+    }
+    single { UnitRepo(db = get(), session = get(), mutations = get(), scope = get(APPLICATION_SCOPE_QUALIFIER)) }
     single {
         SupermarketCategoryRepo(
             db = get(),
             session = get(),
+            mutations = get(),
             scope = get(APPLICATION_SCOPE_QUALIFIER),
         )
     }
     single {
         FoodRepo(
             db = get(),
-            supermarketCategoryRepo = get(),
-            unitRepo = get(),
             session = get(),
+            mutations = get(),
             scope = get(APPLICATION_SCOPE_QUALIFIER),
         )
     }
@@ -68,9 +78,8 @@ private val repositoryModule = module {
             db = get(),
             unitRepo = get(),
             foodRepo = get(),
-            supermarketCategoryRepo = get(),
             session = get(),
-            scope = get(APPLICATION_SCOPE_QUALIFIER),
+            mutations = get(),
             // Shopping can be used in parallel to other users -> keep refreshed
             // TODO: propose a ServerPush or Socket approach upstream
             periodicInterval = 60.seconds,
@@ -80,6 +89,7 @@ private val repositoryModule = module {
         ShoppingListRepo(
             db = get(),
             session = get(),
+            mutations = get(),
             scope = get(APPLICATION_SCOPE_QUALIFIER),
         )
     }
@@ -88,6 +98,7 @@ private val repositoryModule = module {
             db = get(),
             supermarketCategoryRepo = get(),
             session = get(),
+            mutations = get(),
             scope = get(APPLICATION_SCOPE_QUALIFIER),
         )
     }
@@ -99,6 +110,7 @@ private val viewModelModule = module {
             db = get(),
             settings = get(),
             session = get(),
+            mutations = get(),
             unitRepo = get(),
             supermarketCategoryRepo = get(),
             foodRepo = get(),

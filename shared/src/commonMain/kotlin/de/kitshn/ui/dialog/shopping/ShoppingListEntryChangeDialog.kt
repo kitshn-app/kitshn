@@ -50,8 +50,11 @@ class ShoppingListEntryChangeDialogState(
     val shown: MutableState<Boolean> = mutableStateOf(false),
     val entry: MutableState<TandoorShoppingListEntry?> = mutableStateOf(null)
 ) {
+    internal var amount by mutableStateOf(entry.value?.amount)
+
     fun open(entry: TandoorShoppingListEntry) {
         this.entry.value = entry
+        this.amount = entry.amount
         this.shown.value = true
     }
 
@@ -64,6 +67,7 @@ class ShoppingListEntryChangeDialogState(
 @Composable
 fun ShoppingListEntryChangeDialog(
     state: ShoppingListEntryChangeDialogState,
+    entry: TandoorShoppingListEntry,
     onChangeAmount: (
         entry: TandoorShoppingListEntry,
         amount: Double?
@@ -73,11 +77,9 @@ fun ShoppingListEntryChangeDialog(
 
     val focusManager = LocalFocusManager.current
 
-    var amount by remember { mutableStateOf(state.entry.value?.amount) }
-
     fun submit() {
         state.dismiss()
-        onChangeAmount(state.entry.value!!, amount)
+        onChangeAmount(entry, state.amount)
     }
 
     AlertDialog(
@@ -99,7 +101,7 @@ fun ShoppingListEntryChangeDialog(
 
                     label = {
                         Text(
-                            state.entry.value?.unit?.name ?: stringResource(Res.string.common_count)
+                            entry.unit?.name ?: stringResource(Res.string.common_count)
                         )
                     },
                     min = 0.1,
@@ -114,9 +116,9 @@ fun ShoppingListEntryChangeDialog(
                         }
                     ),
 
-                    value = amount,
+                    value = state.amount,
                     onValueChange = {
-                        amount = it
+                        state.amount = it
                     }
                 )
 
@@ -132,7 +134,7 @@ fun ShoppingListEntryChangeDialog(
                             Button(
                                 onClick = {
                                     focusManager.clearFocus(force = true)
-                                    amount = (amount ?: 0.0) - 1
+                                    state.amount = (state.amount ?: 0.0) - 1
                                 },
                                 interactionSource = interactionSource,
                                 modifier = Modifier
@@ -152,7 +154,7 @@ fun ShoppingListEntryChangeDialog(
                             Button(
                                 onClick = {
                                     focusManager.clearFocus(force = true)
-                                    amount = (amount ?: 0.0) + 1
+                                    state.amount = (state.amount ?: 0.0) + 1
                                 },
                                 interactionSource = interactionSource,
                                 modifier = Modifier

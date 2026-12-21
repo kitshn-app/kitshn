@@ -1,51 +1,52 @@
 [versions]
-aboutlibraries = "15.2.0"
+aboutlibraries = "15.3.0"
 accompanist = "0.36.0"
-bugsnag = "0.9.0"
+bugsnag = "0.10.1"
 compose-placeholder = "1.0.12"
-acra = "5.13.1"
+acra = "5.14.2"
 composeWebviewMultiplatform = "2.0.3"
-filekit = "0.16.0"
-humanReadable = "1.13.1"
+filekit = "0.17.0"
+humanReadable = "2.0.0"
 kermitBugsnag = "2.2.0"
-kotlin = "2.4.20"
-compose = "1.12.0"
+kotlin = "2.4.21"
+compose = "1.12.2"
 slf4j = "2.0.17"
 compose-material3 = "1.12.0-alpha03"
-compose-material3-adaptive = "1.3.0-beta02"
-agp = "9.2.1"
+compose-material3-adaptive = "1.3.0"
+agp = "9.5.1"
 androidx-activityCompose = "1.13.0"
 kermit = "2.2.0"
 kotlinx-coroutines = "1.11.0"
 ksoup = "0.2.6"
-ktor = "3.5.2"
+ktor = "3.6.1"
 androidx-lifecycle = "2.11.0"
-androidx-navigation-compose = "2.10.0-alpha02"
-kotlinx-serialization = "1.11.0"
-coil = "3.6.2"
+androidx-navigation-compose = "2.10.0"
+kotlinx-serialization = "1.12.0"
+coil = "3.6.3"
 composeVideo = "1.2.0"
 desugar_jdk_libs = "2.1.5"
-haze = "1.7.3"
+haze = "2.1.0"
 materialIconsExtended = "1.7.3"
 materialKolor = "5.0.1"
-media3 = "1.11.0"
+media3 = "1.11.1"
 material = "1.14.0"
-multiplatformMarkdownRenderer = "0.45.0"
+multiplatformMarkdownRenderer = "0.46.0"
 reorderable = "3.1.0"
 browser = "1.10.0"
 securityCrypto = "1.1.0"
 multiplatformSettings = "1.3.0"
 kotlinx-datetime = "0.8.0"
 kstore = "1.1.0"
-buildConfig = "6.0.10"
-richeditor = "1.2.0"
+buildConfig = "6.1.2"
+richeditor = "1.2.1"
 screengrab = "2.1.1"
-uiAndroid = "1.12.0"
+uiAndroid = "1.12.1"
 uriKmp = "0.0.21"
 koin-bom = "4.2.2"
-room = "2.8.4"
-sqlite = "2.7.0"
+room = "2.8.5"
+sqlite = "2.7.1"
 ksp = "2.3.6"
+doistxNormalize = "1.4.0"
 
 [libraries]
 aboutlibraries-compose-m3 = { module = "com.mikepenz:aboutlibraries-compose-m3", version.ref = "aboutlibraries" }
@@ -93,6 +94,7 @@ coil-network-ktor = { module = "io.coil-kt.coil3:coil-network-ktor3", version.re
 compose-video = { module = "io.sanghun:compose-video", version.ref = "composeVideo" }
 desugar_jdk_libs = { module = "com.android.tools:desugar_jdk_libs", version.ref = "desugar_jdk_libs" }
 haze = { module = "dev.chrisbanes.haze:haze", version.ref = "haze" }
+haze-blur = { module = "dev.chrisbanes.haze:haze-blur", version.ref = "haze" }
 material-icons-extended = { module = "org.jetbrains.compose.material:material-icons-extended", version.ref = "materialIconsExtended" }
 material-kolor = { module = "com.materialkolor:material-kolor", version.ref = "materialKolor" }
 material3-adaptive-navigation-suite = { module = "org.jetbrains.compose.material3:material3-adaptive-navigation-suite", version.ref = "compose-material3" }
@@ -125,6 +127,7 @@ koin-test = { module = "io.insert-koin:koin-test" }
 androidx-sqlite-bundled = { module = "androidx.sqlite:sqlite-bundled", version.ref = "sqlite"}
 androidx-room-runtime = { module = "androidx.room:room-runtime", version.ref = "room"}
 androidx-room-compiler = { module = "androidx.room:room-compiler", version.ref = "room"}
+doistx-normalize = { module = "com.doist.x:normalize", version.ref = "doistxNormalize"}
 
 [plugins]
 multiplatform = { id = "org.jetbrains.kotlin.multiplatform", version.ref = "kotlin" }

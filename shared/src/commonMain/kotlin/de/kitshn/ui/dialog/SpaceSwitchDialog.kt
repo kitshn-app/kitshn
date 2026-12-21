@@ -48,6 +48,7 @@ import org.jetbrains.compose.resources.stringResource
 @Composable
 fun SpaceSwitchDialog(
     client: TandoorClient?,
+    switchSpace: suspend (Int) -> Boolean,
     onRefresh: () -> Unit,
     onDismiss: () -> Unit
 ) {
@@ -56,6 +57,9 @@ fun SpaceSwitchDialog(
 
     val scrapeRequestState = rememberTandoorRequestState()
     val switchRequestState = rememberTandoorRequestState()
+
+    var switchBlocked by remember { mutableStateOf(false) }
+    if (switchBlocked) PendingMutationNotice { switchBlocked = false }
 
     var activeSpace by remember { mutableStateOf<TandoorSpace?>(null) }
 
@@ -120,7 +124,10 @@ fun SpaceSwitchDialog(
                                     coroutineScope.launch {
                                         switchRequestState.wrapRequest {
                                             newActiveSpace = space.id
-                                            client!!.space.switch(space.id)
+                                            if (!switchSpace(space.id)) {
+                                                switchBlocked = true
+                                                return@wrapRequest
+                                            }
                                             update()
 
                                             onRefresh()

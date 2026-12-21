@@ -28,8 +28,8 @@ class FavoritesViewModel : ViewModel() {
         }
     }
 
-    private suspend fun createNewFavoritesRecipeBook(): TandoorRecipeBook {
-        return client!!.recipeBook.create(
+    private suspend fun createNewFavoritesRecipeBook(client: TandoorClient): TandoorRecipeBook {
+        return client.recipeBook.create(
             name = getString(Res.string.internal_favorites_recipe_book_name),
             description = getString(Res.string.internal_favorites_recipe_book_description) + " — " + KITSHN_FAVORITE_RECIPE_BOOK_DESCRIPTION_TAG
         )
@@ -37,17 +37,17 @@ class FavoritesViewModel : ViewModel() {
 
     private var _favoritesBookId: Int? = null
     private suspend fun getFavoritesRecipeBook(): TandoorRecipeBook? {
+        val client = client ?: return null
         try {
-            this.client?.container?.recipeBook?.get(_favoritesBookId)?.let {
+            client.container.recipeBook[_favoritesBookId]?.let {
                 return it
             }
 
-            val recipeBooks = client?.recipeBook?.listAll()?.results ?: throw Error("COULD_NOT_FETCH_BOOKS")
+            val recipeBooks = client.recipeBook.listAll().results
 
-            var favoritesBook = recipeBooks.firstOrNull {
+            val favoritesBook = recipeBooks.firstOrNull {
                 it.description.endsWith(KITSHN_FAVORITE_RECIPE_BOOK_DESCRIPTION_TAG)
-            }
-            if(favoritesBook == null) favoritesBook = createNewFavoritesRecipeBook()
+            } ?: createNewFavoritesRecipeBook(client)
 
             TandoorRequestState().wrapRequest { favoritesBook.listAllEntries() }
             _favoritesBookId = favoritesBook.id

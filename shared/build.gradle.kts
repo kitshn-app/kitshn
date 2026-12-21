@@ -114,6 +114,7 @@ kotlin {
             implementation(libs.human.readable)
 
             implementation(libs.haze)
+            implementation(libs.haze.blur)
 
             implementation(libs.aboutlibraries.core)
             implementation(libs.aboutlibraries.compose.m3)
@@ -140,6 +141,7 @@ kotlin {
 
             implementation(libs.androidx.room.runtime)
             implementation(libs.androidx.sqlite.bundled)
+            implementation(libs.doistx.normalize)
         }
 
         androidMain {
@@ -207,6 +209,11 @@ kotlin.targets.configureEach {
         val kspConfigName = "ksp${name.replaceFirstChar { it.uppercaseChar() }}"
         dependencies.add(kspConfigName, libs.androidx.room.compiler)
     }
+}
+
+tasks.named<Test>("jvmTest") {
+    // Desktop repositories initialize platform preferences and a credential store.
+    systemProperty("user.home", temporaryDir.resolve("home").absolutePath)
 }
 
 room {

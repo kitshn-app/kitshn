@@ -279,24 +279,24 @@ fun RouteOnboardingSignIn(
                         mtlsCertificatePassword = mtlsCertificatePassword,
                     )
 
-                    p.vm.tandoorClient = TandoorClient(
-                        credentials
-                    )
-
-                    val user = p.vm.tandoorClient!!.user.get()
-                    if (user != null) {
-                        credentials.username = user.username
-                        p.vm.uiState.userDisplayName = user.display_name
-
-                        p.vm.settings.saveTandoorCredentials(credentials)
-
-                        p.vm.navHostController?.navigate("onboarding/welcome")
-
-                        hapticFeedback.performHapticFeedback(HapticFeedbackType.Confirm)
-                        return@wrapRequest
+                    val client = TandoorClient(credentials)
+                    val user = try {
+                        client.user.get() ?: throw TandoorRequestsError(
+                            null,
+                            null,
+                            overrideMessage = getString(Res.string.onboarding_sign_in_error_sign_in_failed),
+                        )
+                    } catch (error: Exception) {
+                        client.httpClient.close()
+                        client.longHttpClient.close()
+                        throw error
                     }
+                    credentials.username = user.username
+                    p.vm.uiState.userDisplayName = user.display_name
+                    p.vm.signIn(client, credentials)
 
-                    throw Error("UNDEFINED_USER")
+                    hapticFeedback.performHapticFeedback(HapticFeedbackType.Confirm)
+                    return@wrapRequest
                 } else {
                     val credentials = TandoorCredentials(
                         instanceUrl = instanceUrlValue,

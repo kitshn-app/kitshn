@@ -57,6 +57,8 @@ data class TandoorCredentials(
     val mtlsCertificateAlias: String? = null,
     val mtlsCertificateData: String? = null,
     val mtlsCertificatePassword: String? = null,
+    var syncUserId: Int? = null,
+    var syncSpaceId: Int? = null,
 )
 
 class TandoorClient(
