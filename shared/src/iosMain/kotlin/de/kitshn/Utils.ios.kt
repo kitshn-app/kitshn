@@ -16,7 +16,9 @@ import kotlinx.datetime.LocalDate
 import platform.Foundation.NSDate
 import platform.Foundation.NSDateFormatter
 import platform.Foundation.NSLocale
+import platform.Foundation.NSTimeZone
 import platform.Foundation.currentLocale
+import platform.Foundation.timeZoneForSecondsFromGMT
 import platform.UIKit.UIActivityViewController
 import platform.UIKit.UIApplication
 import platform.UIKit.UIViewController
@@ -31,6 +33,8 @@ actual fun saveBreadcrumb(key: String, value: String) {
 actual fun LocalDate.format(pattern: String): String = NSDateFormatter().run {
     setLocale(NSLocale.currentLocale)
     setLocalizedDateFormatFromTemplate(pattern)
+    // toNSDate() returns midnight UTC, so format in UTC to keep the same calendar day (#398, #423)
+    setTimeZone(NSTimeZone.timeZoneForSecondsFromGMT(0))
     stringFromDate(this@format.toNSDate())
 }
 
