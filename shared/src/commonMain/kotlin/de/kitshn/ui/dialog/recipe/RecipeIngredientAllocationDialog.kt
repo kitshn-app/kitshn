@@ -1,6 +1,5 @@
 package de.kitshn.ui.dialog.recipe
 
-import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -411,12 +410,12 @@ fun RecipeIngredientAllocationDialog(
                                             0.2f
                                         }
                                     )
-                                    .clickable {
-                                        onSelectionChange(
-                                            it,
-                                            !selectedIngredientIds.contains(it.id)
-                                        )
-                                    }
+                            },
+                            onItemClick = {
+                                onSelectionChange(
+                                    it,
+                                    !selectedIngredientIds.contains(it.id)
+                                )
                             },
                             itemTrailingContent = {
                                 Checkbox(

@@ -1,6 +1,5 @@
 package de.kitshn.ui.dialog.recipe
 
-import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
@@ -133,13 +132,13 @@ fun RecipeAddToShoppingDialog(
                                         0.2f
                                     }
                                 )
-                                .clickable {
-                                    if(state.selectedIngredients.contains(it)) {
-                                        state.selectedIngredients.remove(it)
-                                    } else {
-                                        state.selectedIngredients.add(it)
-                                    }
-                                }
+                        },
+                        onItemClick = {
+                            if(state.selectedIngredients.contains(it)) {
+                                state.selectedIngredients.remove(it)
+                            } else {
+                                state.selectedIngredients.add(it)
+                            }
                         },
                         itemTrailingContent = {
                             Checkbox(

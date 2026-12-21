@@ -84,7 +84,7 @@ fun HorizontalMealPlanCard(
                     supportingContent = {
                         FilterChip(
                             modifier = Modifier.loadingPlaceHolder(loadingState),
-                            onClick = { },
+                            onClick = mOnClick,
                             label = {
                                 Text(
                                     text = mealPlan?.meal_type_name
@@ -108,7 +108,7 @@ fun HorizontalMealPlanCard(
             recipeOverview = mealPlan.recipe,
             supportingContent = {
                 FilterChip(
-                    onClick = { },
+                    onClick = mOnClick,
                     label = { Text(text = mealPlan.meal_type_name) },
                     colors = FilterChipDefaults.filterChipColors(
                         selectedLabelColor = mealPlan.meal_type.color,

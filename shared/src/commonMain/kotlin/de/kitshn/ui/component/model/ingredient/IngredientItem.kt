@@ -41,6 +41,7 @@ fun IngredientItem(
     servingsFactor: Double = 1.0,
 
     trailingContent: @Composable () -> Unit = {},
+    onClick: (() -> Unit)? = null,
 
     colors: ListItemColors = ListItemDefaults.colors(),
 
@@ -71,7 +72,7 @@ fun IngredientItem(
             .padding(top = 1.dp, bottom = 1.dp)
             .loadingPlaceHolder(loadingState),
 
-        onClick = {
+        onClick = onClick ?: {
             if(foodHasRecipe) {
                 onOpenRecipe(ingredient.food.recipe)
             } else if(enableTickingOff) {
