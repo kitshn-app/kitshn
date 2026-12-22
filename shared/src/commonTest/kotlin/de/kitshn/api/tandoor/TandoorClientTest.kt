@@ -2,17 +2,14 @@ package de.kitshn.api.tandoor
 
 import kotlin.test.Test
 import kotlin.test.assertEquals
-import kotlin.test.assertNotSame
+import kotlin.test.assertFalse
+import kotlin.test.assertTrue
 
 class TandoorClientTest {
 
     @Test
     fun testConfigureTimeouts() {
-        val credentials = TandoorCredentials("https://example.com")
-        val client = TandoorClient(credentials)
-
-        val initialShortClient = client.httpClient
-        val initialLongClient = client.longHttpClient
+        val client = TandoorClient(TandoorCredentials("https://example.com"))
         assertEquals(10000L, client.timeoutSettings.shortTimeout)
         assertEquals(60000L, client.timeoutSettings.longTimeout)
 
@@ -20,9 +17,14 @@ class TandoorClientTest {
         client.configureTimeouts(newSettings)
 
         assertEquals(newSettings, client.timeoutSettings)
-        assertNotSame(initialShortClient, client.httpClient)
-        assertNotSame(initialLongClient, client.longHttpClient)
-        assertEquals(5000L, client.timeoutSettings.shortTimeout)
-        assertEquals(120000L, client.timeoutSettings.longTimeout)
+    }
+
+    @Test
+    fun instanceRequestsMatchHostAndPort() {
+        val client = TandoorClient(TandoorCredentials("https://tandoor.example:8443/sub"))
+
+        assertTrue(client.isInstanceRequest(io.ktor.http.Url("https://TANDOOR.example:8443/api/recipe/")))
+        assertFalse(client.isInstanceRequest(io.ktor.http.Url("https://tandoor.example/api/recipe/")))
+        assertFalse(client.isInstanceRequest(io.ktor.http.Url("https://images.example:8443/a.jpg")))
     }
 }

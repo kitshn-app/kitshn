@@ -20,7 +20,6 @@ import de.kitshn.api.tandoor.model.TandoorMealPlan
 import de.kitshn.api.tandoor.model.TandoorStep
 import de.kitshn.api.tandoor.patchObject
 import de.kitshn.api.tandoor.postObject
-import de.kitshn.api.tandoor.put
 import de.kitshn.api.tandoor.putMultipart
 import de.kitshn.json
 import io.ktor.http.Headers

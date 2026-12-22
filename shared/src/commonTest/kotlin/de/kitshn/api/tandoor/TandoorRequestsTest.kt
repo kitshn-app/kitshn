@@ -1,10 +1,16 @@
 package de.kitshn.api.tandoor
 
+import co.touchlab.kermit.LogWriter
+import co.touchlab.kermit.Logger
+import co.touchlab.kermit.Severity
 import io.ktor.client.HttpClient
 import io.ktor.client.engine.mock.MockEngine
 import io.ktor.client.engine.mock.MockRequestHandler
 import io.ktor.client.engine.mock.respond
 import io.ktor.client.engine.mock.toByteArray
+import io.ktor.client.plugins.HttpTimeoutCapability
+import io.ktor.client.request.get
+import io.ktor.client.request.headers
 import io.ktor.client.request.HttpRequestData
 import io.ktor.http.ContentType
 import io.ktor.http.HttpHeaders
@@ -21,6 +27,7 @@ import kotlin.test.assertEquals
 import kotlin.test.assertFailsWith
 import kotlin.test.assertFalse
 import kotlin.test.assertNull
+import kotlin.test.assertSame
 import kotlin.test.assertTrue
 
 class TandoorRequestsTest {
@@ -39,7 +46,9 @@ class TandoorRequestsTest {
         httpClient = HttpClient(MockEngine { request ->
             requests.add(request)
             handler(request)
-        })
+        }) {
+            installTandoor(this@apply)
+        }
     }
 
     // -- URL building
@@ -94,6 +103,78 @@ class TandoorRequestsTest {
         val headers = requests.single().headers
         assertEquals("my-id", headers["CF-Access-Client-Id"])
         assertEquals(instanceUrl, headers[HttpHeaders.Referrer])
+    }
+
+    @Test
+    fun authIsOnlySentToTheInstance() = runTest {
+        val credentials = TandoorCredentials(
+            instanceUrl,
+            token = TandoorCredentialsToken(token = "abc123", scope = "read write", expires = ""),
+            customHeaders = listOf(TandoorCredentialsCustomHeader("CF-Access-Client-Id", "my-id"))
+        )
+        val client = client(credentials)
+
+        // e.g. a recipe image hosted somewhere else, loaded through the same client by Coil
+        client.httpClient.get("https://images.example/pasta.jpg")
+
+        val headers = requests.single().headers
+        assertNull(headers[HttpHeaders.Authorization])
+        assertNull(headers["CF-Access-Client-Id"])
+        assertNull(headers[HttpHeaders.Referrer])
+    }
+
+    @Test
+    fun explicitRequestHeadersWinOverStoredCredentials() = runTest {
+        // allauth login primes its own csrf cookie even if an old session cookie is stored
+        val client = client(TandoorCredentials(instanceUrl, cookie = "sessionid=old; csrftoken=old"))
+        client.reqAny("@_allauth/browser/v1/auth/login", HttpMethod.Post) {
+            headers {
+                append(HttpHeaders.Cookie, "csrftoken=fresh")
+                append("X-CSRFTOKEN", "fresh")
+            }
+        }
+
+        val headers = requests.single().headers
+        assertEquals("csrftoken=fresh", headers[HttpHeaders.Cookie])
+        assertEquals("fresh", headers["X-CSRFTOKEN"])
+    }
+
+    @Test
+    fun cookieWithoutCsrfTokenSendsNoCsrfHeader() = runTest {
+        client(TandoorCredentials(instanceUrl, cookie = "sessionid=s3ss10n")).getObject("/")
+
+        val headers = requests.single().headers
+        assertEquals("sessionid=s3ss10n", headers[HttpHeaders.Cookie])
+        assertNull(headers["X-CSRFTOKEN"])
+    }
+
+    // -- Timeouts
+
+    @Test
+    fun requestsUseTheShortTimeout() = runTest {
+        client().getObject("/")
+        assertEquals(10000L, requests.single().getCapabilityOrNull(HttpTimeoutCapability)?.requestTimeoutMillis)
+    }
+
+    @Test
+    fun uploadsUseTheLongTimeout() = runTest {
+        // AI import with a local model can take minutes
+        client().postMultipart("/ai-import/") { append("text", "Pasta") }
+        assertEquals(60000L, requests.single().getCapabilityOrNull(HttpTimeoutCapability)?.requestTimeoutMillis)
+    }
+
+    @Test
+    fun changedTimeoutsApplyWithoutNewClient() = runTest {
+        val client = client()
+        val httpClient = client.httpClient
+
+        client.configureTimeouts(TandoorTimeoutSettings(shortTimeout = 5000L, longTimeout = 120000L))
+        client.getObject("/")
+        client.postMultipart("/ai-import/") { append("text", "Pasta") }
+
+        assertSame(httpClient, client.httpClient)
+        assertEquals(5000L, requests[0].getCapabilityOrNull(HttpTimeoutCapability)?.requestTimeoutMillis)
+        assertEquals(120000L, requests[1].getCapabilityOrNull(HttpTimeoutCapability)?.requestTimeoutMillis)
     }
 
     // -- Body
@@ -189,6 +270,80 @@ class TandoorRequestsTest {
         fail = false
         client.getObject("/")
         assertTrue(client.lastCallSucceeded.value)
+    }
+
+    @Test
+    fun errorKeepsStatusAndServerExplanation() = runTest {
+        val client = client(handler = {
+            respond("""{"detail":"You do not have permission."}""", HttpStatusCode.Forbidden, jsonHeaders)
+        })
+
+        val error = assertFailsWith<TandoorRequestsError> { client.getObject("/recipe/1/") }
+        assertEquals(403, error.statusCode)
+        assertEquals("""{"detail":"You do not have permission."}""", error.responseBody)
+        assertTrue(error.message.contains("You do not have permission."), error.message)
+        assertFalse(error.message.contains("at "), "message must not contain a stack trace")
+    }
+
+    @Test
+    fun foreignHostFailuresDontMarkTandoorOffline() = runTest {
+        val client = client(handler = { request ->
+            if(request.url.host != "tandoor.example") throw IOException("image host down")
+            respond("{}", HttpStatusCode.OK, jsonHeaders)
+        })
+
+        assertFailsWith<IOException> { client.httpClient.get("https://images.example/pasta.jpg") }
+        assertTrue(client.lastCallSucceeded.value)
+    }
+
+    // -- Logging
+
+    private fun captureLogs(block: suspend () -> Unit): List<Pair<Severity, String>> {
+        val lines = mutableListOf<Pair<Severity, String>>()
+        val previous = Logger.config.logWriterList
+        Logger.setLogWriters(object : LogWriter() {
+            override fun log(severity: Severity, message: String, tag: String, throwable: Throwable?) {
+                if(tag == "TandoorHttp") lines.add(severity to message)
+            }
+        })
+        try {
+            runTest { block() }
+        } finally {
+            Logger.setLogWriters(previous)
+        }
+        return lines
+    }
+
+    @Test
+    fun requestAndResponseAreLoggedWithDuration() {
+        val logs = captureLogs { client().getObject("/recipe/1/") }
+
+        assertEquals(Severity.Debug to "→ GET /api/recipe/1/", logs[0])
+        assertEquals(Severity.Debug, logs[1].first)
+        assertTrue(Regex("""← 200 GET /api/recipe/1/ \(\d+ ms\)""").matches(logs[1].second), logs[1].second)
+    }
+
+    @Test
+    fun refusalsAndFailuresAreLoggedAsWarnings() {
+        val refused = captureLogs {
+            val client = client(handler = { respond("nope", HttpStatusCode.Forbidden) })
+            assertFailsWith<TandoorRequestsError> { client.getObject("/recipe/1/") }
+        }
+        assertEquals(Severity.Warn, refused.last().first)
+        assertTrue(refused.last().second.startsWith("← 403 GET /api/recipe/1/"), refused.last().second)
+
+        val failed = captureLogs {
+            val client = client(handler = { throw IOException("connection reset") })
+            assertFailsWith<TandoorRequestsError> { client.getObject("/recipe/1/") }
+        }
+        assertEquals(Severity.Warn, failed.last().first)
+        assertTrue(failed.last().second.startsWith("✕ GET /api/recipe/1/"), failed.last().second)
+    }
+
+    @Test
+    fun foreignHostRequestsAreNotLogged() {
+        val logs = captureLogs { client().httpClient.get("https://images.example/pasta.jpg") }
+        assertTrue(logs.isEmpty(), logs.toString())
     }
 
     // -- testConnection

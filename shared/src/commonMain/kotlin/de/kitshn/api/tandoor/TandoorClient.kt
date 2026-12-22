@@ -21,6 +21,7 @@ import de.kitshn.api.tandoor.route.TandoorUserPreferenceRoute
 import de.kitshn.api.tandoor.route.TandoorUserRoute
 import de.kitshn.isTlsException
 import io.ktor.http.HttpStatusCode
+import io.ktor.http.Url
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
@@ -70,28 +71,24 @@ class TandoorClient(
     /** `true` when the last connection failure was a cert error */
     val needsClientCertificate: Boolean get() = certificateRequested || tlsHandshakeFailed
 
-    var httpClient = createTandoorHttpClient(credentials, timeoutSettings.shortTimeout) {
-        certificateRequested = true
+    var httpClient = createTandoorHttpClient(
+        credentials = credentials,
+        onCertificateRequested = { certificateRequested = true }
+    ) {
+        installTandoor(this@TandoorClient)
     }
 
-    var longHttpClient = createTandoorHttpClient(credentials, timeoutSettings.longTimeout) {
-        certificateRequested = true
-    }
-
+    /** Timeouts are applied per request (short by default, long for uploads), so no new client is needed. */
     fun configureTimeouts(settings: TandoorTimeoutSettings) {
-        if(settings == timeoutSettings) return
         timeoutSettings = settings
+    }
 
-        httpClient.close()
-        longHttpClient.close()
+    private val instanceUrl: Url? by lazy { runCatching { Url(credentials.instanceUrl) }.getOrNull() }
 
-        httpClient = createTandoorHttpClient(credentials, timeoutSettings.shortTimeout) {
-            certificateRequested = true
-        }
-
-        longHttpClient = createTandoorHttpClient(credentials, timeoutSettings.longTimeout) {
-            certificateRequested = true
-        }
+    /** Only requests to the own Tandoor instance get auth headers and affect [lastCallSucceeded]. */
+    internal fun isInstanceRequest(url: Url): Boolean {
+        val instance = instanceUrl ?: return false
+        return url.host.equals(instance.host, ignoreCase = true) && url.port == instance.port
     }
 
     val container = TandoorContainer(this)
