@@ -2,11 +2,22 @@ package de.kitshn
 
 import kitshn.shared.BuildConfig
 
-actual val platformDetails: PlatformDetails = PlatformDetails(
+private fun androidPlatformDetails(buildType: String, debug: Boolean) = PlatformDetails(
     platform = Platforms.ANDROID,
     packageName = BuildConfig.PACKAGE_ANDROID_NAME,
     packageVersion = BuildConfig.PACKAGE_VERSION_NAME,
     packageExtendedVersion = "${BuildConfig.PACKAGE_VERSION_NAME} (${BuildConfig.PACKAGE_VERSION_CODE})",
-    buildType = "android", // BuildConfig.BUILD_TYPE is not easily available in library if not explicitly added
-    debug = true // BuildConfig.DEBUG is also tricky in libraries
+    buildType = buildType,
+    debug = debug
 )
+
+// The KMP library has no build types, so this defaults to release until the app shell reports its own.
+private var currentPlatformDetails = androidPlatformDetails(buildType = "release", debug = false)
+
+actual val platformDetails: PlatformDetails
+    get() = currentPlatformDetails
+
+/** Called by the Android app shell on startup with its own `BuildConfig.BUILD_TYPE` and `BuildConfig.DEBUG`. */
+fun initAndroidPlatformDetails(buildType: String, debug: Boolean) {
+    currentPlatformDetails = androidPlatformDetails(buildType, debug)
+}

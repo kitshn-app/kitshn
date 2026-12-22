@@ -11,6 +11,7 @@ class AndroidApp : Application() {
 
     override fun attachBaseContext(base: Context?) {
         super.attachBaseContext(base)
+        initAndroidPlatformDetails(buildType = BuildConfig.BUILD_TYPE, debug = BuildConfig.DEBUG)
         initKitshnAcra()
     }
 
