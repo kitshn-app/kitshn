@@ -266,11 +266,14 @@ internal fun TandoorErrorSheetContent(
                 color = MaterialTheme.colorScheme.errorContainer,
                 contentColor = MaterialTheme.colorScheme.onErrorContainer
             ) {
-                Text(
-                    text = detail.ifBlank { stringResource(Res.string.error_dialog_refused_no_reason) },
-                    modifier = Modifier.padding(16.dp),
-                    textAlign = TextAlign.Center
-                )
+                // selectable, e.g. to copy a field error or look it up
+                SelectionContainer {
+                    Text(
+                        text = detail.ifBlank { stringResource(Res.string.error_dialog_refused_no_reason) },
+                        modifier = Modifier.padding(16.dp),
+                        textAlign = TextAlign.Center
+                    )
+                }
             }
         }
 
