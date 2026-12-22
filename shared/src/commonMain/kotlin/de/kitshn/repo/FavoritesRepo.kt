@@ -1,8 +1,6 @@
-package de.kitshn
+package de.kitshn.repo
 
 import androidx.compose.runtime.Composable
-import androidx.lifecycle.ViewModel
-import androidx.lifecycle.viewModelScope
 import de.kitshn.api.tandoor.TandoorClient
 import de.kitshn.api.tandoor.TandoorRequestState
 import de.kitshn.api.tandoor.TandoorApiException
@@ -11,18 +9,22 @@ import de.kitshn.api.tandoor.model.recipe.TandoorRecipeOverview
 import kitshn.shared.generated.resources.Res
 import kitshn.shared.generated.resources.internal_favorites_recipe_book_description
 import kitshn.shared.generated.resources.internal_favorites_recipe_book_name
+import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.launch
 import org.jetbrains.compose.resources.getString
 
 const val KITSHN_FAVORITE_RECIPE_BOOK_DESCRIPTION_TAG = "#KTSHNFAV"
 
-class FavoritesViewModel : ViewModel() {
+/** The "favorites" recipe book kitshn keeps on the Tandoor server (tagged via its description). */
+class FavoritesRepo(
+    private val scope: CoroutineScope
+) {
 
     var client: TandoorClient? = null
 
     fun init(client: TandoorClient) {
         this.client = client
-        viewModelScope.launch {
+        scope.launch {
             TandoorRequestState()
                 .wrapRequest { getFavoritesRecipeBook() }
         }

@@ -150,7 +150,7 @@ class PlanningTaste {
             book.createEntry(first.id)
             book.createEntry(second.id)
 
-            // book overview and book details (BooksDetails, FavoritesViewModel)
+            // book overview and book details (BooksDetails, FavoritesRepo)
             assertTrue(recipeBook.listAll().results.any { it.id == book.id })
             val entries = recipeBook.listAllEntries(bookId = book.id)
             assertEquals(setOf(first.id, second.id), entries.map { it.recipe }.toSet())

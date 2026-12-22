@@ -1,15 +1,15 @@
-package de.kitshn
+package de.kitshn.repo
 
 import kotlinx.coroutines.test.runTest
 import kotlin.test.Test
 import kotlin.test.assertFalse
 
-class FavoritesViewModelTest {
+class FavoritesRepoTest {
 
     @Test
     fun favoritesWithoutClientDoNothingInsteadOfCrashing() = runTest {
         // used to throw java.lang.Error("COULD_NOT_FETCH_BOOKS"), which TandoorRequestState doesn't catch
-        val favorites = FavoritesViewModel()
+        val favorites = FavoritesRepo(backgroundScope)
 
         favorites.addToFavorites(1)
         favorites.removeFromFavorites(1)

@@ -13,6 +13,7 @@ import de.kitshn.api.tandoor.TandoorClient
 import de.kitshn.api.tandoor.TandoorCredentials
 import de.kitshn.api.tandoor.TandoorApiException
 import de.kitshn.crash.reportHandledException
+import de.kitshn.repo.FavoritesRepo
 import de.kitshn.repo.FoodRepo
 import de.kitshn.repo.ShoppingListRepo
 import de.kitshn.repo.ShoppingRepo
@@ -80,7 +81,7 @@ class KitshnViewModel(
 
     val isOnline: StateFlow<Boolean> = session.isOnline
 
-    val favorites = FavoritesViewModel()
+    val favorites = FavoritesRepo(viewModelScope)
 
     val uiState = UiStateModel()
 

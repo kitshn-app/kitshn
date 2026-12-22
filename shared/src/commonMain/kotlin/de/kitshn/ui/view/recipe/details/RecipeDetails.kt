@@ -540,7 +540,7 @@ fun ViewRecipeDetails(
                     } else {
                         RecipeFavoriteButton(
                             recipeOverview = recipeOverview,
-                            favoritesViewModel = p.vm.favorites
+                            favorites = p.vm.favorites
                         )
 
                         IconButton(

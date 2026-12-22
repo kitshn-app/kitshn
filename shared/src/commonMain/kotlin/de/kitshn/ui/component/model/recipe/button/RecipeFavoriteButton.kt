@@ -8,7 +8,7 @@ import androidx.compose.material3.IconButton
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.ui.platform.LocalHapticFeedback
-import de.kitshn.FavoritesViewModel
+import de.kitshn.repo.FavoritesRepo
 import de.kitshn.api.tandoor.model.recipe.TandoorRecipeOverview
 import de.kitshn.api.tandoor.rememberTandoorRequestState
 import de.kitshn.handleTandoorRequestState
@@ -22,19 +22,19 @@ import org.jetbrains.compose.resources.stringResource
 @Composable
 fun RecipeFavoriteButton(
     recipeOverview: TandoorRecipeOverview,
-    favoritesViewModel: FavoritesViewModel
+    favorites: FavoritesRepo
 ) {
     val coroutineScope = rememberCoroutineScope()
     val hapticFeedback = LocalHapticFeedback.current
 
-    val isFavorite = favoritesViewModel.isFavorite(recipeOverview)
+    val isFavorite = favorites.isFavorite(recipeOverview)
 
     val toggleFavoriteRequestState = rememberTandoorRequestState()
 
     IconButton(onClick = {
         coroutineScope.launch {
             toggleFavoriteRequestState.wrapRequest {
-                favoritesViewModel.toggleFavorite(recipeOverview)
+                favorites.toggleFavorite(recipeOverview)
             }
 
             hapticFeedback.handleTandoorRequestState(toggleFavoriteRequestState)
