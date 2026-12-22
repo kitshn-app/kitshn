@@ -167,8 +167,10 @@ private fun handleServerTrustChallenge(
             NSURLCredential.credentialForTrust(serverTrust)
         )
     } else {
+        // Let URLSession reject it: it fails with NSURLErrorServerCertificateUntrusted, which
+        // counts as a TLS error (offers the mTLS dialog), while cancel() would look like "unreachable".
         Logger.e(TAG){ "Server trust evaluation failed"}
-        completionHandler.cancel()
+        completionHandler.default()
     }
 }
 
