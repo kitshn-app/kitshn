@@ -81,7 +81,7 @@ class KitshnViewModel(
 
     val isOnline: StateFlow<Boolean> = session.isOnline
 
-    val favorites = FavoritesRepo(viewModelScope)
+    val favorites = FavoritesRepo(viewModelScope, settings)
 
     val uiState = UiStateModel()
 

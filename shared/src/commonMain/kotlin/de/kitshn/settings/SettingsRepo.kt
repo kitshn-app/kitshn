@@ -17,10 +17,12 @@ import de.kitshn.api.tandoor.model.shopping.TandoorShoppingList
 import de.kitshn.api.tandoor.model.shopping.TandoorSupermarket
 import de.kitshn.json
 import de.kitshn.maybeDecodeFromString
+import de.kitshn.repo.FavoritesRecipeBookIdStore
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.map
 import kotlin.time.Clock
 import kotlin.time.ExperimentalTime
+import kotlinx.serialization.Serializable
 
 const val KEY_SETTINGS_APPEARANCE_SYSTEM_THEME = "appearance_system_theme"
 const val KEY_SETTINGS_APPEARANCE_DARK_THEME = "appearance_dark_theme"
@@ -71,14 +73,30 @@ const val KEY_SETTINGS_LATEST_VERSION_CHECK = "latest_version_check"
 const val KEY_SETTINGS_LATEST_BETA_VERSION_CHECK = "latest_beta_version_check"
 
 const val KEY_SETTINGS_FIRST_RUN_TIME = "first_run_time"
+const val KEY_SETTINGS_FAVORITES_RECIPE_BOOK = "favorites_recipe_book"
+
+@Serializable
+private data class RememberedFavoritesRecipeBook(val instanceUrl: String, val id: Int)
 
 @OptIn(ExperimentalSettingsApi::class)
 /** App settings (multiplatform-settings) plus the encrypted credential store. */
-class SettingsRepo {
+class SettingsRepo : FavoritesRecipeBookIdStore {
 
     val settings: Settings = Settings()
     private val obs: ObservableSettings = settings.makeObservable()
     private val secureStore = SecureCredentialStore()
+
+    // favorites recipe book, remembered per instance so it doesn't have to be searched every time
+    override fun getFavoritesRecipeBookId(instanceUrl: String): Int? =
+        settings.getStringOrNull(KEY_SETTINGS_FAVORITES_RECIPE_BOOK)
+            ?.let { json.maybeDecodeFromString<RememberedFavoritesRecipeBook>(it) }
+            ?.takeIf { it.instanceUrl == instanceUrl }
+            ?.id
+
+    override fun setFavoritesRecipeBookId(instanceUrl: String, id: Int) = settings.putString(
+        KEY_SETTINGS_FAVORITES_RECIPE_BOOK,
+        json.encodeToString(RememberedFavoritesRecipeBook(instanceUrl, id))
+    )
 
     // first run time (since unix epoch in seconds)
     val getFirstRunTime: Flow<Long> =

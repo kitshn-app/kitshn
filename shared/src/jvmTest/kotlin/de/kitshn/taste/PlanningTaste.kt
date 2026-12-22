@@ -171,6 +171,11 @@ class PlanningTaste {
             assertEquals("best of", book.description)
             assertTrue(recipeBook.list(query = book.name).results.any { it.id == book.id })
 
+            // FavoritesRepo loads its remembered favorites book directly by id
+            val retrieved = recipeBook.retrieve(book.id)
+            assertEquals(book.name, retrieved.name)
+            assertEquals("best of", retrieved.description)
+
             val entry = book.createEntry(dish.id)
             assertEquals(dish.id, entry.recipe)
             assertEquals(book.id, entry.book)

@@ -1,6 +1,7 @@
 package de.kitshn.api.tandoor.route
 
 import de.kitshn.api.tandoor.TandoorClient
+import de.kitshn.api.tandoor.getObject
 import de.kitshn.api.tandoor.model.TandoorPagedResponse
 import de.kitshn.api.tandoor.model.TandoorRecipeBook
 import de.kitshn.api.tandoor.model.TandoorRecipeBookEntry
@@ -32,6 +33,16 @@ class TandoorRecipeBookRoute(client: TandoorClient) : TandoorBaseRoute(client) {
         val recipeBook = TandoorRecipeBook.parse(
             this.client,
             client.postObject("/${PATH}", data).toString()
+        )
+
+        recipeBook.populate(client = client)
+        return recipeBook
+    }
+
+    suspend fun retrieve(id: Int): TandoorRecipeBook {
+        val recipeBook = TandoorRecipeBook.parse(
+            this.client,
+            client.getObject("/${PATH}${id}/").toString()
         )
 
         recipeBook.populate(client = client)

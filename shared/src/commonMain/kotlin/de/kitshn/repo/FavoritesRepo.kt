@@ -15,9 +15,16 @@ import org.jetbrains.compose.resources.getString
 
 const val KITSHN_FAVORITE_RECIPE_BOOK_DESCRIPTION_TAG = "#KTSHNFAV"
 
+/** Remembers the favorites recipe book id per Tandoor instance (implemented by SettingsRepo). */
+interface FavoritesRecipeBookIdStore {
+    fun getFavoritesRecipeBookId(instanceUrl: String): Int?
+    fun setFavoritesRecipeBookId(instanceUrl: String, id: Int)
+}
+
 /** The "favorites" recipe book kitshn keeps on the Tandoor server (tagged via its description). */
 class FavoritesRepo(
-    private val scope: CoroutineScope
+    private val scope: CoroutineScope,
+    private val bookIdStore: FavoritesRecipeBookIdStore
 ) {
 
     var client: TandoorClient? = null
@@ -39,26 +46,44 @@ class FavoritesRepo(
 
     private var _favoritesBookId: Int? = null
     private suspend fun getFavoritesRecipeBook(): TandoorRecipeBook? {
+        val client = client ?: return null
         try {
-            this.client?.container?.recipeBook?.get(_favoritesBookId)?.let {
+            client.container.recipeBook[_favoritesBookId]?.let {
                 return it
             }
 
-            val recipeBooks = client?.recipeBook?.listAll()?.results ?: return null
-
-            var favoritesBook = recipeBooks.firstOrNull {
-                it.description.endsWith(KITSHN_FAVORITE_RECIPE_BOOK_DESCRIPTION_TAG)
-            }
-            if(favoritesBook == null) favoritesBook = createNewFavoritesRecipeBook()
+            val favoritesBook = rememberedFavoritesRecipeBook(client)
+                ?: findFavoritesRecipeBook(client)
+                ?: createNewFavoritesRecipeBook()
 
             TandoorRequestState().wrapRequest { favoritesBook.listAllEntries() }
             _favoritesBookId = favoritesBook.id
+            bookIdStore.setFavoritesRecipeBookId(client.credentials.instanceUrl, favoritesBook.id)
 
             return favoritesBook
         } catch(e: TandoorApiException) {
             return null
         }
     }
+
+    /** The book remembered from an earlier search, if it still exists and still carries the tag. */
+    private suspend fun rememberedFavoritesRecipeBook(client: TandoorClient): TandoorRecipeBook? {
+        val id = bookIdStore.getFavoritesRecipeBookId(client.credentials.instanceUrl) ?: return null
+        val book = try {
+            client.recipeBook.retrieve(id)
+        } catch(e: TandoorApiException.Http) {
+            // deleted or no longer accessible
+            return null
+        }
+        return book.takeIf { it.isFavoritesRecipeBook() }
+    }
+
+    /** Looks through all recipe books for the tagged one (needs one request per page of books). */
+    private suspend fun findFavoritesRecipeBook(client: TandoorClient): TandoorRecipeBook? =
+        client.recipeBook.listAll().results.firstOrNull { it.isFavoritesRecipeBook() }
+
+    private fun TandoorRecipeBook.isFavoritesRecipeBook() =
+        description.endsWith(KITSHN_FAVORITE_RECIPE_BOOK_DESCRIPTION_TAG)
 
     @Composable
     fun isFavorite(recipe: TandoorRecipeOverview) = isFavorite(recipeId = recipe.id)
