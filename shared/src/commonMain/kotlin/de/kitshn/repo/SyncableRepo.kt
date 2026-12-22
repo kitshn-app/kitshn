@@ -2,6 +2,7 @@
 
 package de.kitshn.repo
 
+import androidx.sqlite.SQLiteException
 import co.touchlab.kermit.Logger
 import de.kitshn.api.tandoor.TandoorRequestsError
 import de.kitshn.db.dao.RepoMetaDao
@@ -51,6 +52,14 @@ abstract class SyncableRepo(
     val minInterval: Duration = 30.seconds,
     val reconcileInterval: Duration = 48.hours,
 ) {
+
+    companion object {
+        /**
+         * Called when a sync fails on the local database (e.g. a unique constraint hit by
+         * stale rows). The app wires this to wipe and rebuild the local cache.
+         */
+        var onLocalDatabaseError: ((SQLiteException) -> Unit)? = null
+    }
 
     protected abstract val repoMetaName: String
     protected val repoTag: String get() = "${repoMetaName}Repo"
@@ -109,6 +118,8 @@ abstract class SyncableRepo(
                 performSyncAction()
                 syncPendingAfter()
             } while (shouldRunAgain())
+        } catch (e: SQLiteException) {
+            handleLocalDatabaseError(e, "sync")
         } finally {
             _isSyncing.value = false
             mutex.unlock()
@@ -139,6 +150,11 @@ abstract class SyncableRepo(
         }
     }
 
+    protected fun handleLocalDatabaseError(e: SQLiteException, action: String) {
+        Logger.e(e, tag = repoTag) { "$repoMetaName $action failed on the local database" }
+        onLocalDatabaseError?.invoke(e)
+    }
+
     open suspend fun syncPendingBefore() {}
 
     open suspend fun syncPendingAfter() {}
@@ -160,6 +176,8 @@ abstract class SyncableRepo(
                 if (withinItemSyncInterval(localId)) return@launch
                 syncItem(localId)
                 markItemSynced(localId)
+            } catch (e: SQLiteException) {
+                handleLocalDatabaseError(e, "item sync")
             } finally {
                 mutex.unlock()
             }
@@ -183,6 +201,8 @@ abstract class SyncableRepo(
             executeReconcile(selectStrategy())
         } catch (e: TandoorRequestsError) {
             logSyncFailure(e, "reconcile")
+        } catch (e: SQLiteException) {
+            handleLocalDatabaseError(e, "reconcile")
         } finally {
             mutex.unlock()
         }
@@ -215,6 +235,8 @@ abstract class SyncableRepo(
                 }
             } catch (e: TandoorRequestsError) {
                 logSyncFailure(e, "reconcileInteractive")
+            } catch (e: SQLiteException) {
+                handleLocalDatabaseError(e, "reconcileInteractive")
             } finally {
                 _isSyncing.value = false
             }

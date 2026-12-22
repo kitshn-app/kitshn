@@ -7,10 +7,12 @@ import androidx.compose.runtime.snapshotFlow
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import androidx.navigation.NavHostController
+import androidx.sqlite.SQLiteException
 import co.touchlab.kermit.Logger
 import de.kitshn.api.tandoor.TandoorClient
 import de.kitshn.api.tandoor.TandoorCredentials
 import de.kitshn.api.tandoor.TandoorRequestsError
+import de.kitshn.crash.reportHandledException
 import de.kitshn.repo.FoodRepo
 import de.kitshn.repo.ShoppingListRepo
 import de.kitshn.repo.ShoppingRepo
@@ -102,6 +104,10 @@ class KitshnViewModel(
             navigateTo("main", "home")
             uiState.viewRecipe.set(id)
         }
+    }
+
+    init {
+        SyncableRepo.onLocalDatabaseError = { rebuildLocalDatabaseAfterError(it) }
     }
 
     private var initTime = 0L
@@ -245,6 +251,17 @@ class KitshnViewModel(
             sync()
             reconcile()
         }
+    }
+
+    // Only once per process, so an error that survives a rebuild can't loop wipe → sync → wipe.
+    private var localDatabaseRebuilt = false
+
+    private fun rebuildLocalDatabaseAfterError(error: SQLiteException) {
+        if (localDatabaseRebuilt) return
+        localDatabaseRebuilt = true
+        Logger.w(error) { "Local database error during sync, rebuilding local database" }
+        reportHandledException(error)
+        resetLocalDatabase()
     }
 
     fun deleteLocalDatabase() {

@@ -11,3 +11,7 @@ actual fun crashReportHandler(): ((error: Throwable?) -> Unit)? = {
         BugsnagKotlin.sendHandledException(it)
     }
 }
+
+actual fun reportHandledException(error: Throwable) {
+    BugsnagKotlin.sendHandledException(error)
+}

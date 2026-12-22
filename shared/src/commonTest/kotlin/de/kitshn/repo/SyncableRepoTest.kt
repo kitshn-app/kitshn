@@ -2,6 +2,7 @@
 
 package de.kitshn.repo
 
+import androidx.sqlite.SQLiteException
 import de.kitshn.api.tandoor.TandoorRequestsError
 import de.kitshn.db.dao.RepoMetaDao
 import de.kitshn.db.entity.RepoMetaEntity
@@ -199,6 +200,26 @@ class SyncableRepoTest {
         assertEquals(2, repo.fullReconciles)
         assertNull(dao.entries["fake"])
         assertFalse(repo.isSyncing.value)
+    }
+
+    @Test
+    fun localDatabaseErrorsAreReportedInsteadOfThrown() = runTest {
+        val reported = mutableListOf<SQLiteException>()
+        SyncableRepo.onLocalDatabaseError = { reported.add(it) }
+        try {
+            val repo = FakeRepo(dao)
+            repo.failWith = SQLiteException("UNIQUE constraint failed: unit.name")
+
+            repo.sync()
+            repo.reconcile()
+            repo.reconcileInteractive()
+
+            assertEquals(3, reported.size)
+            assertNull(dao.entries["fake"])
+            assertFalse(repo.isSyncing.value)
+        } finally {
+            SyncableRepo.onLocalDatabaseError = null
+        }
     }
 
     @Test

@@ -12,3 +12,8 @@ actual fun crashReportHandler(): ((error: Throwable?) -> Unit)? = {
         it.sendWithAcra()
     }
 }
+
+actual fun reportHandledException(error: Throwable) {
+    // Goes through the configured ACRA dialog, so the user still decides whether to send it.
+    error.sendWithAcra()
+}
