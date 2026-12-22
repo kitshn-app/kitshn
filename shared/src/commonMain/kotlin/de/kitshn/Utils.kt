@@ -32,6 +32,7 @@ import kitshn.shared.generated.resources.common_hour_short
 import kitshn.shared.generated.resources.common_minute_min
 import kitshn.shared.generated.resources.common_today
 import kitshn.shared.generated.resources.common_tomorrow
+import kitshn.shared.generated.resources.common_tomorrow_inline
 import kitshn.shared.generated.resources.common_yesterday
 import kotlinx.collections.immutable.toImmutableList
 import kotlinx.coroutines.delay
@@ -369,6 +370,27 @@ fun LocalDate.toHumanReadableDateLabel(): String {
     } else {
         this.format("dd. MMMM yyyy")
     }
+}
+
+/**
+ * Phrased for use inside a sentence (e.g. "until %s"): "18:30" for today, "tomorrow, 09:00",
+ * then weekdays / dates. Avoids the capitalized standalone labels like "Morgen" / "Übermorgen".
+ */
+@Composable
+fun Instant.toHumanReadableDateTimeLabel(): String {
+    val timeZone = TimeZone.currentSystemDefault()
+    val dateTime = toLocalDateTime(timeZone)
+    val today = Clock.System.now().toLocalDateTime(timeZone).date
+
+    val time = "${dateTime.hour.toString().padStart(2, '0')}:${dateTime.minute.toString().padStart(2, '0')}"
+    val date = when(dateTime.date.toEpochDays() - today.toEpochDays()) {
+        0L -> return time
+        1L -> stringResource(Res.string.common_tomorrow_inline)
+        in 2L..6L -> dateTime.date.format("EEEE")
+        else -> dateTime.date.toHumanReadableDateLabel()
+    }
+
+    return "$date, $time"
 }
 
 @Composable

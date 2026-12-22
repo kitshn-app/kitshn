@@ -15,9 +15,11 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.rounded.AddShoppingCart
 import androidx.compose.material.icons.rounded.Category
 import androidx.compose.material.icons.rounded.Check
 import androidx.compose.material.icons.rounded.Delete
+import androidx.compose.material.icons.rounded.Schedule
 import androidx.compose.material3.AssistChipDefaults
 import androidx.compose.material3.ElevatedAssistChip
 import androidx.compose.material3.ExperimentalMaterial3Api
@@ -61,6 +63,8 @@ import de.kitshn.ui.dialog.select.rememberSelectSupermarketCategoryDialogState
 import kitshn.shared.generated.resources.Res
 import kitshn.shared.generated.resources.action_delete
 import kitshn.shared.generated.resources.action_mark_as_done
+import kitshn.shared.generated.resources.action_shop_later
+import kitshn.shared.generated.resources.action_shop_now
 import kitshn.shared.generated.resources.common_category
 import kotlinx.coroutines.launch
 import org.jetbrains.compose.resources.stringResource
@@ -96,6 +100,7 @@ fun ShoppingListEntryDetailsBottomSheet(
     isOffline: Boolean,
     onCheck: (entries: List<TandoorShoppingListEntry>) -> Unit,
     onDelete: (entries: List<TandoorShoppingListEntry>) -> Unit,
+    onSetDelayed: (entries: List<TandoorShoppingListEntry>, delayed: Boolean) -> Unit,
     onChangeAmount: (entry: TandoorShoppingListEntry, amount: Double?) -> Unit,
     onChangeCategory: suspend (foodLocalId: Int, category: TandoorSupermarketCategory?) -> Unit,
     onClickMealplan: (mealplan: TandoorMealPlan) -> Unit,
@@ -172,6 +177,22 @@ fun ShoppingListEntryDetailsBottomSheet(
                 )
             },
             actions = {
+                // like the Tandoor web app: one postponed entry makes the whole line "shop now"
+                val anyDelayed = entries.any { it.isDelayed() }
+
+                IconButton(
+                    onClick = {
+                        onSetDelayed(entries.toList(), !anyDelayed)
+                        state.dismiss()
+                    }
+                ) {
+                    if(anyDelayed) {
+                        Icon(Icons.Rounded.AddShoppingCart, stringResource(Res.string.action_shop_now))
+                    } else {
+                        Icon(Icons.Rounded.Schedule, stringResource(Res.string.action_shop_later))
+                    }
+                }
+
                 IconButton(
                     onClick = {
                         onCheck(entries)

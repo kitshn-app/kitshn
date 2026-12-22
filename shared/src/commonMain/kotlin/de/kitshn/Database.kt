@@ -1,5 +1,6 @@
 package de.kitshn
 
+import androidx.room.AutoMigration
 import androidx.room.ConstructedBy
 import androidx.room.Database
 import androidx.room.RoomDatabase
@@ -47,8 +48,12 @@ import kotlinx.coroutines.IO
         SupermarketCategoryToSupermarketEntity::class,
         RepoMetaEntity::class,
     ],
-    version = 1,
-    exportSchema = true
+    version = 2,
+    exportSchema = true,
+    autoMigrations = [
+        // ShoppingItemEntity.delay_until
+        AutoMigration(from = 1, to = 2),
+    ]
 )
 @TypeConverters(Converters::class)
 @ConstructedBy(AppDatabaseConstructor::class)

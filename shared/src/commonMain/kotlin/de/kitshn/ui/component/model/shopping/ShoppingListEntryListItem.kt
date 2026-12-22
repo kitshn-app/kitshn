@@ -14,6 +14,7 @@ import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.rounded.ExpandMore
+import androidx.compose.material.icons.rounded.Schedule
 import androidx.compose.material3.AssistChipDefaults
 import androidx.compose.material3.ElevatedAssistChip
 import androidx.compose.material3.ExperimentalMaterial3ExpressiveApi
@@ -50,6 +51,7 @@ import de.kitshn.api.tandoor.model.shopping.TandoorShoppingList
 import de.kitshn.api.tandoor.model.shopping.TandoorShoppingListEntry
 import de.kitshn.api.tandoor.model.shopping.TandoorShoppingListEntryFood
 import de.kitshn.formatAmount
+import de.kitshn.toHumanReadableDateTimeLabel
 import de.kitshn.ui.modifier.loadingPlaceHolder
 import de.kitshn.ui.selectionMode.SelectionModeState
 import de.kitshn.ui.selectionMode.values.selectionModeListItemColors
@@ -58,7 +60,9 @@ import de.kitshn.ui.theme.Typography
 import de.kitshn.ui.theme.playfairDisplay
 import kitshn.shared.generated.resources.Res
 import kitshn.shared.generated.resources.action_more
+import kitshn.shared.generated.resources.action_shop_later
 import kitshn.shared.generated.resources.lorem_ipsum_short
+import kitshn.shared.generated.resources.shopping_list_delayed_until
 import org.jetbrains.compose.resources.stringResource
 
 @Composable
@@ -196,6 +200,12 @@ fun ShoppingListEntryListItem(
 
     val allChecked = entries.all { it.checked }
 
+    // open entries that are all postponed ("shop later")
+    val delayedUntil = entries.filter { !it.checked }
+        .takeIf { open -> open.isNotEmpty() && open.all { it.isDelayed() } }
+        ?.mapNotNull { it.delayedUntil() }
+        ?.minOrNull()
+
     val hapticFeedback = LocalHapticFeedback.current
 
     val colors = ListItemDefaults.selectionModeListItemColors(
@@ -209,7 +219,7 @@ fun ShoppingListEntryListItem(
 
     ListItem(
         modifier = modifier.fillMaxWidth()
-            .alpha(if(allChecked) 0.7f else 1f).run {
+            .alpha(if(allChecked || delayedUntil != null) 0.7f else 1f).run {
                 if(onClick != null) {
                     combinedClickable(
                         onClick = {
@@ -291,6 +301,33 @@ fun ShoppingListEntryListItem(
                 ).height(48.dp),
                 horizontalArrangement = Arrangement.spacedBy(8.dp)
             ) {
+                if(delayedUntil != null) Row(
+                    Modifier
+                        .padding(top = 8.dp, bottom = 8.dp)
+                        .height(32.dp)
+                        .clip(RoundedCornerShape(8.dp))
+                        .background(MaterialTheme.colorScheme.tertiaryContainer)
+                        .padding(start = 12.dp, end = 16.dp),
+                    horizontalArrangement = Arrangement.spacedBy(8.dp),
+                    verticalAlignment = Alignment.CenterVertically
+                ) {
+                    Icon(
+                        Icons.Rounded.Schedule,
+                        contentDescription = stringResource(Res.string.action_shop_later),
+                        modifier = Modifier.size(18.dp),
+                        tint = MaterialTheme.colorScheme.onTertiaryContainer
+                    )
+
+                    Text(
+                        text = stringResource(
+                            Res.string.shopping_list_delayed_until,
+                            delayedUntil.toHumanReadableDateTimeLabel()
+                        ),
+                        color = MaterialTheme.colorScheme.onTertiaryContainer,
+                        fontWeight = FontWeight.Medium
+                    )
+                }
+
                 amountChips.forEach {
                     Box(
                         Modifier

@@ -9,10 +9,12 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.rounded.Add
+import androidx.compose.material.icons.rounded.AddShoppingCart
 import androidx.compose.material.icons.rounded.Check
 import androidx.compose.material.icons.rounded.CleaningServices
 import androidx.compose.material.icons.rounded.Delete
 import androidx.compose.material.icons.rounded.RemoveShoppingCart
+import androidx.compose.material.icons.rounded.Schedule
 import androidx.compose.material.icons.rounded.Storefront
 import androidx.compose.material3.CenterAlignedTopAppBar
 import androidx.compose.material3.ExperimentalMaterial3Api
@@ -90,6 +92,8 @@ import kitshn.shared.generated.resources.action_add
 import kitshn.shared.generated.resources.action_clear
 import kitshn.shared.generated.resources.action_delete
 import kitshn.shared.generated.resources.action_mark_as_done
+import kitshn.shared.generated.resources.action_shop_later
+import kitshn.shared.generated.resources.action_shop_now
 import kitshn.shared.generated.resources.action_start_shopping_mode
 import kitshn.shared.generated.resources.navigation_shopping
 import kitshn.shared.generated.resources.shopping_list_empty
@@ -126,6 +130,7 @@ fun RouteMainSubrouteShopping(
     val entriesClearRequestState = rememberTandoorRequestState()
     val entriesDeleteRequestState = rememberTandoorRequestState()
     val entriesCheckRequestState = rememberTandoorRequestState()
+    val entriesDelayRequestState = rememberTandoorRequestState()
 
     val actionRequestState = rememberTandoorRequestState()
 
@@ -218,6 +223,28 @@ fun RouteMainSubrouteShopping(
                     )
                 },
                 actions = {
+                    // shop now only when every open selected entry is already postponed
+                    val selectedOpenEntries = selectionModeState.selectedItems
+                        .flatMap { id -> vm.entries.filter { it.food.id == id && !it.checked } }
+                    val allDelayed = selectedOpenEntries.isNotEmpty() &&
+                            selectedOpenEntries.all { it.isDelayed() }
+
+                    IconButton(
+                        onClick = {
+                            runSelectionAction(entriesDelayRequestState) { ids ->
+                                shoppingRepo.setDelayedBulk(ids, delayed = !allDelayed)
+                            }
+                        }
+                    ) {
+                        IconWithState(
+                            imageVector = if(allDelayed) Icons.Rounded.AddShoppingCart else Icons.Rounded.Schedule,
+                            contentDescription = stringResource(
+                                if(allDelayed) Res.string.action_shop_now else Res.string.action_shop_later
+                            ),
+                            state = entriesDelayRequestState.state.toIconWithState()
+                        )
+                    }
+
                     IconButton(
                         onClick = {
                             runSelectionAction(entriesCheckRequestState) { ids ->
@@ -480,6 +507,14 @@ fun RouteMainSubrouteShopping(
                 coroutineScope.launch {
                     actionRequestState.wrapRequest {
                         shoppingRepo.deleteBulk(entries.map { e -> e.id })
+                    }
+                    hapticFeedback.handleTandoorRequestState(actionRequestState)
+                }
+            },
+            onSetDelayed = { entries, delayed ->
+                coroutineScope.launch {
+                    actionRequestState.wrapRequest {
+                        shoppingRepo.setDelayedBulk(entries.map { e -> e.id }, delayed)
                     }
                     hapticFeedback.handleTandoorRequestState(actionRequestState)
                 }

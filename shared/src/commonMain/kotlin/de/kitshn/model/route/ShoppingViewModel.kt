@@ -20,10 +20,16 @@ import de.kitshn.withLeadingZeros
 import kitshn.shared.generated.resources.Res
 import kitshn.shared.generated.resources.common_ungrouped
 import kitshn.shared.generated.resources.shopping_list_items_done
+import kitshn.shared.generated.resources.shopping_list_items_later
+import kotlinx.coroutines.Job
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.collectLatest
 import kotlinx.coroutines.launch
 import org.jetbrains.compose.resources.getString
+import kotlin.time.Clock
+import kotlin.time.Instant
+
+private const val LATER_GROUP_ID = Int.MAX_VALUE - 1
 
 open class ShoppingListItemModel(
     val key: String
@@ -53,7 +59,9 @@ class GroupDividerShoppingListItemModel(
 class ShoppingViewModel(
     val p: RouteParameters,
     val additionalShoppingSettingsChipRowState: AdditionalShoppingSettingsChipRowState,
-    val moveDoneToBottom: Boolean = false
+    val moveDoneToBottom: Boolean = false,
+    /** leave out "shop later" entries entirely instead of listing them in a trailing "Later" group */
+    val hideDelayed: Boolean = false
 ) : ViewModel() {
 
     val client = p.vm.tandoorClient
@@ -112,9 +120,14 @@ class ShoppingViewModel(
         }
     }
 
+    private var delayExpiryJob: Job? = null
+
     suspend fun renderItems() {
         items.clear()
         if(entries.isEmpty()) return
+
+        val now = Clock.System.now()
+        scheduleDelayExpiryRender(now)
 
         val supermarketCategoryIdToOrder =
             additionalShoppingSettingsChipRowState.supermarket?.category_to_supermarket?.associate {
@@ -140,6 +153,10 @@ class ShoppingViewModel(
                 !supermarketCategoryIdToOrder.containsKey(it.food.supermarket_category?.id)
             }
         }
+
+        // checked entries stay where they are, only open "shop later" entries move aside
+        val laterEntries = entries.filter { !it.checked && it.isDelayed(now) }
+        entries.removeAll(laterEntries)
 
         // group by selected variable
         when(additionalShoppingSettingsChipRowState.grouping) {
@@ -317,8 +334,35 @@ class ShoppingViewModel(
             }
         }
 
+        if(!hideDelayed && laterEntries.isNotEmpty()) {
+            items.add(
+                GroupHeaderShoppingListItemModel(
+                    id = LATER_GROUP_ID,
+                    label = getString(Res.string.shopping_list_items_later)
+                )
+            )
+
+            combineEntriesByFood(LATER_GROUP_ID, laterEntries)
+        }
+
         if(items.lastOrNull() is GroupDividerShoppingListItemModel)
             items.removeLastOrNull()
+    }
+
+    /** re-renders once the next delay runs out so the entry moves back out of "Later" */
+    private fun scheduleDelayExpiryRender(now: Instant) {
+        delayExpiryJob?.cancel()
+        delayExpiryJob = null
+
+        val nextExpiry = entries.mapNotNull { it.delayedUntil() }
+            .filter { it > now }
+            .minOrNull() ?: return
+
+        delayExpiryJob = viewModelScope.launch {
+            delay(nextExpiry - now)
+            delayExpiryJob = null
+            renderItems()
+        }
     }
 
     private fun combineEntriesByFood(

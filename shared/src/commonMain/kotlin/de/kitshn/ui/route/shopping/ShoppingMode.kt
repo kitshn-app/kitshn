@@ -82,7 +82,8 @@ fun RouteShoppingMode(
         ShoppingViewModel(
             p = p,
             additionalShoppingSettingsChipRowState = additionalShoppingSettingsChipRowState,
-            moveDoneToBottom = true
+            moveDoneToBottom = true,
+            hideDelayed = true
         )
     }
 ) {
@@ -273,6 +274,14 @@ fun RouteShoppingMode(
                 coroutineScope.launch {
                     actionRequestState.wrapRequest {
                         shoppingRepo.deleteBulk(entries.map { it.id })
+                    }
+                    hapticFeedback.handleTandoorRequestState(actionRequestState)
+                }
+            },
+            onSetDelayed = { entries, delayed ->
+                coroutineScope.launch {
+                    actionRequestState.wrapRequest {
+                        shoppingRepo.setDelayedBulk(entries.map { it.id }, delayed)
                     }
                     hapticFeedback.handleTandoorRequestState(actionRequestState)
                 }

@@ -8,6 +8,7 @@ import de.kitshn.api.tandoor.model.shopping.TandoorShoppingListEntry
 import de.kitshn.api.tandoor.patchObject
 import de.kitshn.api.tandoor.postObject
 import de.kitshn.json
+import kotlinx.serialization.json.JsonNull
 import kotlinx.serialization.json.JsonPrimitive
 import kotlinx.serialization.json.buildJsonArray
 import kotlinx.serialization.json.buildJsonObject
@@ -85,11 +86,13 @@ class TandoorShoppingRoute(client: TandoorClient) : TandoorBaseRoute(client) {
         mealPlanId: Int? = null,
         listRecipeId: Long? = null,
         order: Long? = null,
-        checked: Boolean = false
+        checked: Boolean = false,
+        delayUntil: String? = null
     ): TandoorShoppingListEntry {
         val data = buildJsonObject {
             put("amount", JsonPrimitive(amount))
             put("checked", JsonPrimitive(checked))
+            if (delayUntil != null) put("delay_until", JsonPrimitive(delayUntil))
             if (order != null) put("order", JsonPrimitive(order))
             if (mealPlanId != null) put("mealplan_id", JsonPrimitive(mealPlanId))
             if (listRecipeId != null) put("list_recipe", JsonPrimitive(listRecipeId))
@@ -168,11 +171,17 @@ class TandoorShoppingRoute(client: TandoorClient) : TandoorBaseRoute(client) {
         unitId: Int? = null,
         unitName: String? = null,
         clearUnit: Boolean = false,
+        delayUntil: String? = null,
+        clearDelay: Boolean = false,
     ): TandoorShoppingListEntry {
         val data = buildJsonObject {
             if (amount != null) put("amount", JsonPrimitive(amount))
             when {
-                clearUnit -> put("unit", kotlinx.serialization.json.JsonNull)
+                clearDelay -> put("delay_until", JsonNull)
+                delayUntil != null -> put("delay_until", JsonPrimitive(delayUntil))
+            }
+            when {
+                clearUnit -> put("unit", JsonNull)
                 unitId != null || unitName != null -> put("unit", buildJsonObject {
                     if (unitId != null && unitId > 0) put("id", JsonPrimitive(unitId))
                     if (unitName != null) put("name", JsonPrimitive(unitName))

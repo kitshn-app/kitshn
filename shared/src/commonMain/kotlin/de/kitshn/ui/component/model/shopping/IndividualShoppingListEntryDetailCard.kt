@@ -5,10 +5,12 @@ import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.rounded.Check
 import androidx.compose.material.icons.rounded.Edit
+import androidx.compose.material.icons.rounded.Schedule
 import androidx.compose.material3.AssistChipDefaults
 import androidx.compose.material3.Card
 import androidx.compose.material3.ElevatedAssistChip
@@ -31,13 +33,16 @@ import de.kitshn.api.tandoor.model.shopping.TandoorShoppingListEntry
 import de.kitshn.formatAmount
 import de.kitshn.parseTandoorDate
 import de.kitshn.toHumanReadableDateLabel
+import de.kitshn.toHumanReadableDateTimeLabel
 import de.kitshn.ui.theme.Typography
 import de.kitshn.ui.theme.playfairDisplay
 import kitshn.shared.generated.resources.Res
 import kitshn.shared.generated.resources.action_edit_entry
 import kitshn.shared.generated.resources.action_mark_as_done
+import kitshn.shared.generated.resources.action_shop_later
 import kitshn.shared.generated.resources.common_by
 import kitshn.shared.generated.resources.common_plural_portion
+import kitshn.shared.generated.resources.shopping_list_delayed_until
 import org.jetbrains.compose.resources.pluralStringResource
 import org.jetbrains.compose.resources.stringResource
 import kotlin.math.roundToInt
@@ -115,6 +120,32 @@ fun IndividualShoppingListEntryDetailCard(
                         horizontalArrangement = Arrangement.spacedBy(8.dp),
                         verticalAlignment = Alignment.CenterVertically
                     ) {
+                        val delayedUntil = entry.delayedUntil()?.takeIf { entry.isDelayed() }
+                        if(delayedUntil != null) ElevatedAssistChip(
+                            leadingIcon = {
+                                Icon(
+                                    Icons.Rounded.Schedule,
+                                    stringResource(Res.string.action_shop_later),
+                                    Modifier.size(AssistChipDefaults.IconSize)
+                                )
+                            },
+                            label = {
+                                Text(
+                                    text = stringResource(
+                                        Res.string.shopping_list_delayed_until,
+                                        delayedUntil.toHumanReadableDateTimeLabel()
+                                    )
+                                )
+                            },
+                            colors = AssistChipDefaults.elevatedAssistChipColors(
+                                containerColor = MaterialTheme.colorScheme.tertiaryContainer,
+                                labelColor = MaterialTheme.colorScheme.onTertiaryContainer,
+                                leadingIconContentColor = MaterialTheme.colorScheme.onTertiaryContainer
+                            ),
+                            elevation = AssistChipDefaults.elevatedAssistChipElevation(0.dp),
+                            onClick = { }
+                        )
+
                         if(entry.amount != 0.0) ElevatedAssistChip(
                             label = {
                                 Text(

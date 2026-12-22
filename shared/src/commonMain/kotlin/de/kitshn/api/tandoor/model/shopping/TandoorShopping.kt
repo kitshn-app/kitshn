@@ -15,6 +15,8 @@ import kotlinx.serialization.Serializable
 import kotlinx.serialization.Transient
 import kotlinx.serialization.json.JsonPrimitive
 import kotlinx.serialization.json.buildJsonObject
+import kotlin.time.Clock
+import kotlin.time.Instant
 
 @Serializable
 data class TandoorParsedIngredient(
@@ -37,12 +39,20 @@ class TandoorShoppingListEntry(
     var _checked: Boolean,
     val created_by: TandoorShoppingListEntryCreatedBy,
     val created_at: String? = null,
-    val list_recipe_data: TandoorShoppingListEntryListRecipeData? = null
+    val list_recipe_data: TandoorShoppingListEntryListRecipeData? = null,
+    val delay_until: String? = null
 ) {
     @Transient
     var client: TandoorClient? = null
 
     var checked by mutableStateOf(_checked)
+
+    /** Entries are "shop later" while [delay_until] lies in the future (same rule as the Tandoor web app) */
+    fun isDelayed(now: Instant = Clock.System.now()): Boolean =
+        delayedUntil()?.let { it > now } ?: false
+
+    fun delayedUntil(): Instant? =
+        delay_until?.let { runCatching { Instant.parse(it) }.getOrNull() }
 
     var destroyed = false
     @Transient

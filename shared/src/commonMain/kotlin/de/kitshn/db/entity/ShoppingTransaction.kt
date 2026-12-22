@@ -13,6 +13,7 @@ enum class ShoppingListEntryOfflineActions {
     DELETE,
     UPDATE_AMOUNT,
     UPDATE_UNIT,
+    UPDATE_DELAY,
 }
 
 @Entity(

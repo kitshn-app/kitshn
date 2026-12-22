@@ -54,6 +54,8 @@
     <string name="action_import">Importieren</string>
     <string name="action_manage_recipe_books">Rezeptbücher verwalten</string>
     <string name="action_mark_as_done">Als fertig markieren</string>
+    <string name="action_shop_later">Später kaufen</string>
+    <string name="action_shop_now">Jetzt kaufen</string>
     <string name="action_minus">Minus</string>
     <string name="action_minus_one_week">- eine Woche</string>
     <string name="action_more">Mehr</string>
@@ -183,6 +185,7 @@
     <string name="common_title_image">Titelbild</string>
     <string name="common_today">Heute</string>
     <string name="common_tomorrow">Morgen</string>
+    <string name="common_tomorrow_inline">morgen</string>
     <string name="common_total">Total</string>
     <string name="common_ungrouped">Ungruppiert</string>
     <string name="common_unit">Einheit</string>
@@ -383,6 +386,8 @@
     <string name="share_wrapper_dialog_title">Share-Wrapper nutzen?</string>
     <string name="shopping_list_empty">Es gibt im Moment keine Einträge auf der Einkaufsliste.</string>
     <string name="shopping_list_items_done">Erledigt</string>
+    <string name="shopping_list_items_later">Später</string>
+    <string name="shopping_list_delayed_until">bis %1$s</string>
     <string name="shortcuts_new_instance_label_long">Neue Instanz öffnen</string>
     <string name="shortcuts_new_instance_label_short">Neue Instanz</string>
     <string name="tandoor_compatibility_full_compatibility_description">…Die App ist vollständig mit deinem Tandoor-Server kompatibel!</string>

@@ -12,26 +12,34 @@ import de.kitshn.db.entity.ShoppingListEntryOfflineActions.CHECK
 import de.kitshn.db.entity.ShoppingListEntryOfflineActions.DELETE
 import de.kitshn.db.entity.ShoppingListEntryOfflineActions.UNCHECK
 import de.kitshn.db.entity.ShoppingListEntryOfflineActions.UPDATE_AMOUNT
+import de.kitshn.db.entity.ShoppingListEntryOfflineActions.UPDATE_DELAY
 import de.kitshn.db.entity.ShoppingListEntryOfflineActions.UPDATE_UNIT
 import de.kitshn.db.entity.ShoppingTransactionEntity
 import de.kitshn.db.entity.toEntity
 import de.kitshn.db.entity.toModel
 import de.kitshn.session.TandoorSession
+import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.launch
+import kotlin.time.Clock
 import kotlin.time.Duration
+import kotlin.time.Duration.Companion.hours
 import kotlin.time.Duration.Companion.seconds
+import kotlin.time.Instant
 
 private val OFFLINE_CREATED_BY = TandoorShoppingListEntryCreatedBy(
     id = 0, username = "", display_name = "",
 )
 
 private val TERMINAL_ACTIONS = setOf(CHECK, UNCHECK, DELETE)
-private val FIELD_ACTIONS = setOf(UPDATE_AMOUNT, UPDATE_UNIT)
+private val FIELD_ACTIONS = setOf(UPDATE_AMOUNT, UPDATE_UNIT, UPDATE_DELAY)
+
+// Tandoor's own default for UserPreference.default_delay
+private const val FALLBACK_DELAY_HOURS = 4.0
 
 data class TandoorShoppingListEntryCreationRequest(
     val foodName: String,
@@ -74,11 +82,14 @@ class ShoppingRepo(
 
     override suspend fun performInteractiveReconcile(): ReconcileResult? {
         syncPending()
+        defaultDelayHours = null
         return performFullReconcile()
     }
 
     override suspend fun performFullReconcile(): ReconcileResult? {
         val client = session.client ?: return null
+        if (defaultDelayHours == null) fetchDefaultDelay(client)
+
         val remoteItems = client.shopping.listAll().results
 
         supermarketCategoryRepo.upsertAll(remoteItems.mapNotNull { it.food.supermarket_category })
@@ -146,6 +157,37 @@ class ShoppingRepo(
         return dao.getWithRelationsById(entryId)?.toModel()
     }
 
+    /**
+     * "Shop later" (`delayed = true`) postpones entries by the user's Tandoor default delay,
+     * "shop now" clears the delay again.
+     */
+    suspend fun setDelayedBulk(entryIds: Collection<Int>, delayed: Boolean) {
+        if (entryIds.isEmpty()) return
+        val delayUntil = if (delayed) {
+            val until = Clock.System.now() + (defaultDelayHours ?: FALLBACK_DELAY_HOURS).hours
+            Instant.fromEpochSeconds(until.epochSeconds).toString()
+        } else {
+            null
+        }
+        entryIds.forEach { id ->
+            dao.updateDelayUntil(id, delayUntil)
+            dao.insertTransaction(ShoppingTransactionEntity(entryId = id, action = UPDATE_DELAY))
+        }
+        scheduleSyncPending()
+    }
+
+    // fetched alongside reconciles so "shop later" works offline with the last known value
+    private var defaultDelayHours: Double? = null
+
+    private suspend fun fetchDefaultDelay(client: TandoorClient) {
+        try {
+            defaultDelayHours = client.userPreference.fetch().defaultDelayHours
+        } catch (e: Exception) {
+            if (e is CancellationException) throw e
+            Logger.w(e, tag = repoTag) { "Couldn't fetch default shopping delay" }
+        }
+    }
+
     suspend fun toggleCheck(entryId: Int, checked: Boolean) =
         toggleCheckBulk(listOf(entryId), checked)
 
@@ -200,6 +242,7 @@ class ShoppingRepo(
                     listRecipeId = item.list_recipe,
                     order = item.order,
                     checked = item.checked,
+                    delayUntil = item.delay_until,
                 )
             } ?: continue
 
@@ -262,6 +305,7 @@ class ShoppingRepo(
     ): Boolean {
         val dirtyAmount = actions.any { it.action == UPDATE_AMOUNT }
         val dirtyUnit = actions.any { it.action == UPDATE_UNIT }
+        val dirtyDelay = actions.any { it.action == UPDATE_DELAY }
         val row = dao.getWithRelationsById(entryId) ?: return true
         val item = row.item
         val unit = row.unit
@@ -273,6 +317,8 @@ class ShoppingRepo(
                 unitId = if (dirtyUnit) unit?.remoteId else null,
                 unitName = if (dirtyUnit && unit != null && unit.remoteId == null) unit.name else null,
                 clearUnit = dirtyUnit && unit == null,
+                delayUntil = if (dirtyDelay) item.delay_until else null,
+                clearDelay = dirtyDelay && item.delay_until == null,
             )
         } != null
     }

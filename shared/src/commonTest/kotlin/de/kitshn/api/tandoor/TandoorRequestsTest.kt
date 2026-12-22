@@ -117,6 +117,46 @@ class TandoorRequestsTest {
         assertEquals("Pepper", result["name"]?.jsonPrimitive?.content)
     }
 
+    // -- Shopping list entries
+
+    private val shoppingEntryJson = """
+        {"id":3,"food":{"id":1,"name":"Milk"},"amount":1.0,"order":0,"checked":false,
+         "created_by":{"id":1,"username":"u","display_name":"U"},
+         "delay_until":"2026-12-22T18:00:00+01:00"}
+    """.trimIndent()
+
+    private fun shoppingClient() = client(handler = { respond(shoppingEntryJson, HttpStatusCode.OK, jsonHeaders) })
+
+    @Test
+    fun shopLaterSendsDelayUntil() = runTest {
+        val entry = shoppingClient().shopping.partialUpdate(3, delayUntil = "2026-12-22T17:00:00Z")
+
+        val request = requests.single()
+        assertEquals(HttpMethod.Patch, request.method)
+        assertEquals("$instanceUrl/api/shopping-list-entry/3/", request.url.toString())
+        assertEquals("""{"delay_until":"2026-12-22T17:00:00Z"}""", request.body.toByteArray().decodeToString())
+        assertEquals("2026-12-22T18:00:00+01:00", entry.delay_until)
+    }
+
+    @Test
+    fun shopNowClearsDelayUntil() = runTest {
+        shoppingClient().shopping.partialUpdate(3, clearDelay = true)
+        assertEquals("""{"delay_until":null}""", requests.single().body.toByteArray().decodeToString())
+    }
+
+    @Test
+    fun amountUpdateLeavesDelayUntouched() = runTest {
+        shoppingClient().shopping.partialUpdate(3, amount = 2.0)
+        assertEquals("""{"amount":2.0}""", requests.single().body.toByteArray().decodeToString())
+    }
+
+    @Test
+    fun offlineDelayIsSentOnCreate() = runTest {
+        shoppingClient().shopping.add(amount = 1.0, foodName = "Milk", delayUntil = "2026-12-22T17:00:00Z")
+        val body = requests.single().body.toByteArray().decodeToString()
+        assertTrue(body.contains(""""delay_until":"2026-12-22T17:00:00Z"""), body)
+    }
+
     // -- Error classification
 
     @Test

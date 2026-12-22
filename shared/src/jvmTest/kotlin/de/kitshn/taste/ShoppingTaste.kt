@@ -7,6 +7,9 @@ import kotlin.test.assertFalse
 import kotlin.test.assertNotNull
 import kotlin.test.assertNull
 import kotlin.test.assertTrue
+import kotlin.time.Clock
+import kotlin.time.Duration.Companion.hours
+import kotlin.time.Instant
 
 /** Shopping list entries, following the operations ShoppingRepo replays against the server. */
 class ShoppingTaste {
@@ -89,6 +92,50 @@ class ShoppingTaste {
         } finally {
             shopping.delete(entry.id)
         }
+    }
+
+    @Test
+    fun shopLaterAndShopNow() = taste {
+        val entry = addWithNewFood(amount = 1.0, foodName = tasteName("Taste Butter"))
+        try {
+            // ShoppingRepo pushes delays as second-precision UTC instants
+            val until = Instant.fromEpochSeconds((Clock.System.now() + 4.hours).epochSeconds)
+
+            val delayed = shopping.partialUpdate(entry.id, delayUntil = until.toString())
+            assertEquals(until, delayed.delayedUntil())
+            assertTrue(delayed.isDelayed())
+
+            // delta sync must see the change and the server must not filter delayed entries
+            val listed = shopping.listAll().results.first { it.id == entry.id }
+            assertEquals(until, listed.delayedUntil())
+
+            val undelayed = shopping.partialUpdate(entry.id, clearDelay = true)
+            assertNull(undelayed.delay_until)
+            assertFalse(undelayed.isDelayed())
+        } finally {
+            shopping.delete(entry.id)
+        }
+    }
+
+    @Test
+    fun entryCreatedOfflineKeepsItsDelay() = taste {
+        val existing = food.create(tasteName("Taste Yeast"))
+        val until = Instant.fromEpochSeconds((Clock.System.now() + 4.hours).epochSeconds)
+        val entry = shopping.add(
+            amount = 1.0, foodId = existing.id, foodName = existing.name, delayUntil = until.toString()
+        )
+        try {
+            assertEquals(until, entry.delayedUntil())
+        } finally {
+            shopping.delete(entry.id)
+            food.delete(existing.id)
+        }
+    }
+
+    @Test
+    fun defaultDelayIsReadable() = taste {
+        // used as the "shop later" duration
+        assertNotNull(userPreference.fetch().defaultDelayHours)
     }
 
     @Test

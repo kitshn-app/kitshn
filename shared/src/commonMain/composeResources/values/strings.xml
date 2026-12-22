@@ -64,6 +64,8 @@
     <string name="action_import">Import</string>
     <string name="action_manage_recipe_books">Manage recipe books</string>
     <string name="action_mark_as_done">Mark as done</string>
+    <string name="action_shop_later">Shop later</string>
+    <string name="action_shop_now">Shop now</string>
     <string name="action_minus">Lower</string>
     <string name="action_minus_one_week">- one week</string>
     <string name="action_more">More</string>
@@ -215,6 +217,7 @@
     <string name="common_title_image">Cover image</string>
     <string name="common_today">Today</string>
     <string name="common_tomorrow">Tomorrow</string>
+    <string name="common_tomorrow_inline">tomorrow</string>
     <string name="common_total">total</string>
     <string name="common_ungrouped">Ungrouped</string>
     <string name="common_unit">Unit</string>
@@ -476,6 +479,8 @@
     <string name="shopping_list_dialog_clear_only_done">Only delete entries marked as » Done «</string>
     <string name="shopping_list_empty">There are currently no items on the shopping list.</string>
     <string name="shopping_list_items_done">Done</string>
+    <string name="shopping_list_items_later">Later</string>
+    <string name="shopping_list_delayed_until">until %1$s</string>
 
     <string name="shortcuts_new_instance_label_long">Create new instance</string>
     <string name="shortcuts_new_instance_label_short">New instance</string>

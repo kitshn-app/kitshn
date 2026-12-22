@@ -68,6 +68,12 @@ interface ShoppingDao {
         unitId: Int?,
     )
 
+    @Query("UPDATE ShoppingItemEntity SET delay_until = :delayUntil WHERE id = :id")
+    suspend fun updateDelayUntil(
+        id: Int,
+        delayUntil: String?,
+    )
+
     @Query("UPDATE ShoppingItemEntity SET lastSyncError = :error WHERE id = :id")
     suspend fun updateSyncError(
         id: Int,

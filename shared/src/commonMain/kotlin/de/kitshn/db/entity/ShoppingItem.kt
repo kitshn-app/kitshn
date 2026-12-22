@@ -46,6 +46,7 @@ data class ShoppingItemEntity(
     val list_recipe_data: TandoorShoppingListEntryListRecipeData? = null,
     val meal_plan_id: Int? = null,
     val lastSyncError: String? = null,
+    val delay_until: String? = null,
 )
 
 data class ShoppingItemWithRelations(
@@ -69,7 +70,8 @@ fun ShoppingItemWithRelations.toModel(): TandoorShoppingListEntry? {
         _checked = item.checked,
         created_by = item.created_by,
         created_at = item.created_at,
-        list_recipe_data = item.list_recipe_data
+        list_recipe_data = item.list_recipe_data,
+        delay_until = item.delay_until
     )
 }
 
@@ -97,4 +99,5 @@ fun TandoorShoppingListEntry.toEntity(
     created_by = created_by,
     created_at = created_at,
     list_recipe_data = list_recipe_data,
+    delay_until = delay_until,
 )
