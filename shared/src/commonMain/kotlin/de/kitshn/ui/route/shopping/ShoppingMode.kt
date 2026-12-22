@@ -37,7 +37,6 @@ import coil3.PlatformContext
 import coil3.compose.LocalPlatformContext
 import de.kitshn.KeepScreenOn
 import de.kitshn.api.tandoor.TandoorRequestStateState
-import de.kitshn.api.tandoor.rememberTandoorRequestState
 import de.kitshn.handleTandoorRequestState
 import de.kitshn.model.route.GroupDividerShoppingListItemModel
 import de.kitshn.model.route.GroupHeaderShoppingListItemModel
@@ -97,8 +96,6 @@ fun RouteShoppingMode(
     val shoppingListEntryDetailsBottomSheetState =
         rememberShoppingListEntryDetailsBottomSheetState()
 
-    val actionRequestState = rememberTandoorRequestState()
-    val entriesCheckRequestState = rememberTandoorRequestState()
 
     val scrollBehavior = TopAppBarDefaults.pinnedScrollBehavior(rememberTopAppBarState())
 
@@ -108,7 +105,6 @@ fun RouteShoppingMode(
         p.vm.settings.getIngredientsShowFractionalValues.collectAsState(initial = true)
 
     val client = p.vm.tandoorClient
-    val shoppingRepo = p.vm.shoppingRepo
 
     // update shopping list entries
     LaunchedEffect(client) {
@@ -194,14 +190,8 @@ fun RouteShoppingMode(
                                             showFractionalValues = ingredientsShowFractionalValues.value,
                                             enlarge = enlargeShoppingMode.value,
                                             onClick = {
-                                                val allChecked = item.entries.all { e -> e.checked }
                                                 coroutineScope.launch {
-                                                    entriesCheckRequestState.wrapRequest {
-                                                        shoppingRepo.toggleCheckBulk(
-                                                            item.entries.map { e -> e.id },
-                                                            checked = !allChecked
-                                                        )
-                                                    }
+                                                    vm.toggleChecked(item.entries).join()
                                                     hapticFeedback.performHapticFeedback(
                                                         HapticFeedbackType.SegmentTick
                                                     )
@@ -254,61 +244,46 @@ fun RouteShoppingMode(
         )
 
         ShoppingListEntryDetailsBottomSheet(
-            client = it,
             showFractionalValues = ingredientsShowFractionalValues.value,
             state = shoppingListEntryDetailsBottomSheetState,
             isOffline = !p.vm.isOnline.collectAsState().value,
             onCheck = { entries ->
-                val allChecked = entries.all { it.checked }
                 coroutineScope.launch {
-                    actionRequestState.wrapRequest {
-                        shoppingRepo.toggleCheckBulk(
-                            entries.map { it.id },
-                            checked = !allChecked
-                        )
-                    }
+                    vm.toggleChecked(entries).join()
                     hapticFeedback.performHapticFeedback(HapticFeedbackType.SegmentTick)
                 }
             },
             onDelete = { entries ->
                 coroutineScope.launch {
-                    actionRequestState.wrapRequest {
-                        shoppingRepo.deleteBulk(entries.map { it.id })
-                    }
-                    hapticFeedback.handleTandoorRequestState(actionRequestState)
+                    vm.delete(entries.map { it.id }).join()
+                    hapticFeedback.handleTandoorRequestState(vm.actionRequest)
                 }
             },
             onSetDelayed = { entries, delayed ->
                 coroutineScope.launch {
-                    actionRequestState.wrapRequest {
-                        shoppingRepo.setDelayedBulk(entries.map { it.id }, delayed)
-                    }
-                    hapticFeedback.handleTandoorRequestState(actionRequestState)
+                    vm.setDelayed(entries.map { it.id }, delayed).join()
+                    hapticFeedback.handleTandoorRequestState(vm.actionRequest)
                 }
             },
             onChangeAmount = { entry, amount ->
-                coroutineScope.launch {
-                    actionRequestState.wrapRequest {
-                        val newEntry = shoppingRepo.updateAmount(entry.id, amount)
-                            ?: return@wrapRequest
-
-                        val idx = shoppingListEntryDetailsBottomSheetState.entries.indexOf(entry)
-                        if (idx >= 0) shoppingListEntryDetailsBottomSheetState.entries[idx] = newEntry
-                    }
+                vm.updateAmount(entry, amount) { newEntry ->
+                    val idx = shoppingListEntryDetailsBottomSheetState.entries.indexOf(entry)
+                    if(idx >= 0) shoppingListEntryDetailsBottomSheetState.entries[idx] = newEntry
                 }
             },
-            onChangeCategory = { foodLocalId, category ->
-                p.vm.foodRepo.updateSupermarketCategory(foodLocalId, category)
-            },
-            onClickMealplan = { mealPlan -> mealPlanDetailsDialogState.open(mealPlan) },
-            onClickRecipe = { recipe -> recipeLinkDialogState.open(recipe.toOverview()) },
-            onUpdate = {
-                coroutineScope.launch {
-                    vm.renderItems()
-                }
+            categoryChangeState = vm.categoryChangeRequest,
+            onChangeCategory = vm::changeCategory,
+            onClickEntrySource = { entry ->
+                vm.openEntrySource(
+                    entry = entry,
+                    onMealPlan = { mealPlan -> mealPlanDetailsDialogState.open(mealPlan) },
+                    onRecipe = { recipe -> recipeLinkDialogState.open(recipe.toOverview()) }
+                )
             }
         )
     }
 
-    TandoorRequestErrorHandler(actionRequestState)
+    TandoorRequestErrorHandler(vm.actionRequest)
+    TandoorRequestErrorHandler(vm.entrySourceRequest)
+    TandoorRequestErrorHandler(vm.categoryChangeRequest)
 }

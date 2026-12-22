@@ -47,15 +47,11 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalHapticFeedback
 import androidx.compose.ui.text.style.TextDecoration
 import androidx.compose.ui.unit.dp
-import de.kitshn.api.tandoor.TandoorClient
-import de.kitshn.api.tandoor.model.TandoorMealPlan
-import de.kitshn.api.tandoor.model.recipe.TandoorRecipe
+import de.kitshn.api.tandoor.TandoorRequestState
 import de.kitshn.api.tandoor.model.shopping.TandoorShoppingListEntry
 import de.kitshn.api.tandoor.model.shopping.TandoorSupermarketCategory
-import de.kitshn.api.tandoor.rememberTandoorRequestState
 import de.kitshn.formatAmount
 import de.kitshn.handleTandoorRequestState
-import de.kitshn.ui.TandoorRequestErrorHandler
 import de.kitshn.ui.component.icons.IconWithState
 import de.kitshn.ui.component.model.shopping.IndividualShoppingListEntryDetailCard
 import de.kitshn.ui.dialog.select.SelectSupermarketCategoryDialog
@@ -66,6 +62,7 @@ import kitshn.shared.generated.resources.action_mark_as_done
 import kitshn.shared.generated.resources.action_shop_later
 import kitshn.shared.generated.resources.action_shop_now
 import kitshn.shared.generated.resources.common_category
+import kotlinx.coroutines.Job
 import kotlinx.coroutines.launch
 import org.jetbrains.compose.resources.stringResource
 
@@ -94,7 +91,6 @@ class ShoppingListEntryDetailsBottomSheetState(
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun ShoppingListEntryDetailsBottomSheet(
-    client: TandoorClient,
     showFractionalValues: Boolean,
     state: ShoppingListEntryDetailsBottomSheetState,
     isOffline: Boolean,
@@ -102,10 +98,11 @@ fun ShoppingListEntryDetailsBottomSheet(
     onDelete: (entries: List<TandoorShoppingListEntry>) -> Unit,
     onSetDelayed: (entries: List<TandoorShoppingListEntry>, delayed: Boolean) -> Unit,
     onChangeAmount: (entry: TandoorShoppingListEntry, amount: Double?) -> Unit,
-    onChangeCategory: suspend (foodLocalId: Int, category: TandoorSupermarketCategory?) -> Unit,
-    onClickMealplan: (mealplan: TandoorMealPlan) -> Unit,
-    onClickRecipe: (recipe: TandoorRecipe) -> Unit,
-    onUpdate: () -> Unit
+    /** state of [onChangeCategory], shown on the category field */
+    categoryChangeState: TandoorRequestState,
+    onChangeCategory: (foodLocalId: Int, category: TandoorSupermarketCategory?) -> Job,
+    /** the user wants to see the meal plan / recipe this entry was added from */
+    onClickEntrySource: (entry: TandoorShoppingListEntry) -> Unit
 ) {
     val coroutineScope = rememberCoroutineScope()
     val hapticFeedback = LocalHapticFeedback.current
@@ -154,8 +151,6 @@ fun ShoppingListEntryDetailsBottomSheet(
         )
     }
 
-    val requestState = rememberTandoorRequestState()
-    val categoryChangeRequestState = rememberTandoorRequestState()
 
     ModalBottomSheet(
         onDismissRequest = {
@@ -275,23 +270,17 @@ fun ShoppingListEntryDetailsBottomSheet(
                     trailingIcon = {
                         IconButton(
                             onClick = {
+                                changeSupermarketCategoryValue = null
                                 coroutineScope.launch {
-                                    categoryChangeRequestState.wrapRequest {
-                                        changeSupermarketCategoryValue = null
-                                        onChangeCategory(food.id, null)
-                                        onUpdate()
-                                    }
-
-                                    hapticFeedback.handleTandoorRequestState(
-                                        categoryChangeRequestState
-                                    )
+                                    onChangeCategory(food.id, null).join()
+                                    hapticFeedback.handleTandoorRequestState(categoryChangeState)
                                 }
                             }
                         ) {
                             IconWithState(
                                 imageVector = Icons.Rounded.Delete,
                                 contentDescription = stringResource(Res.string.action_delete),
-                                state = categoryChangeRequestState.state.toIconWithState()
+                                state = categoryChangeState.state.toIconWithState()
                             )
                         }
                     },
@@ -314,14 +303,10 @@ fun ShoppingListEntryDetailsBottomSheet(
                 SelectSupermarketCategoryDialog(
                     state = selectSupermarketCategoryDialogState
                 ) {
+                    changeSupermarketCategoryValue = it
                     coroutineScope.launch {
-                        categoryChangeRequestState.wrapRequest {
-                            changeSupermarketCategoryValue = it
-                            onChangeCategory(food.id, it)
-                            onUpdate()
-                        }
-
-                        hapticFeedback.handleTandoorRequestState(categoryChangeRequestState)
+                        onChangeCategory(food.id, it).join()
+                        hapticFeedback.handleTandoorRequestState(categoryChangeState)
                     }
                 }
             }
@@ -337,19 +322,7 @@ fun ShoppingListEntryDetailsBottomSheet(
                 entries.forEach {
                     IndividualShoppingListEntryDetailCard(
                         entry = it,
-                        onClick = {
-                            coroutineScope.launch {
-                                if(it.list_recipe_data?.mealplan != null) {
-                                    requestState.wrapRequest {
-                                        onClickMealplan(client.mealPlan.retrieve(id = it.list_recipe_data.mealplan))
-                                    }
-                                } else if(it.list_recipe_data?.recipe != null) {
-                                    requestState.wrapRequest {
-                                        onClickRecipe(client.recipe.retrieve(id = it.list_recipe_data.recipe))
-                                    }
-                                }
-                            }
-                        },
+                        onClick = { onClickEntrySource(it) },
                         onClickCheck = {
                             onCheck(listOf(it))
                         },
@@ -366,8 +339,4 @@ fun ShoppingListEntryDetailsBottomSheet(
         state = shoppingListEntryChangeDialogState,
         onChangeAmount = onChangeAmount
     )
-
-    TandoorRequestErrorHandler(categoryChangeRequestState)
-
-    TandoorRequestErrorHandler(requestState)
 }

@@ -53,7 +53,6 @@ import de.kitshn.TestTagRepository
 import de.kitshn.api.tandoor.TandoorRequestState
 import de.kitshn.api.tandoor.TandoorRequestStateState
 import de.kitshn.api.tandoor.model.shopping.TandoorShoppingListEntry
-import de.kitshn.api.tandoor.rememberTandoorRequestState
 import de.kitshn.handleTandoorRequestState
 import de.kitshn.model.route.GroupDividerShoppingListItemModel
 import de.kitshn.model.route.GroupHeaderShoppingListItemModel
@@ -98,6 +97,7 @@ import kitshn.shared.generated.resources.action_start_shopping_mode
 import kitshn.shared.generated.resources.navigation_shopping
 import kitshn.shared.generated.resources.shopping_list_empty
 import kotlinx.coroutines.delay
+import kotlinx.coroutines.Job
 import kotlinx.coroutines.launch
 import org.jetbrains.compose.resources.stringResource
 
@@ -127,13 +127,6 @@ fun RouteMainSubrouteShopping(
     val shoppingListEntryDetailsBottomSheetState =
         rememberShoppingListEntryDetailsBottomSheetState()
 
-    val entriesClearRequestState = rememberTandoorRequestState()
-    val entriesDeleteRequestState = rememberTandoorRequestState()
-    val entriesCheckRequestState = rememberTandoorRequestState()
-    val entriesDelayRequestState = rememberTandoorRequestState()
-
-    val actionRequestState = rememberTandoorRequestState()
-
     val selectionModeState = rememberSelectionModeState<Int>()
 
     val scrollBehavior = TopAppBarDefaults.pinnedScrollBehavior(rememberTopAppBarState())
@@ -142,7 +135,6 @@ fun RouteMainSubrouteShopping(
         p.vm.settings.getIngredientsShowFractionalValues.collectAsState(initial = true)
 
     val client = p.vm.tandoorClient
-    val shoppingRepo = p.vm.shoppingRepo
 
     // update shopping list entries
     LaunchedEffect(client) {
@@ -180,11 +172,8 @@ fun RouteMainSubrouteShopping(
 
     val allowDoubleClickCheck by p.vm.settings.getShoppingItemDoubleClickCheck.collectAsState(true)
     fun checkEntries(entries: List<TandoorShoppingListEntry>) {
-        val allChecked = entries.all { it.checked }
         coroutineScope.launch {
-            actionRequestState.wrapRequest {
-                shoppingRepo.toggleCheckBulk(entries.map { it.id }, checked = !allChecked)
-            }
+            vm.toggleChecked(entries).join()
             hapticFeedback.performHapticFeedback(HapticFeedbackType.SegmentTick)
         }
     }
@@ -196,19 +185,14 @@ fun RouteMainSubrouteShopping(
         }
     }
 
-    fun runSelectionAction(
-        requestState: TandoorRequestState,
-        action: suspend (entryIds: List<Int>) -> Unit,
-    ) {
+    fun runSelectionAction(request: TandoorRequestState, action: (entryIds: List<Int>) -> Job) {
+        val ids = vm.entryIdsOfFoods(selectionModeState.selectedItems)
         coroutineScope.launch {
-            requestState.wrapRequest {
-                val ids = selectionModeState.selectedItems
-                    .flatMap { id -> vm.entries.filter { it.food.id == id } }
-                    .map { it.id }
-                action(ids)
-                pulseBulkHaptic(ids.size)
-                selectionModeState.disable()
-            }
+            action(ids).join()
+            // keep the selection on failure so the user can retry
+            if(request.state == TandoorRequestStateState.ERROR) return@launch
+            pulseBulkHaptic(ids.size)
+            selectionModeState.disable()
         }
     }
 
@@ -224,15 +208,12 @@ fun RouteMainSubrouteShopping(
                 },
                 actions = {
                     // shop now only when every open selected entry is already postponed
-                    val selectedOpenEntries = selectionModeState.selectedItems
-                        .flatMap { id -> vm.entries.filter { it.food.id == id && !it.checked } }
-                    val allDelayed = selectedOpenEntries.isNotEmpty() &&
-                            selectedOpenEntries.all { it.isDelayed() }
+                    val allDelayed = vm.allOpenDelayed(selectionModeState.selectedItems)
 
                     IconButton(
                         onClick = {
-                            runSelectionAction(entriesDelayRequestState) { ids ->
-                                shoppingRepo.setDelayedBulk(ids, delayed = !allDelayed)
+                            runSelectionAction(vm.selectionDelayRequest) { ids ->
+                                vm.setDelayed(ids, delayed = !allDelayed, request = vm.selectionDelayRequest)
                             }
                         }
                     ) {
@@ -241,35 +222,35 @@ fun RouteMainSubrouteShopping(
                             contentDescription = stringResource(
                                 if(allDelayed) Res.string.action_shop_now else Res.string.action_shop_later
                             ),
-                            state = entriesDelayRequestState.state.toIconWithState()
+                            state = vm.selectionDelayRequest.state.toIconWithState()
                         )
                     }
 
                     IconButton(
                         onClick = {
-                            runSelectionAction(entriesCheckRequestState) { ids ->
-                                shoppingRepo.toggleCheckBulk(ids, checked = true)
+                            runSelectionAction(vm.selectionCheckRequest) { ids ->
+                                vm.setChecked(ids, checked = true, request = vm.selectionCheckRequest)
                             }
                         }
                     ) {
                         IconWithState(
                             imageVector = Icons.Rounded.Check,
                             contentDescription = stringResource(Res.string.action_mark_as_done),
-                            state = entriesCheckRequestState.state.toIconWithState()
+                            state = vm.selectionCheckRequest.state.toIconWithState()
                         )
                     }
 
                     IconButton(
                         onClick = {
-                            runSelectionAction(entriesDeleteRequestState) { ids ->
-                                shoppingRepo.deleteBulk(ids)
+                            runSelectionAction(vm.selectionDeleteRequest) { ids ->
+                                vm.delete(ids, request = vm.selectionDeleteRequest)
                             }
                         }
                     ) {
                         IconWithState(
                             imageVector = Icons.Rounded.Delete,
                             contentDescription = stringResource(Res.string.action_delete),
-                            state = entriesDeleteRequestState.state.toIconWithState()
+                            state = vm.selectionDeleteRequest.state.toIconWithState()
                         )
                     }
                 },
@@ -438,7 +419,7 @@ fun RouteMainSubrouteShopping(
                         IconWithState(
                             imageVector = Icons.Rounded.CleaningServices,
                             contentDescription = stringResource(Res.string.action_clear),
-                            state = entriesClearRequestState.state.toIconWithState()
+                            state = vm.clearRequest.state.toIconWithState()
                         )
                     }
                 },
@@ -459,14 +440,10 @@ fun RouteMainSubrouteShopping(
         ShoppingListEntriesClearDialog(
             state = shoppingListEntriesClearDialogState,
             onClear = { onlyDoneEntries ->
+                val count = vm.entries.count { if(onlyDoneEntries) it.checked else true }
                 coroutineScope.launch {
-                    entriesClearRequestState.wrapRequest {
-                        val sizeBefore = vm.entries.count {
-                            if (onlyDoneEntries) it.checked else true
-                        }
-                        shoppingRepo.deleteAll(onlyChecked = onlyDoneEntries)
-                        pulseBulkHaptic(sizeBefore)
-                    }
+                    vm.clear(onlyChecked = onlyDoneEntries).join()
+                    pulseBulkHaptic(count)
                 }
             }
         )
@@ -496,7 +473,6 @@ fun RouteMainSubrouteShopping(
         )
 
         ShoppingListEntryDetailsBottomSheet(
-            client = it,
             showFractionalValues = ingredientsShowFractionalValues.value,
             state = shoppingListEntryDetailsBottomSheetState,
             isOffline = !p.vm.isOnline.collectAsState().value,
@@ -505,43 +481,35 @@ fun RouteMainSubrouteShopping(
             },
             onDelete = { entries ->
                 coroutineScope.launch {
-                    actionRequestState.wrapRequest {
-                        shoppingRepo.deleteBulk(entries.map { e -> e.id })
-                    }
-                    hapticFeedback.handleTandoorRequestState(actionRequestState)
+                    vm.delete(entries.map { e -> e.id }).join()
+                    hapticFeedback.handleTandoorRequestState(vm.actionRequest)
                 }
             },
             onSetDelayed = { entries, delayed ->
                 coroutineScope.launch {
-                    actionRequestState.wrapRequest {
-                        shoppingRepo.setDelayedBulk(entries.map { e -> e.id }, delayed)
-                    }
-                    hapticFeedback.handleTandoorRequestState(actionRequestState)
+                    vm.setDelayed(entries.map { e -> e.id }, delayed).join()
+                    hapticFeedback.handleTandoorRequestState(vm.actionRequest)
                 }
             },
             onChangeAmount = { entry, amount ->
-                coroutineScope.launch {
-                    actionRequestState.wrapRequest {
-                        val newEntry = shoppingRepo.updateAmount(entry.id, amount)
-                            ?: return@wrapRequest
-
-                        val idx = shoppingListEntryDetailsBottomSheetState.entries.indexOf(entry)
-                        if (idx >= 0) shoppingListEntryDetailsBottomSheetState.entries[idx] = newEntry
-                    }
+                vm.updateAmount(entry, amount) { newEntry ->
+                    val idx = shoppingListEntryDetailsBottomSheetState.entries.indexOf(entry)
+                    if(idx >= 0) shoppingListEntryDetailsBottomSheetState.entries[idx] = newEntry
                 }
             },
-            onChangeCategory = { foodLocalId, category ->
-                p.vm.foodRepo.updateSupermarketCategory(foodLocalId, category)
-            },
-            onClickMealplan = { mealPlan -> mealPlanDetailsDialogState.open(mealPlan) },
-            onClickRecipe = { recipe -> recipeLinkDialogState.open(recipe.toOverview()) },
-            onUpdate = {
-                coroutineScope.launch {
-                    vm.renderItems()
-                }
+            categoryChangeState = vm.categoryChangeRequest,
+            onChangeCategory = vm::changeCategory,
+            onClickEntrySource = { entry ->
+                vm.openEntrySource(
+                    entry = entry,
+                    onMealPlan = { mealPlan -> mealPlanDetailsDialogState.open(mealPlan) },
+                    onRecipe = { recipe -> recipeLinkDialogState.open(recipe.toOverview()) }
+                )
             }
         )
     }
 
-    TandoorRequestErrorHandler(actionRequestState)
+    TandoorRequestErrorHandler(vm.actionRequest)
+    TandoorRequestErrorHandler(vm.entrySourceRequest)
+    TandoorRequestErrorHandler(vm.categoryChangeRequest)
 }

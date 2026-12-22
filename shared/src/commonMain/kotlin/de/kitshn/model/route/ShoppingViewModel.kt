@@ -8,6 +8,8 @@ import androidx.compose.runtime.setValue
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import de.kitshn.api.tandoor.TandoorRequestState
+import de.kitshn.api.tandoor.model.TandoorMealPlan
+import de.kitshn.api.tandoor.model.recipe.TandoorRecipe
 import de.kitshn.api.tandoor.model.shopping.TandoorShoppingListEntry
 import de.kitshn.api.tandoor.model.shopping.TandoorShoppingListEntryFood
 import de.kitshn.api.tandoor.model.shopping.TandoorSupermarketCategory
@@ -66,6 +68,7 @@ class ShoppingViewModel(
 
     val client = p.vm.tandoorClient
     val repo = p.vm.shoppingRepo
+    private val foodRepo = p.vm.foodRepo
 
     val entries = mutableStateListOf<TandoorShoppingListEntry>()
 
@@ -74,6 +77,16 @@ class ShoppingViewModel(
 
     var loaded by mutableStateOf(false)
     val isRefreshing = repo.isSyncing
+
+    /** single-entry actions from the list and the details sheet */
+    val actionRequest = TandoorRequestState()
+    val selectionCheckRequest = TandoorRequestState()
+    val selectionDeleteRequest = TandoorRequestState()
+    val selectionDelayRequest = TandoorRequestState()
+    val clearRequest = TandoorRequestState()
+    /** loading the meal plan / recipe an entry was added from */
+    val entrySourceRequest = TandoorRequestState()
+    val categoryChangeRequest = TandoorRequestState()
 
     init {
         viewModelScope.launch {
@@ -121,6 +134,72 @@ class ShoppingViewModel(
     }
 
     private var delayExpiryJob: Job? = null
+
+    // -- actions; they run in viewModelScope (outlive the screen) and return the Job so the UI
+    // can wait for it, e.g. for haptic feedback
+
+    /** checks the entries, or unchecks them if all of them are checked already */
+    fun toggleChecked(
+        entries: List<TandoorShoppingListEntry>,
+        request: TandoorRequestState = actionRequest
+    ): Job {
+        val checked = !entries.all { it.checked }
+        return launchAction(request) { repo.toggleCheckBulk(entries.map { it.id }, checked) }
+    }
+
+    fun setChecked(entryIds: List<Int>, checked: Boolean, request: TandoorRequestState = actionRequest) =
+        launchAction(request) { repo.toggleCheckBulk(entryIds, checked) }
+
+    fun delete(entryIds: List<Int>, request: TandoorRequestState = actionRequest) =
+        launchAction(request) { repo.deleteBulk(entryIds) }
+
+    fun setDelayed(entryIds: List<Int>, delayed: Boolean, request: TandoorRequestState = actionRequest) =
+        launchAction(request) { repo.setDelayedBulk(entryIds, delayed) }
+
+    fun clear(onlyChecked: Boolean) =
+        launchAction(clearRequest) { repo.deleteAll(onlyChecked) }
+
+    fun updateAmount(
+        entry: TandoorShoppingListEntry,
+        amount: Double?,
+        onUpdated: (TandoorShoppingListEntry) -> Unit
+    ) = launchAction(actionRequest) {
+        repo.updateAmount(entry.id, amount)?.let(onUpdated)
+    }
+
+    fun changeCategory(foodLocalId: Int, category: TandoorSupermarketCategory?) =
+        launchAction(categoryChangeRequest) {
+            foodRepo.updateSupermarketCategory(foodLocalId, category)
+            renderItems()
+        }
+
+    /** loads the meal plan or recipe the entry was added from */
+    fun openEntrySource(
+        entry: TandoorShoppingListEntry,
+        onMealPlan: (TandoorMealPlan) -> Unit,
+        onRecipe: (TandoorRecipe) -> Unit
+    ) = launchAction(entrySourceRequest) {
+        val client = client ?: return@launchAction
+        val source = entry.list_recipe_data ?: return@launchAction
+
+        when {
+            source.mealplan != null -> onMealPlan(client.mealPlan.retrieve(id = source.mealplan))
+            source.recipe != null -> onRecipe(client.recipe.retrieve(id = source.recipe))
+        }
+    }
+
+    /** entries belonging to the given foods (selection mode selects foods, not entries) */
+    fun entryIdsOfFoods(foodIds: Collection<Int>): List<Int> =
+        entries.filter { it.food.id in foodIds }.map { it.id }
+
+    /** `true` if every open entry of the given foods is postponed ("shop now" instead of "shop later") */
+    fun allOpenDelayed(foodIds: Collection<Int>): Boolean {
+        val open = entries.filter { it.food.id in foodIds && !it.checked }
+        return open.isNotEmpty() && open.all { it.isDelayed() }
+    }
+
+    private fun launchAction(request: TandoorRequestState, block: suspend () -> Unit): Job =
+        viewModelScope.launch { request.wrapRequest { block() } }
 
     suspend fun renderItems() {
         items.clear()
