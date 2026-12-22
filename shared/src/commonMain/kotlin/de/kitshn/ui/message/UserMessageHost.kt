@@ -14,6 +14,7 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.foundation.text.selection.SelectionContainer
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.rounded.Block
@@ -322,16 +323,19 @@ internal fun TandoorErrorSheetContent(
             shape = RoundedCornerShape(16.dp),
             color = MaterialTheme.colorScheme.surfaceContainerHighest
         ) {
-            Text(
-                text = error.message + "\n\n" + (error.cause ?: error).stackTraceToString(),
-                modifier = Modifier
-                    .verticalScroll(rememberScrollState())
-                    .horizontalScroll(rememberScrollState())
-                    .padding(16.dp),
-                style = MaterialTheme.typography.bodySmall,
-                fontFamily = FontFamily.Monospace,
-                softWrap = false
-            )
+            // selectable, so the details can be copied into a bug report
+            SelectionContainer {
+                Text(
+                    text = error.message + "\n\n" + (error.cause ?: error).stackTraceToString(),
+                    modifier = Modifier
+                        .verticalScroll(rememberScrollState())
+                        .horizontalScroll(rememberScrollState())
+                        .padding(16.dp),
+                    style = MaterialTheme.typography.bodySmall,
+                    fontFamily = FontFamily.Monospace,
+                    softWrap = false
+                )
+            }
         }
 
         Spacer(Modifier.height(16.dp))
