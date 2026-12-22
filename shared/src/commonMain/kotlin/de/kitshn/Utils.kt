@@ -35,7 +35,6 @@ import kitshn.shared.generated.resources.common_tomorrow
 import kitshn.shared.generated.resources.common_yesterday
 import kotlinx.collections.immutable.toImmutableList
 import kotlinx.coroutines.delay
-import kotlinx.datetime.Instant
 import kotlinx.datetime.LocalDate
 import kotlinx.datetime.LocalDateTime
 import kotlinx.datetime.LocalTime
@@ -56,6 +55,7 @@ import kotlin.math.floor
 import kotlin.math.round
 import kotlin.time.Clock
 import kotlin.time.ExperimentalTime
+import kotlin.time.Instant
 
 enum class FileFormats(val extensions: List<String>, val mimeType: String) {
     EPUB(listOf("epub"), "application/epub+zip"),
