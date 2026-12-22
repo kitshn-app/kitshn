@@ -2,7 +2,7 @@ package de.kitshn.di
 
 import de.kitshn.KitshnViewModel
 import de.kitshn.KitshnViewModelArgs
-import de.kitshn.SettingsViewModel
+import de.kitshn.settings.SettingsRepo
 import de.kitshn.repo.FoodRepo
 import de.kitshn.repo.ShoppingListRepo
 import de.kitshn.repo.ShoppingRepo
@@ -35,7 +35,7 @@ private val coroutineModule = module {
 }
 
 private val sessionModule = module {
-    single { SettingsViewModel() }
+    single { SettingsRepo() }
     single {
         TandoorSession(
             settings = get(),

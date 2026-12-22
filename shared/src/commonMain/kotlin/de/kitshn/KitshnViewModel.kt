@@ -21,6 +21,7 @@ import de.kitshn.repo.SupermarketRepo
 import de.kitshn.repo.SyncableRepo
 import de.kitshn.repo.UnitRepo
 import de.kitshn.session.TandoorSession
+import de.kitshn.settings.SettingsRepo
 import de.kitshn.ui.route.RouteParameters
 import de.kitshn.ui.route.main.clearRememberAlternateNavController
 import de.kitshn.ui.state.clearForeverRememberMutableStateList
@@ -54,7 +55,7 @@ data class KitshnViewModelArgs(
 
 class KitshnViewModel(
     val db: AppDatabase,
-    val settings: SettingsViewModel,
+    val settings: SettingsRepo,
     private val session: TandoorSession,
     val unitRepo: UnitRepo,
     val supermarketCategoryRepo: SupermarketCategoryRepo,

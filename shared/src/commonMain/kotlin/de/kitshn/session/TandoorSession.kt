@@ -9,7 +9,7 @@ import coil3.SingletonImageLoader
 import coil3.annotation.DelicateCoilApi
 import coil3.annotation.ExperimentalCoilApi
 import coil3.network.ktor3.KtorNetworkFetcherFactory
-import de.kitshn.SettingsViewModel
+import de.kitshn.settings.SettingsRepo
 import de.kitshn.api.tandoor.TandoorClient
 import de.kitshn.api.tandoor.TandoorCredentials
 import kotlinx.coroutines.CoroutineScope
@@ -28,7 +28,7 @@ import kotlinx.coroutines.flow.stateIn
  */
 @OptIn(kotlinx.coroutines.ExperimentalCoroutinesApi::class)
 class TandoorSession(
-    private val settings: SettingsViewModel,
+    private val settings: SettingsRepo,
     networkObserver: NetworkObserver,
     scope: CoroutineScope,
 ) {

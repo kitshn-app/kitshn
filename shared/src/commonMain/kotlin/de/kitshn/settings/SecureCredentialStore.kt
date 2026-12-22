@@ -1,4 +1,4 @@
-package de.kitshn
+package de.kitshn.settings
 
 import de.kitshn.api.tandoor.TandoorCredentials
 import kotlinx.coroutines.flow.Flow

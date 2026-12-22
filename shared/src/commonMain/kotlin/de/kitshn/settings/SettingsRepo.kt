@@ -1,8 +1,7 @@
 @file:OptIn(ExperimentalTime::class)
 
-package de.kitshn
+package de.kitshn.settings
 
-import androidx.lifecycle.ViewModel
 import com.russhwolf.settings.ExperimentalSettingsApi
 import com.russhwolf.settings.ObservableSettings
 import com.russhwolf.settings.Settings
@@ -16,6 +15,8 @@ import de.kitshn.api.tandoor.TandoorCredentials
 import de.kitshn.api.tandoor.TandoorTimeoutSettings
 import de.kitshn.api.tandoor.model.shopping.TandoorShoppingList
 import de.kitshn.api.tandoor.model.shopping.TandoorSupermarket
+import de.kitshn.json
+import de.kitshn.maybeDecodeFromString
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.map
 import kotlin.time.Clock
@@ -72,7 +73,8 @@ const val KEY_SETTINGS_LATEST_BETA_VERSION_CHECK = "latest_beta_version_check"
 const val KEY_SETTINGS_FIRST_RUN_TIME = "first_run_time"
 
 @OptIn(ExperimentalSettingsApi::class)
-class SettingsViewModel : ViewModel() {
+/** App settings (multiplatform-settings) plus the encrypted credential store. */
+class SettingsRepo {
 
     val settings: Settings = Settings()
     private val obs: ObservableSettings = settings.makeObservable()

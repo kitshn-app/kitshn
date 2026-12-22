@@ -20,10 +20,10 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
-import de.kitshn.KEY_SETTINGS_SHOPPING_GROUP_BY
-import de.kitshn.KEY_SETTINGS_SHOPPING_LISTS
-import de.kitshn.KEY_SETTINGS_SHOPPING_SUPERMARKET
-import de.kitshn.SettingsViewModel
+import de.kitshn.settings.KEY_SETTINGS_SHOPPING_GROUP_BY
+import de.kitshn.settings.KEY_SETTINGS_SHOPPING_LISTS
+import de.kitshn.settings.KEY_SETTINGS_SHOPPING_SUPERMARKET
+import de.kitshn.settings.SettingsRepo
 import de.kitshn.api.tandoor.model.shopping.TandoorShoppingList
 import de.kitshn.api.tandoor.model.shopping.TandoorSupermarket
 import de.kitshn.json
@@ -37,7 +37,7 @@ import kotlin.time.ExperimentalTime
 
 @Composable
 fun rememberAdditionalShoppingSettingsChipRowState(
-    settings: SettingsViewModel
+    settings: SettingsRepo
 ): AdditionalShoppingSettingsChipRowState {
     return remember {
         AdditionalShoppingSettingsChipRowState(settings)
@@ -45,7 +45,7 @@ fun rememberAdditionalShoppingSettingsChipRowState(
 }
 
 class AdditionalShoppingSettingsChipRowState(
-    val settings: SettingsViewModel
+    val settings: SettingsRepo
 ) {
 
     var updateState by mutableLongStateOf(0L)
