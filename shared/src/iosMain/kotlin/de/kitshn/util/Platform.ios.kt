@@ -10,12 +10,17 @@ import com.eygraber.uri.Uri
 import de.kitshn.KitshnViewModel
 import de.kitshn.ui.dialog.LaunchTimerInfoBottomSheetState
 import de.kitshn.ui.dialog.LaunchTimerRangeBottomSheetState
+import io.ktor.client.engine.darwin.DarwinHttpRequestException
 import kitshn.shared.BuildConfig
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.launch
 import kotlinx.datetime.LocalDate
 import platform.Foundation.NSDate
 import platform.Foundation.NSDateFormatter
+import platform.Foundation.NSError
+import platform.Foundation.NSURLErrorClientCertificateRequired
+import platform.Foundation.NSURLErrorDomain
+import platform.Foundation.NSURLErrorSecureConnectionFailed
 import platform.Foundation.NSLocale
 import platform.Foundation.NSTimeZone
 import platform.Foundation.currentLocale
@@ -154,11 +159,18 @@ fun LocalDate.toNSDate(): NSDate {
     return NSDate((referenceDateDays * 24 * 60 * 60).toDouble())
 }
 
-// TODO: This should be done differently somehow
+/** Ktor Darwin wraps URLSession failures in [DarwinHttpRequestException], so check the NSError code. */
 actual val Throwable.isTlsException: Boolean
     get() = generateSequence(this) { it.cause }.any {
+        if(it is DarwinHttpRequestException) return@any it.origin.isTlsError
+
         val name = it::class.simpleName.orEmpty()
         name.contains("SSL") || name.contains("TLS")
     }
+
+/** NSURLErrorSecureConnectionFailed (-1200) down to NSURLErrorClientCertificateRequired (-1206). */
+internal val NSError.isTlsError: Boolean
+    get() = domain == NSURLErrorDomain &&
+            code in NSURLErrorClientCertificateRequired..NSURLErrorSecureConnectionFailed
 
 actual val RegexCommentsOption: RegexOption = RegexOption.COMMENTS

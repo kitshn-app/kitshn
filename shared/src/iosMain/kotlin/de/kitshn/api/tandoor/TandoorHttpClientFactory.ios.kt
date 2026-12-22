@@ -9,24 +9,30 @@ import kotlinx.cinterop.BetaInteropApi
 import kotlinx.cinterop.ExperimentalForeignApi
 import kotlinx.cinterop.addressOf
 import kotlinx.cinterop.alloc
-import kotlinx.cinterop.interpretCPointer
-import kotlinx.cinterop.interpretObjCPointer
+import kotlinx.cinterop.convert
 import kotlinx.cinterop.memScoped
-import kotlinx.cinterop.objcPtr
 import kotlinx.cinterop.ptr
+import kotlinx.cinterop.reinterpret
 import kotlinx.cinterop.usePinned
 import kotlinx.cinterop.value
+import platform.CoreFoundation.CFArrayAppendValue
+import platform.CoreFoundation.CFArrayCreateMutable
+import platform.CoreFoundation.CFArrayGetCount
+import platform.CoreFoundation.CFArrayGetValueAtIndex
 import platform.CoreFoundation.CFArrayRef
 import platform.CoreFoundation.CFArrayRefVar
-import platform.CoreFoundation.CFDataRef
+import platform.CoreFoundation.CFDataCreate
+import platform.CoreFoundation.CFDictionaryAddValue
+import platform.CoreFoundation.CFDictionaryCreateMutable
+import platform.CoreFoundation.CFDictionaryGetValue
 import platform.CoreFoundation.CFDictionaryRef
-import platform.CoreFoundation.CFStringRef
-import platform.Foundation.NSArray
-import platform.Foundation.NSData
-import platform.Foundation.NSDictionary
-import platform.Foundation.NSMutableArray
-import platform.Foundation.NSMutableDictionary
-import platform.Foundation.NSString
+import platform.CoreFoundation.CFRelease
+import platform.CoreFoundation.CFRetain
+import platform.CoreFoundation.CFStringCreateWithCString
+import platform.CoreFoundation.kCFStringEncodingUTF8
+import platform.CoreFoundation.kCFTypeArrayCallBacks
+import platform.CoreFoundation.kCFTypeDictionaryKeyCallBacks
+import platform.CoreFoundation.kCFTypeDictionaryValueCallBacks
 import platform.Foundation.NSURLAuthenticationChallenge
 import platform.Foundation.NSURLAuthenticationMethodClientCertificate
 import platform.Foundation.NSURLAuthenticationMethodServerTrust
@@ -38,7 +44,6 @@ import platform.Foundation.NSURLSessionAuthChallengePerformDefaultHandling
 import platform.Foundation.NSURLSessionAuthChallengeUseCredential
 import platform.Foundation.credentialForTrust
 import platform.Foundation.credentialWithIdentity
-import platform.Foundation.dataWithBytes
 import platform.Foundation.serverTrust
 import platform.Security.SecCertificateRef
 import platform.Security.SecIdentityRef
@@ -59,7 +64,7 @@ private const val TAG = "TandoorHttpClientFactory"
  * Identity + extra trusted ca's the app will use as well
  */
 @OptIn(ExperimentalForeignApi::class)
-private class IosCertificateBundle(
+internal class IosCertificateBundle(
     val identity: SecIdentityRef,
     val extraCAs: List<SecCertificateRef>,
 )
@@ -150,14 +155,11 @@ private fun handleServerTrustChallenge(
     }
 
     if(bundle != null && bundle.extraCAs.isNotEmpty()){
-        val anchors = NSMutableArray().apply {
-            bundle.extraCAs.forEach { addObject(it as Any) }
-        }
-
-        // NSArray and CFArray share the same mem layout so this is okay but typesystem says no
-        val anchorsCFArray: CFArrayRef? = interpretCPointer(anchors.objcPtr())
-        SecTrustSetAnchorCertificates(serverTrust, anchorsCFArray)
+        val anchors = CFArrayCreateMutable(null, bundle.extraCAs.size.convert(), kCFTypeArrayCallBacks.ptr)
+        bundle.extraCAs.forEach { CFArrayAppendValue(anchors, it) }
+        SecTrustSetAnchorCertificates(serverTrust, anchors)
         SecTrustSetAnchorCertificatesOnly(serverTrust, false)
+        CFRelease(anchors)
     }
 
     if (SecTrustEvaluateWithError(serverTrust, null)){
@@ -171,95 +173,86 @@ private fun handleServerTrustChallenge(
 }
 
 
-@OptIn(ExperimentalEncodingApi::class, ExperimentalForeignApi::class, BetaInteropApi::class)
-private fun loadIosClientCertBundle(credentials: TandoorCredentials): IosCertificateBundle? {
+/**
+ * Imports the PKCS#12 bundle with plain CoreFoundation calls: the items are CF objects,
+ * which Kotlin can't cast to `SecIdentityRef`/`SecCertificateRef` (those are `CPointer`s).
+ * Identity and certificates are retained so they outlive the imported items array.
+ */
+@OptIn(ExperimentalEncodingApi::class, ExperimentalForeignApi::class)
+internal fun loadIosClientCertBundle(credentials: TandoorCredentials): IosCertificateBundle? {
     val pkcs12DataBase64 = credentials.mtlsCertificateData ?: return null
     val password = credentials.mtlsCertificatePassword ?: return null
 
-    val pkcs12Data = try {
-        pkcs12DataBase64.decodeBase64ToNSData()
+    val pkcs12Bytes = try {
+        Base64.decode(pkcs12DataBase64)
     } catch (e: IllegalArgumentException) {
-        Logger.e(TAG, e){ "PKCS#12 data is not valid bas64"}
+        Logger.e(TAG, e) { "PKCS#12 data is not valid base64" }
         return null
     }
+    if (pkcs12Bytes.isEmpty()) return null
 
-    // kSecImportExportPassphrase is a CFStringRef which the mem layout as NSStrin
-    val passphraseKey = interpretObjCPointer<NSString>(kSecImportExportPassphrase!!.rawValue)
-
-    val options = NSMutableDictionary().apply {
-        setObject(password, forKey = passphraseKey)
+    val pkcs12Data = pkcs12Bytes.usePinned { pinned ->
+        CFDataCreate(null, pinned.addressOf(0).reinterpret(), pkcs12Bytes.size.convert())
     }
+    val passphrase = CFStringCreateWithCString(null, password, kCFStringEncodingUTF8)
+    val options = CFDictionaryCreateMutable(
+        null, 1, kCFTypeDictionaryKeyCallBacks.ptr, kCFTypeDictionaryValueCallBacks.ptr
+    )
+    CFDictionaryAddValue(options, kSecImportExportPassphrase, passphrase)
 
-    return memScoped {
-        val itemsOut = alloc<CFArrayRefVar>()
-        // same as above we need to convert from NS to CF types
-        val pkcs12CFData: CFDataRef? = interpretCPointer(pkcs12Data.objcPtr())
-        val optionsCFDict: CFDictionaryRef? = interpretCPointer(options.objcPtr())
-        val status = SecPKCS12Import(
-            pkcs12CFData,
-            optionsCFDict,
-            itemsOut.ptr
-        )
+    try {
+        return memScoped {
+            val itemsOut = alloc<CFArrayRefVar>()
+            val status = SecPKCS12Import(pkcs12Data, options, itemsOut.ptr)
+            if (status != errSecSuccess) {
+                Logger.e(TAG) { "SecPKCS12Import failed (OSStatus=$status)" }
+                return@memScoped null
+            }
 
-        if (status != errSecSuccess) {
-            Logger.e(TAG) { "SecPKCS12Import failed (OSStatus=$status)"}
-            return@memScoped null
+            val items = itemsOut.value ?: run {
+                Logger.e(TAG) { "SecPKCS12Import returned a null items array" }
+                return@memScoped null
+            }
+
+            try {
+                if (CFArrayGetCount(items) == 0L) {
+                    Logger.e(TAG) { "SecPKCS12Import returned 0 items" }
+                    return@memScoped null
+                }
+
+                val identityItem: CFDictionaryRef =
+                    CFArrayGetValueAtIndex(items, 0)?.reinterpret() ?: run {
+                        Logger.e(TAG) { "PKCS#12 identity item is missing" }
+                        return@memScoped null
+                    }
+
+                val identity: SecIdentityRef =
+                    CFDictionaryGetValue(identityItem, kSecImportItemIdentity)?.reinterpret() ?: run {
+                        Logger.e(TAG) { "PKCS#12 contained no identity" }
+                        return@memScoped null
+                    }
+                CFRetain(identity)
+
+                val chain: CFArrayRef? =
+                    CFDictionaryGetValue(identityItem, kSecImportItemCertChain)?.reinterpret()
+                val extraCAs = buildList<SecCertificateRef> {
+                    if (chain == null) return@buildList
+                    for (i in 0L until CFArrayGetCount(chain)) {
+                        val certificate: SecCertificateRef =
+                            CFArrayGetValueAtIndex(chain, i)?.reinterpret() ?: continue
+                        CFRetain(certificate)
+                        add(certificate)
+                    }
+                }
+
+                IosCertificateBundle(identity, extraCAs)
+            } finally {
+                CFRelease(items)
+            }
         }
-
-        val itemsRef = itemsOut.value ?: run {
-            Logger.e(TAG) { "SecPKCS12Import returned a null items array" }
-            return@memScoped null
-        }
-        // same as above we need to convert from CF to NS
-        val items: NSArray = interpretObjCPointer(itemsRef.rawValue)
-        if (items.count == 0uL){
-            Logger.e(TAG) { "SecPKCS12Import returned 0 items" }
-            return@memScoped null
-        }
-
-        val identityItem = items.objectAtIndex(0u) as? NSDictionary ?: run {
-            Logger.e(TAG) { "PKCS#12 identity item is not a dictionary"}
-            return@memScoped null
-        }
-
-        val identity = identityItem.cfValue<SecIdentityRef>(kSecImportItemIdentity) ?: run {
-            Logger.e(TAG) { "PKCS#12 contained no identity" }
-            return@memScoped null
-        }
-
-        val chain = identityItem.cfArray<SecCertificateRef>(kSecImportItemCertChain)
-
-        IosCertificateBundle(identity, chain)
-    }
-}
-
-@OptIn(ExperimentalEncodingApi::class, ExperimentalForeignApi::class, BetaInteropApi::class)
-private fun String.decodeBase64ToNSData(): NSData {
-    val bytes = Base64.decode(this)
-    if (bytes.isEmpty()) return NSData.dataWithBytes(null, 0u)
-    return bytes.usePinned { pinned ->
-        NSData.dataWithBytes(pinned.addressOf(0), bytes.size.toULong())
-    }
-}
-
-@OptIn(ExperimentalForeignApi::class, BetaInteropApi::class)
-@Suppress("UNCHECKED_CAST")
-private inline fun <reified T : Any> NSDictionary.cfValue(cfKey: CFStringRef?): T? {
-    val key = cfKey ?: return null
-    // again NSString mem compatible with CFString
-    val nsKey: NSString = interpretObjCPointer(key.rawValue)
-    return objectForKey(nsKey) as? T
-}
-
-@OptIn(ExperimentalForeignApi::class, BetaInteropApi::class)
-@Suppress("UNCHECKED_CAST")
-private inline fun <reified T : Any> NSDictionary.cfArray(cfKey: CFStringRef?): List<T> {
-    val key = cfKey ?: return emptyList()
-    val nsKey: NSString = interpretObjCPointer(key.rawValue)
-    val arr = objectForKey(nsKey) as? NSArray ?: return emptyList()
-    return buildList(arr.count.toInt()) {
-        for (i in 0uL until arr.count) {
-            (arr.objectAtIndex(i) as? T)?.let(::add)
-        }
+    } finally {
+        CFRelease(options)
+        CFRelease(passphrase)
+        CFRelease(pkcs12Data)
     }
 }
