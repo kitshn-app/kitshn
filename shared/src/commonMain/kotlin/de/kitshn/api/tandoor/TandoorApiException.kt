@@ -7,7 +7,9 @@ import io.ktor.client.network.sockets.SocketTimeoutException
 import io.ktor.client.plugins.HttpRequestTimeoutException
 import io.ktor.http.HttpMethod
 import io.ktor.http.HttpStatusCode
+import kotlinx.serialization.SerializationException
 import kotlinx.serialization.json.JsonArray
+import kotlinx.serialization.json.JsonElement
 import kotlinx.serialization.json.JsonObject
 import kotlinx.serialization.json.JsonPrimitive
 
@@ -41,7 +43,7 @@ sealed class TandoorApiException(override val message: String, cause: Throwable?
         val method: HttpMethod,
         /** path only — the instance host is deliberately left out (messages end up in crash reports) */
         val path: String,
-        /** start of the error response body */
+        /** the error response body (up to 64 KB), see [detail] */
         val responseBody: String? = null
     ) : TandoorApiException(describe(status, method, path, responseBody)) {
 
@@ -62,7 +64,7 @@ sealed class TandoorApiException(override val message: String, cause: Throwable?
         fun describe(status: HttpStatusCode, method: HttpMethod, path: String, responseBody: String?) =
             buildString {
                 append("${method.value} $path → ${status.value} ${status.description}")
-                (parseTandoorErrorDetail(responseBody) ?: responseBody?.takeIf { it.isNotBlank() })
+                (parseTandoorErrorDetail(responseBody) ?: responseBody?.takeIf { it.isNotBlank() }?.take(1000))
                     ?.let { append(": $it") }
             }
     }
@@ -79,29 +81,73 @@ internal fun Throwable.toNetworkFailureKind(): TandoorApiException.Network.Kind 
     }
 }
 
+private const val MAX_ERROR_DETAIL_LENGTH = 4_000
+
+/** keys whose messages are shown on their own, without a field path */
+private val PREFERRED_ERROR_KEYS = listOf("msg", "detail", "non_field_errors")
+
 /**
- * Django REST Framework errors come as `{"detail": "…"}`, as field errors
- * (`{"name": ["This field is required."]}`) or as a plain list of messages.
+ * Turns a Tandoor error body into a readable explanation:
+ * - `{"msg": "…"}` / `{"detail": "…"}` / `{"non_field_errors": […]}` → the message(s) as is
+ * - field errors → one line per field with its full path, e.g.
+ *   `steps.0.ingredients.0.food.name: This field may not be blank.`
+ * - plain text bodies are kept, HTML error pages are ignored
+ *
+ * Based on the parser from kitshn-app/kitshn#468 by diegokhorinis.
  */
 internal fun parseTandoorErrorDetail(body: String?): String? {
-    if(body.isNullOrBlank()) return null
-    val element = runCatching { json.parseToJsonElement(body) }.getOrNull() ?: return null
+    val trimmed = body?.trim().orEmpty()
+    if(trimmed.isEmpty()) return null
 
-    fun messages(value: Any?): List<String> = when(value) {
-        is JsonPrimitive -> listOf(value.content)
-        is JsonArray -> value.flatMap { messages(it) }
-        is JsonObject -> value.values.flatMap { messages(it) }
-        else -> emptyList()
+    val messages = try {
+        val element = json.parseToJsonElement(trimmed)
+        val preferred = PREFERRED_ERROR_KEYS.flatMap { key ->
+            (element as? JsonObject)?.get(key)?.let(::collectErrorValues).orEmpty()
+        }
+        preferred.ifEmpty { collectErrorPaths(element, path = "") }
+    } catch(_: SerializationException) {
+        if(trimmed.startsWith("<")) return null
+        listOf(trimmed)
     }
 
-    return when(element) {
-        is JsonObject -> {
-            (element["detail"] as? JsonPrimitive)?.content ?: element.entries.joinToString("\n") { (field, value) ->
-                val text = messages(value).joinToString(" ")
-                if(field == "non_field_errors") text else "$field: $text"
-            }
+    return messages
+        .distinct()
+        .joinToString("\n\n")
+        .take(MAX_ERROR_DETAIL_LENGTH)
+        .ifBlank { null }
+}
+
+/** Tandoor flags some error responses with `"error": true` next to the actual message */
+private fun isErrorFlag(key: String, value: JsonElement) =
+    key == "error" && value is JsonPrimitive && !value.isString
+
+private fun collectErrorValues(element: JsonElement): List<String> = when(element) {
+    is JsonPrimitive -> if(element.isString && element.content.isNotBlank()) listOf(element.content) else emptyList()
+    is JsonArray -> element.flatMap(::collectErrorValues)
+    is JsonObject -> element.entries.flatMap { (key, value) ->
+        if(isErrorFlag(key, value)) emptyList() else collectErrorValues(value)
+    }
+}
+
+private fun collectErrorPaths(element: JsonElement, path: String): List<String> = when(element) {
+    is JsonPrimitive -> if(element.isString && element.content.isNotBlank()) {
+        listOf(if(path.isBlank()) element.content else "$path: ${element.content}")
+    } else {
+        emptyList()
+    }
+
+    is JsonArray -> element.flatMapIndexed { index, value ->
+        // a field's messages are a flat list; nested objects (e.g. steps) need their index
+        val nextPath = when {
+            value is JsonPrimitive -> path
+            path.isBlank() -> "[$index]"
+            else -> "$path.$index"
         }
-        is JsonArray -> messages(element).joinToString("\n")
-        else -> null
-    }?.takeIf { it.isNotBlank() }
+        collectErrorPaths(value, nextPath)
+    }
+
+    is JsonObject -> element.entries.flatMap { (key, value) ->
+        if(isErrorFlag(key, value)) emptyList()
+        else collectErrorPaths(value, if(path.isBlank()) key else "$path.$key")
+    }
 }

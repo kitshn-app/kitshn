@@ -15,17 +15,25 @@ import kotlin.test.assertSame
 
 class TandoorApiExceptionTest {
 
-    // -- Django REST Framework error bodies
+    // -- Tandoor / Django REST Framework error bodies (cases partly from kitshn-app/kitshn#468)
 
     @Test
     fun detailIsUsedAsIs() {
-        assertEquals("Not found.", parseTandoorErrorDetail("""{"detail":"Not found."}"""))
+        assertEquals("Ungültige Anmeldedaten.", parseTandoorErrorDetail("""{"detail":"Ungültige Anmeldedaten."}"""))
+    }
+
+    @Test
+    fun msgIsPreferredAndTheErrorFlagIgnored() {
+        assertEquals(
+            "You must select an AI provider to perform your request.",
+            parseTandoorErrorDetail("""{"error":true,"msg":"You must select an AI provider to perform your request."}""")
+        )
     }
 
     @Test
     fun fieldErrorsAreListedPerField() {
         assertEquals(
-            "name: This field is required.\namount: A valid number is required.",
+            "name: This field is required.\n\namount: A valid number is required.",
             parseTandoorErrorDetail("""{"name":["This field is required."],"amount":["A valid number is required."]}""")
         )
     }
@@ -39,17 +47,34 @@ class TandoorApiExceptionTest {
     }
 
     @Test
-    fun nestedAndListErrorsAreFlattened() {
-        // nested objects keep only the messages
-        assertEquals("food: too long", parseTandoorErrorDetail("""{"food":{"name":["too long"]}}"""))
-        assertEquals("first\nsecond", parseTandoorErrorDetail("""["first","second"]"""))
+    fun nestedFieldErrorsKeepTheirFullPath() {
+        assertEquals(
+            "steps.0.ingredients.1.food.name: This field may not be blank.",
+            parseTandoorErrorDetail(
+                """{"steps":[{"ingredients":[{},{"food":{"name":["This field may not be blank."]}}]}]}"""
+            )
+        )
+        assertEquals("food.name: too long", parseTandoorErrorDetail("""{"food":{"name":["too long"]}}"""))
     }
 
     @Test
-    fun nonJsonBodiesHaveNoDetail() {
+    fun plainListsDuplicatesAndNonTextValues() {
+        assertEquals("first\n\nsecond", parseTandoorErrorDetail("""["first","second","first"]"""))
+        assertEquals("name: required", parseTandoorErrorDetail("""{"name":["required"],"id":42,"valid":false}"""))
+    }
+
+    @Test
+    fun plainTextIsKeptButHtmlAndEmptyBodiesAreIgnored() {
+        assertEquals("Server unavailable", parseTandoorErrorDetail("Server unavailable"))
         assertNull(parseTandoorErrorDetail("<html><body>502 Bad Gateway</body></html>"))
-        assertNull(parseTandoorErrorDetail(""))
+        assertNull(parseTandoorErrorDetail("   "))
         assertNull(parseTandoorErrorDetail(null))
+    }
+
+    @Test
+    fun longDetailsAreCapped() {
+        val long = "x".repeat(10_000)
+        assertEquals(4_000, parseTandoorErrorDetail("""{"detail":"$long"}""")?.length)
     }
 
     // -- TandoorRequestState

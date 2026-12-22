@@ -25,7 +25,9 @@ import kotlin.time.TimeMark
 import kotlin.time.TimeSource
 
 private const val TAG = "TandoorHttp"
-private const val MAX_ERROR_BODY_LENGTH = 1000
+// kept whole for parsing (field errors of large recipes get long); log lines only get an excerpt
+private const val MAX_ERROR_BODY_LENGTH = 64_000
+private const val MAX_LOGGED_BODY_LENGTH = 1_000
 
 /**
  * Everything kitshn needs on top of the platform engine (TLS / mTLS live in
@@ -56,7 +58,9 @@ internal fun HttpClientConfig<*>.installTandoor(client: TandoorClient) {
             }
 
             val body = runCatching { response.bodyAsText().take(MAX_ERROR_BODY_LENGTH) }.getOrNull()
-            Logger.w(TAG) { TandoorHttpLog.response(request.method.value, request.url, status, millis, body) }
+            Logger.w(TAG) {
+                TandoorHttpLog.response(request.method.value, request.url, status, millis, body?.take(MAX_LOGGED_BODY_LENGTH))
+            }
             if(request.attributes.contains(AcceptAnyStatusKey)) return@validateResponse
 
             throw TandoorApiException.Http(response.status, request.method, request.url.encodedPath, body)

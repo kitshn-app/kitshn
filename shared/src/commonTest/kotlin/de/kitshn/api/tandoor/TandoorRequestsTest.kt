@@ -294,6 +294,34 @@ class TandoorRequestsTest {
     }
 
     @Test
+    fun longFieldErrorResponsesAreStillParsed() = runTest {
+        // a recipe with many steps: the body is far longer than what log lines get
+        val steps = (0 until 60).joinToString(",") { """{"instruction":["Ensure this field has no more than 1024 characters."]}""" }
+        val client = client(handler = { respond("""{"steps":[$steps]}""", HttpStatusCode.BadRequest, jsonHeaders) })
+
+        val error = assertFailsWith<TandoorApiException.Http> { client.getObject("/recipe/1/") }
+        assertTrue(error.responseBody!!.length > 1_000)
+        assertTrue(
+            error.detail!!.startsWith("steps.0.instruction: Ensure this field has no more than 1024 characters."),
+            error.detail
+        )
+    }
+
+    @Test
+    fun uploadErrorsCarryTandoorsMessage() = runTest {
+        // e.g. AI import (multipart) failing on Tandoor's side
+        val client = client(handler = {
+            respond("""{"error":true,"msg":"Error parsing AI results."}""", HttpStatusCode.BadRequest, jsonHeaders)
+        })
+
+        val error = assertFailsWith<TandoorApiException.Http> {
+            client.postMultipart("/ai-import/") { append("text", "test") }
+        }
+        assertEquals("Error parsing AI results.", error.detail)
+        assertTrue(error.message.endsWith("Error parsing AI results."), error.message)
+    }
+
+    @Test
     fun timeoutsAreNetworkFailuresOfKindTimeout() = runTest {
         val client = client(handler = { throw ConnectTimeoutException("connect timed out") })
 
