@@ -54,11 +54,13 @@ import de.kitshn.api.tandoor.TandoorApiException
 import de.kitshn.api.tandoor.model.TandoorMealType
 import de.kitshn.ui.dialog.mealtype.MealTypeCreationAndEditDialog
 import de.kitshn.ui.dialog.mealtype.rememberMealTypeCreationAndEditDialogState
+import de.kitshn.ui.message.UserMessageCenter
 import kitshn.shared.generated.resources.Res
 import kitshn.shared.generated.resources.action_create_meal_type
 import kitshn.shared.generated.resources.common_unknown_meal_type
 import kotlinx.coroutines.launch
 import org.jetbrains.compose.resources.stringResource
+import org.koin.compose.koinInject
 
 @OptIn(ExperimentalMaterial3Api::class, ExperimentalMaterial3ExpressiveApi::class)
 @Composable
@@ -72,6 +74,7 @@ fun BaseMealTypePickerField(
         onClick: () -> Unit
     ) -> Unit
 ) {
+    val userMessages = koinInject<UserMessageCenter>()
     val scope = rememberCoroutineScope()
     val focus = LocalFocusManager.current
 
@@ -86,6 +89,7 @@ fun BaseMealTypePickerField(
                 mealTypeList.addAll(mealTypes.sortedWith(compareBy({ it.order }, { it.time })))
             }
         } catch(e: TandoorApiException) {
+            userMessages.report(e)
             Logger.e("MealTypePickerField.kt", e)
         }
     }

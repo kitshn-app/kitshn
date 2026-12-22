@@ -26,7 +26,6 @@ import androidx.compose.ui.unit.dp
 import de.kitshn.api.tandoor.model.log.TandoorCookLog
 import de.kitshn.api.tandoor.model.recipe.TandoorRecipe
 import de.kitshn.api.tandoor.rememberTandoorRequestState
-import de.kitshn.ui.TandoorRequestErrorHandler
 import de.kitshn.ui.theme.Typography
 import kitshn.shared.generated.resources.Res
 import kitshn.shared.generated.resources.common_activity
@@ -105,6 +104,4 @@ fun RecipeActivityPreviewCard(
             }
         }
     }
-
-    TandoorRequestErrorHandler(state = requestState)
 }

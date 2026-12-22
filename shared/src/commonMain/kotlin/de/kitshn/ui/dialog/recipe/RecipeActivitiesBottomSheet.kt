@@ -37,7 +37,6 @@ import de.kitshn.api.tandoor.TandoorRequestStateState
 import de.kitshn.api.tandoor.model.log.TandoorCookLog
 import de.kitshn.api.tandoor.model.recipe.TandoorRecipe
 import de.kitshn.api.tandoor.rememberTandoorRequestState
-import de.kitshn.ui.TandoorRequestErrorHandler
 import de.kitshn.ui.component.loading.AnimatedContainedLoadingIndicator
 import de.kitshn.ui.component.loading.LazyListAnimatedContainedLoadingIndicator
 import de.kitshn.ui.component.model.recipe.activity.RecipeActivityListItem
@@ -216,7 +215,4 @@ fun RecipeActivitiesBottomSheet(
             }
         }
     }
-
-    TandoorRequestErrorHandler(state = listRequestState)
-    TandoorRequestErrorHandler(state = extendedListRequestState)
 }

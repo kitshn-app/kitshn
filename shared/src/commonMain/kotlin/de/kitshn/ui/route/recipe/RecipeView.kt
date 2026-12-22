@@ -6,7 +6,6 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.savedstate.read
 import de.kitshn.api.tandoor.rememberTandoorRequestState
-import de.kitshn.ui.TandoorRequestErrorHandler
 import de.kitshn.ui.component.alert.FullSizeAlertPane
 import de.kitshn.ui.component.buttons.BackButton
 import de.kitshn.ui.route.RouteParameters
@@ -61,6 +60,4 @@ fun RouteRecipeView(
             p.vm.searchKeyword(id = it.id)
         }
     )
-
-    TandoorRequestErrorHandler(requestState)
 }

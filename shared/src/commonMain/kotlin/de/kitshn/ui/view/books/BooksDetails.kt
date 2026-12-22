@@ -52,7 +52,6 @@ import de.kitshn.api.tandoor.model.TandoorRecipeBook
 import de.kitshn.api.tandoor.model.TandoorRecipeBookEntry
 import de.kitshn.api.tandoor.model.recipe.TandoorRecipeOverview
 import de.kitshn.api.tandoor.rememberTandoorRequestState
-import de.kitshn.ui.TandoorRequestErrorHandler
 import de.kitshn.ui.component.alert.FullSizeAlertPane
 import de.kitshn.ui.component.loading.LazyStaggeredGridAnimatedContainedLoadingIndicator
 import de.kitshn.ui.component.model.recipe.RecipeCard
@@ -329,7 +328,4 @@ fun ViewBooksDetails(
             }
         }
     }
-
-    TandoorRequestErrorHandler(state = createEntryRequestState)
-    TandoorRequestErrorHandler(state = deleteRequestState)
 }

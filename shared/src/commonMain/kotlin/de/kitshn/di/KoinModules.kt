@@ -10,6 +10,7 @@ import de.kitshn.repo.SupermarketCategoryRepo
 import de.kitshn.repo.SupermarketRepo
 import de.kitshn.repo.UnitRepo
 import de.kitshn.session.TandoorSession
+import de.kitshn.ui.message.UserMessageCenter
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.IO
@@ -36,6 +37,7 @@ private val coroutineModule = module {
 
 private val sessionModule = module {
     single { SettingsRepo() }
+    single { UserMessageCenter() }
     single {
         TandoorSession(
             settings = get(),
@@ -106,6 +108,7 @@ private val viewModelModule = module {
             shoppingListRepo = get(),
             supermarketRepo = get(),
             applicationScope = get(APPLICATION_SCOPE_QUALIFIER),
+            userMessages = get(),
             onBeforeCredentialsCheck = args.onBeforeCredentialsCheck,
             onLaunched = args.onLaunched,
         )

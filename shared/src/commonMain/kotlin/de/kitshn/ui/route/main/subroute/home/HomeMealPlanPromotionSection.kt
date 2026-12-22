@@ -18,7 +18,6 @@ import de.kitshn.api.tandoor.TandoorClient
 import de.kitshn.api.tandoor.model.TandoorMealPlan
 import de.kitshn.api.tandoor.model.recipe.TandoorRecipeOverview
 import de.kitshn.api.tandoor.rememberTandoorRequestState
-import de.kitshn.ui.TandoorRequestErrorHandler
 import de.kitshn.ui.component.model.mealplan.HorizontalMealPlanCard
 import de.kitshn.ui.modifier.loadingPlaceHolder
 import de.kitshn.ui.state.ErrorLoadingSuccessState
@@ -134,6 +133,4 @@ fun RouteMainSubrouteHomeMealPlanPromotionSection(
 
         Spacer(Modifier.height(16.dp))
     }
-
-    TandoorRequestErrorHandler(state = mainFetchRequest)
 }

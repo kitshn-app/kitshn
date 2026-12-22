@@ -28,7 +28,6 @@ import co.touchlab.kermit.Logger
 import de.kitshn.TestTagRepository
 import de.kitshn.api.tandoor.model.TandoorRecipeBook
 import de.kitshn.api.tandoor.rememberTandoorRequestState
-import de.kitshn.ui.TandoorRequestErrorHandler
 import de.kitshn.ui.component.alert.LoadingErrorAlertPaneWrapper
 import de.kitshn.ui.dialog.recipe.RecipeLinkDialog
 import de.kitshn.ui.dialog.recipe.rememberRecipeLinkDialogState
@@ -184,6 +183,4 @@ fun RouteMainSubrouteBooks(
             editState = editDialogState
         ) { lastUpdate = Clock.System.now().toEpochMilliseconds() }
     }
-
-    TandoorRequestErrorHandler(state = deleteRequestState)
 }

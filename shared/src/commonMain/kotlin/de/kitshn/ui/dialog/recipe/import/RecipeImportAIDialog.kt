@@ -53,7 +53,6 @@ import de.kitshn.api.tandoor.model.recipe.TandoorRecipe
 import de.kitshn.api.tandoor.rememberTandoorRequestState
 import de.kitshn.api.tandoor.route.TandoorAIImportRoute
 import de.kitshn.api.tandoor.route.TandoorAIProvider
-import de.kitshn.ui.TandoorRequestErrorHandler
 import de.kitshn.ui.component.HorizontalDividerWithLabel
 import de.kitshn.ui.component.icons.IconWithState
 import de.kitshn.ui.dialog.AdaptiveFullscreenDialog
@@ -135,13 +134,13 @@ fun RecipeImportAIDialog(
     var aiProvider by remember { mutableStateOf<TandoorAIProvider?>(null) }
 
     LaunchedEffect(Unit) {
-        TandoorRequestState().wrapRequest {
+        TandoorRequestState(reportErrors = false).wrapRequest {
             val space = vm.tandoorClient!!.space.current()
             aiProvider = space.ai_default_provider
         }
     }
 
-    val fetchRequestState = rememberTandoorRequestState()
+    val fetchRequestState = rememberTandoorRequestState(reportErrors = false) // shown inline
     fun fetch() = coroutineScope.launch {
         fetchRequestState.wrapRequest {
             val response = client.aiImport.fetch(
@@ -393,8 +392,6 @@ fun RecipeImportAIDialog(
         aiProvider = it
         hapticFeedback.performHapticFeedback(HapticFeedbackType.Confirm)
     }
-
-    TandoorRequestErrorHandler(state = recipeImportRequestState)
 }
 
 @Composable

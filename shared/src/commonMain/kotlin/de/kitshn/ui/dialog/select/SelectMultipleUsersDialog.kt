@@ -46,6 +46,7 @@ import de.kitshn.ui.component.alert.FullSizeAlertPane
 import de.kitshn.ui.component.input.AlwaysDockedSearchBar
 import de.kitshn.ui.component.input.iosKeyboardWorkaround.InputFieldWithIOSKeyboardWorkaround
 import de.kitshn.ui.layout.ResponsiveSideBySideLayout
+import de.kitshn.ui.message.UserMessageCenter
 import de.kitshn.ui.modifier.fullWidthAlertDialogPadding
 import de.kitshn.util.removeIf
 import de.kitshn.util.scoreMatch
@@ -54,6 +55,7 @@ import kitshn.shared.generated.resources.action_apply
 import kitshn.shared.generated.resources.search_users
 import kotlinx.coroutines.delay
 import org.jetbrains.compose.resources.stringResource
+import org.koin.compose.koinInject
 
 @Composable
 fun rememberSelectMultipleUsersDialogState(): SelectMultipleUsersDialogState {
@@ -219,6 +221,7 @@ fun UserSearchBar(
     selectedUsers: List<TandoorUser>,
     onCheckedChange: (user: TandoorUser, value: Boolean) -> Unit
 ) {
+    val userMessages = koinInject<UserMessageCenter>()
     val keyboardController = LocalSoftwareKeyboardController.current
 
     var query by rememberSaveable { mutableStateOf("") }
@@ -234,6 +237,7 @@ fun UserSearchBar(
         try {
             availableUsers.addAll(client.user.getUsers())
         } catch(e: TandoorApiException) {
+            userMessages.report(e)
             Logger.w("SelectMultipleUsersDialog.kt", e)
         }
     }

@@ -45,7 +45,6 @@ import de.kitshn.api.tandoor.model.shopping.TandoorShoppingList
 import de.kitshn.api.tandoor.model.shopping.TandoorShoppingListEntry
 import de.kitshn.api.tandoor.rememberTandoorRequestState
 import de.kitshn.repo.ShoppingRepo
-import de.kitshn.ui.TandoorRequestErrorHandler
 import de.kitshn.ui.component.input.FoodSearchField
 import de.kitshn.ui.component.input.NumberField
 import de.kitshn.ui.component.input.UnitSearchField
@@ -307,6 +306,4 @@ fun ShoppingListEntryCreationDialog(
             }
         }
     }
-
-    TandoorRequestErrorHandler(addRequestState)
 }

@@ -54,7 +54,6 @@ import de.kitshn.api.tandoor.model.TandoorIngredient
 import de.kitshn.api.tandoor.model.TandoorStep
 import de.kitshn.api.tandoor.model.recipe.TandoorRecipe
 import de.kitshn.api.tandoor.rememberTandoorRequestState
-import de.kitshn.ui.TandoorRequestErrorHandler
 import de.kitshn.ui.component.MarkdownRichTextWithTimerDetection
 import de.kitshn.ui.component.model.ingredient.IngredientsList
 import de.kitshn.ui.component.model.recipe.step.RecipeStepIndicator
@@ -471,6 +470,4 @@ fun RecipeIngredientAllocationDialog(
         title = { Text(text = stringResource(Res.string.error_unallocated_ingredients)) },
         text = { Text(text = stringResource(Res.string.error_unallocated_ingredients_description)) }
     )
-
-    TandoorRequestErrorHandler(state = partialUpdateRequestState)
 }

@@ -128,7 +128,7 @@ fun StepsPage(
                         // fetch step_recipe if not null for recipe search field when editing step
                         LaunchedEffect(step.id) {
                             if(step.step_recipe == null) return@LaunchedEffect
-                            TandoorRequestState().wrapRequest {
+                            TandoorRequestState(reportErrors = false).wrapRequest {
                                 step.client!!.container.recipeOverview[step.step_recipe!!] =
                                     step.client!!.recipe.retrieve(
                                         step.step_recipe!!

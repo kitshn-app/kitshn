@@ -34,6 +34,7 @@ import de.kitshn.api.tandoor.model.TandoorRecipeBook
 import de.kitshn.ui.component.input.AlwaysDockedSearchBar
 import de.kitshn.ui.component.input.iosKeyboardWorkaround.InputFieldWithIOSKeyboardWorkaround
 import de.kitshn.ui.component.model.recipebook.HorizontalRecipeBookCard
+import de.kitshn.ui.message.UserMessageCenter
 import de.kitshn.ui.modifier.fullWidthAlertDialogPadding
 import de.kitshn.util.removeIf
 import de.kitshn.util.scoreMatch
@@ -43,6 +44,7 @@ import kitshn.shared.generated.resources.search_recipe_books
 import kitshn.shared.generated.resources.select_recipe_book
 import kotlinx.coroutines.delay
 import org.jetbrains.compose.resources.stringResource
+import org.koin.compose.koinInject
 
 @Composable
 fun rememberSelectRecipeBookDialogState(): SelectRecipeBookDialogState {
@@ -116,6 +118,7 @@ fun RecipeBookSearchBar(
     favoritesRecipeBookId: Int,
     onSelect: (recipeBook: TandoorRecipeBook) -> Unit
 ) {
+    val userMessages = koinInject<UserMessageCenter>()
     val keyboardController = LocalSoftwareKeyboardController.current
 
     var query by rememberSaveable { mutableStateOf("") }
@@ -132,6 +135,7 @@ fun RecipeBookSearchBar(
         try {
             client.recipeBook.list()
         } catch(e: TandoorApiException) {
+            userMessages.report(e)
             Logger.w("SelectRecipeBookDialog.kt", e)
         }
     }

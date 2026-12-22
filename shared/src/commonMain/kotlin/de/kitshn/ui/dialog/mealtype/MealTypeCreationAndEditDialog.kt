@@ -28,7 +28,6 @@ import de.kitshn.ui.form.KitshnFormSection
 import de.kitshn.ui.form.item.field.KitshnFormColorFieldItem
 import de.kitshn.ui.form.item.field.KitshnFormTextFieldItem
 import de.kitshn.ui.form.item.field.KitshnFormTimeFieldItem
-import de.kitshn.ui.TandoorRequestErrorHandler
 import de.kitshn.ui.dialog.AdaptiveFullscreenDialog
 import de.kitshn.ui.dialog.common.CommonDeletionDialog
 import de.kitshn.ui.dialog.common.rememberCommonDeletionDialogState
@@ -301,6 +300,4 @@ fun MealTypeCreationAndEditDialog(
             }
         }
     )
-
-    TandoorRequestErrorHandler(state = requestMealTypeState)
 }

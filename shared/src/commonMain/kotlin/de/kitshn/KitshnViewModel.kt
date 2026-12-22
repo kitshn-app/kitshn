@@ -23,6 +23,7 @@ import de.kitshn.repo.SyncableRepo
 import de.kitshn.repo.UnitRepo
 import de.kitshn.session.TandoorSession
 import de.kitshn.settings.SettingsRepo
+import de.kitshn.ui.message.UserMessageCenter
 import de.kitshn.ui.route.RouteParameters
 import de.kitshn.ui.route.main.clearRememberAlternateNavController
 import de.kitshn.ui.state.clearForeverRememberMutableStateList
@@ -65,6 +66,7 @@ class KitshnViewModel(
     val shoppingListRepo: ShoppingListRepo,
     val supermarketRepo: SupermarketRepo,
     private val applicationScope: CoroutineScope,
+    private val userMessages: UserMessageCenter,
 
     val onBeforeCredentialsCheck: (credentials: TandoorCredentials?) -> Boolean = { false },
     val onLaunched: () -> Unit = { }
@@ -110,6 +112,7 @@ class KitshnViewModel(
 
     init {
         SyncableRepo.onLocalDatabaseError = { rebuildLocalDatabaseAfterError(it) }
+        SyncableRepo.onSyncFailure = { userMessages.report(it, background = true) }
     }
 
     private var initTime = 0L

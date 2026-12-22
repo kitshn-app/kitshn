@@ -59,6 +59,12 @@ abstract class SyncableRepo(
          * stale rows). The app wires this to wipe and rebuild the local cache.
          */
         var onLocalDatabaseError: ((SQLiteException) -> Unit)? = null
+
+        /**
+         * Called for background sync failures the user should know about (see [reportSyncFailure]).
+         * The app wires this to the central message host.
+         */
+        var onSyncFailure: ((TandoorApiException) -> Unit)? = null
     }
 
     protected abstract val repoMetaName: String
@@ -147,7 +153,21 @@ abstract class SyncableRepo(
             Logger.w(tag = repoTag) { "$repoMetaName $action skipped: offline" }
         } else {
             Logger.e(e, tag = repoTag) { "$repoMetaName failed to $action" }
+            reportSyncFailure(e)
         }
+    }
+
+    /**
+     * Surfaces a failed sync to the user if it's something they can act on or should report:
+     * expired sign-in / missing permission, server errors and unreadable responses. Being offline
+     * isn't reported (the app shows an offline indicator); other refusals are only logged since
+     * reconciles retry regularly.
+     */
+    protected fun reportSyncFailure(e: TandoorApiException, always: Boolean = false) {
+        if (e.isNetworkFailure) return
+        val important = always || e is TandoorApiException.Parse ||
+                (e is TandoorApiException.Http && (e.isAuthError || e.status.value >= 500))
+        if (important) onSyncFailure?.invoke(e)
     }
 
     protected fun handleLocalDatabaseError(e: SQLiteException, action: String) {

@@ -25,7 +25,6 @@ import de.kitshn.ui.form.KitshnForm
 import de.kitshn.ui.form.KitshnFormSection
 import de.kitshn.ui.form.item.field.KitshnFormSelectUsersFieldItem
 import de.kitshn.ui.form.item.field.KitshnFormTextFieldItem
-import de.kitshn.ui.TandoorRequestErrorHandler
 import de.kitshn.ui.dialog.AdaptiveFullscreenDialog
 import de.kitshn.ui.handleTandoorRequestState
 import de.kitshn.ui.state.foreverRememberNotSavable
@@ -286,6 +285,4 @@ fun RecipeBookCreationAndEditDialog(
     ) { it, _, _ ->
         form.Render(it)
     }
-
-    TandoorRequestErrorHandler(state = requestRecipeBookState)
 }

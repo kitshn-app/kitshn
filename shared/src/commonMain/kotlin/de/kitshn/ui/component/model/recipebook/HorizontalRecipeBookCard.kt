@@ -38,7 +38,6 @@ import coil3.compose.AsyncImage
 import de.kitshn.TestTagRepository
 import de.kitshn.api.tandoor.model.TandoorRecipeBook
 import de.kitshn.api.tandoor.rememberTandoorRequestState
-import de.kitshn.ui.TandoorRequestErrorHandler
 import de.kitshn.ui.modifier.loadingPlaceHolder
 import de.kitshn.ui.selectionMode.SelectionModeState
 import de.kitshn.ui.selectionMode.values.selectionModeCardColors
@@ -207,6 +206,4 @@ fun HorizontalRecipeBookCard(
             }
         )
     }
-
-    TandoorRequestErrorHandler(state = listEntriesState)
 }

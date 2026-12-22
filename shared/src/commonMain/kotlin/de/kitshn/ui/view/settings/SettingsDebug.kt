@@ -10,6 +10,7 @@ import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.rounded.CarCrash
 import androidx.compose.material.icons.rounded.DeleteForever
 import androidx.compose.material.icons.rounded.DeleteSweep
+import androidx.compose.material.icons.rounded.Feedback
 import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.CenterAlignedTopAppBar
 import androidx.compose.material3.ExperimentalMaterial3Api
@@ -32,8 +33,10 @@ import androidx.compose.ui.unit.dp
 import de.kitshn.ui.component.buttons.BackButton
 import de.kitshn.ui.component.settings.SettingsListItem
 import de.kitshn.ui.component.settings.SettingsListItemPosition
+import de.kitshn.ui.message.UserMessageCenter
 import de.kitshn.ui.view.ViewParameters
 import de.kitshn.util.closeAppHandler
+import org.koin.compose.koinInject
 
 @OptIn(ExperimentalMaterial3Api::class, ExperimentalMaterial3ExpressiveApi::class)
 @Composable
@@ -44,6 +47,7 @@ fun ViewSettingsDebug(
     var showResetConfirm by remember { mutableStateOf(false) }
     var showDeleteConfirm by remember { mutableStateOf(false) }
     val closeApp = closeAppHandler()
+    val userMessages = koinInject<UserMessageCenter>()
 
     Scaffold(
         topBar = {
@@ -70,6 +74,39 @@ fun ViewSettingsDebug(
                     contentDescription = "Test crash reporting",
                 ) {
                     null!!
+                }
+            }
+
+            item {
+                Spacer(Modifier.height(16.dp))
+            }
+
+            // sample errors to check how the central message host shows them
+            items(debugUserMessages.size) { index ->
+                val sample = debugUserMessages[index]
+                SettingsListItem(
+                    position = if(index == 0) SettingsListItemPosition.TOP else SettingsListItemPosition.BETWEEN,
+                    label = { Text(sample.label) },
+                    description = { Text(sample.description) },
+                    icon = Icons.Rounded.Feedback,
+                    contentDescription = sample.label,
+                ) {
+                    // show it again even if it was just shown
+                    userMessages.resetCooldowns()
+                    userMessages.report(sample.create())
+                }
+            }
+
+            item {
+                SettingsListItem(
+                    position = SettingsListItemPosition.BOTTOM,
+                    label = { Text("Merging: offline ×10") },
+                    description = { Text("Reports the same error ten times, should show only once") },
+                    icon = Icons.Rounded.Feedback,
+                    contentDescription = "Merging test",
+                ) {
+                    userMessages.resetCooldowns()
+                    repeat(10) { userMessages.report(debugUserMessages.first().create()) }
                 }
             }
 

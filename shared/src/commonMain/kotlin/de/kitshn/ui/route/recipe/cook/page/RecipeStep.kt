@@ -42,7 +42,6 @@ import de.kitshn.KitshnViewModel
 import de.kitshn.api.tandoor.model.TandoorStep
 import de.kitshn.api.tandoor.model.recipe.TandoorRecipe
 import de.kitshn.api.tandoor.rememberTandoorRequestState
-import de.kitshn.ui.TandoorRequestErrorHandler
 import de.kitshn.ui.component.MarkdownRichTextWithTimerDetection
 import de.kitshn.ui.component.model.ingredient.IngredientsList
 import de.kitshn.ui.component.model.recipe.step.RecipeStepMultimediaBox
@@ -294,6 +293,4 @@ fun RouteRecipeCookPageStep(
     LaunchTimerRangeBottomSheet(
         state = launchTimerRangeBottomSheetState
     )
-
-    TandoorRequestErrorHandler(fetchRequestState)
 }

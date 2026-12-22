@@ -116,7 +116,7 @@ fun RecipeCreationTypePicker(
 
     var aiEnabled by remember { mutableStateOf(false) }
     LaunchedEffect(client) {
-        TandoorRequestState().wrapRequest {
+        TandoorRequestState(reportErrors = false).wrapRequest {
             aiEnabled = client.space.current().ai_enabled
         }
     }

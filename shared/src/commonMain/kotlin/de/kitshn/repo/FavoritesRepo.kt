@@ -31,7 +31,7 @@ class FavoritesRepo(
     fun init(client: TandoorClient) {
         this.client = client
         scope.launch {
-            TandoorRequestState()
+            TandoorRequestState(reportErrors = false)
                 .wrapRequest { getFavoritesRecipeBook() }
         }
     }
@@ -55,7 +55,7 @@ class FavoritesRepo(
                 ?: findFavoritesRecipeBook(client)
                 ?: createNewFavoritesRecipeBook()
 
-            TandoorRequestState().wrapRequest { favoritesBook.listAllEntries() }
+            TandoorRequestState(reportErrors = false).wrapRequest { favoritesBook.listAllEntries() }
             _favoritesBookId = favoritesBook.id
             bookIdStore.setFavoritesRecipeBookId(client.credentials.instanceUrl, favoritesBook.id)
 

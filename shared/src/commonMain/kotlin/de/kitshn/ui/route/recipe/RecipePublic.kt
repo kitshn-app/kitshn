@@ -11,7 +11,6 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
 import androidx.savedstate.read
 import de.kitshn.api.tandoor.rememberTandoorRequestState
-import de.kitshn.ui.TandoorRequestErrorHandler
 import de.kitshn.ui.component.alert.FullSizeAlertPane
 import de.kitshn.ui.component.buttons.BackButton
 import de.kitshn.ui.component.buttons.BackButtonType
@@ -97,6 +96,4 @@ fun RouteRecipePublic(
         onClickUser = { },
         onClickKeyword = { }
     )
-
-    TandoorRequestErrorHandler(requestState)
 }

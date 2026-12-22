@@ -32,9 +32,11 @@ import co.touchlab.kermit.Logger
 import de.kitshn.api.tandoor.TandoorApiException
 import de.kitshn.api.tandoor.TandoorClient
 import de.kitshn.api.tandoor.route.TandoorUser
+import de.kitshn.ui.message.UserMessageCenter
 import kitshn.shared.generated.resources.Res
 import kitshn.shared.generated.resources.common_unknown
 import org.jetbrains.compose.resources.getString
+import org.koin.compose.koinInject
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
@@ -47,6 +49,7 @@ fun BaseUserSearchField(
         onValueChange: (value: String) -> Unit
     ) -> Unit
 ) {
+    val userMessages = koinInject<UserMessageCenter>()
     val focus = LocalFocusManager.current
 
     val users = remember { mutableStateListOf<TandoorUser>() }
@@ -55,6 +58,7 @@ fun BaseUserSearchField(
         try {
             users.addAll(client.user.getUsers())
         } catch(e: TandoorApiException) {
+            userMessages.report(e)
             Logger.w("UserSearchField.kt", e)
         }
     }

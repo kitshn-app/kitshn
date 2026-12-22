@@ -91,14 +91,14 @@ fun HomeDynamicLayout(
 
         val keywordNameIdMapCache = KeywordNameIdMapCache(context, p.vm.tandoorClient!!)
 
-        TandoorRequestState().wrapRequest {
+        TandoorRequestState(reportErrors = false).wrapRequest {
             withContext(Dispatchers.Default) {
                 if (!keywordNameIdMapCache.isValid()) keywordNameIdMapCache.update(coroutineScope)
             }
         }
 
         if (p.vm.isTest) {
-            TandoorRequestState().wrapRequest {
+            TandoorRequestState(reportErrors = false).wrapRequest {
                 val section = HomePageSectionEnum.NEW.toHomePageSection(
                     keywordNameIdMapCache = keywordNameIdMapCache,
                     foodRepo = p.vm.foodRepo

@@ -30,7 +30,6 @@ import de.kitshn.api.tandoor.TandoorClient
 import de.kitshn.api.tandoor.TandoorRequestStateState
 import de.kitshn.api.tandoor.model.recipe.TandoorRecipeOverview
 import de.kitshn.api.tandoor.route.TandoorRecipeQueryParameters
-import de.kitshn.ui.TandoorRequestErrorHandler
 import de.kitshn.ui.component.alert.FullSizeAlertPane
 import de.kitshn.ui.component.loading.AnimatedContainedLoadingIndicator
 import de.kitshn.ui.component.loading.LazyListAnimatedContainedLoadingIndicator
@@ -254,7 +253,4 @@ fun RecipeSearchContent(
             }
         }
     }
-
-    TandoorRequestErrorHandler(state = state.searchRequestState)
-    TandoorRequestErrorHandler(state = state.extendedSearchRequestState)
 }

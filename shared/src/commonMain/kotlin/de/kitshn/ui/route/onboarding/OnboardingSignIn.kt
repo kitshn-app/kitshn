@@ -34,10 +34,12 @@ import androidx.compose.material.icons.automirrored.rounded.Login
 import androidx.compose.material.icons.rounded.AccountCircle
 import androidx.compose.material.icons.rounded.BugReport
 import androidx.compose.material.icons.rounded.Check
+import androidx.compose.material.icons.rounded.CloudOff
 import androidx.compose.material.icons.rounded.Code
 import androidx.compose.material.icons.rounded.Delete
 import androidx.compose.material.icons.rounded.ExpandMore
 import androidx.compose.material.icons.rounded.HighlightOff
+import androidx.compose.material.icons.rounded.Info
 import androidx.compose.material.icons.rounded.Key
 import androidx.compose.material.icons.rounded.Password
 import androidx.compose.material.icons.rounded.Refresh
@@ -58,7 +60,6 @@ import androidx.compose.material3.LoadingIndicator
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.Scaffold
-import androidx.compose.material3.SnackbarHost
 import androidx.compose.material3.SnackbarHostState
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
@@ -103,6 +104,8 @@ import de.kitshn.crash.crashReportHandler
 import de.kitshn.platformDetails
 import de.kitshn.ui.component.HorizontalDividerWithLabel
 import de.kitshn.ui.component.buttons.LoadingMediumExtendedFloatingActionButton
+import de.kitshn.ui.component.snackbar.KitshnSnackbarHost
+import de.kitshn.ui.component.snackbar.showKitshnSnackbar
 import de.kitshn.ui.route.RouteParameters
 import de.kitshn.ui.state.ErrorLoadingSuccessState
 import de.kitshn.util.ClientCertificateData
@@ -242,7 +245,7 @@ fun RouteOnboardingSignIn(
     var passwordValue by rememberSaveable { mutableStateOf("") }
     var tokenValue by rememberSaveable { mutableStateOf("") }
 
-    val loginState = rememberTandoorRequestState()
+    val loginState = rememberTandoorRequestState(reportErrors = false) // shown inline
     LaunchedEffect(usernameValue, passwordValue, tokenValue) { loginState.reset() }
 
     val snackbarHostState = remember { SnackbarHostState() }
@@ -250,12 +253,12 @@ fun RouteOnboardingSignIn(
     fun done() {
         if (instanceUrlState == ErrorLoadingSuccessState.ERROR) {
             hapticFeedback.performHapticFeedback(HapticFeedbackType.Reject)
-            coroutineScope.launch { snackbarHostState.showSnackbar(getString(Res.string.onboarding_sign_in_error_instance_not_reachable)) }
+            coroutineScope.launch { snackbarHostState.showKitshnSnackbar(getString(Res.string.onboarding_sign_in_error_instance_not_reachable), Icons.Rounded.CloudOff) }
             return
         }
         if (tokenValue.isBlank() && (usernameValue.isBlank() || passwordValue.isBlank())) {
             hapticFeedback.performHapticFeedback(HapticFeedbackType.Reject)
-            coroutineScope.launch { snackbarHostState.showSnackbar(getString(Res.string.onboarding_sign_in_hint_credentials_required)) }
+            coroutineScope.launch { snackbarHostState.showKitshnSnackbar(getString(Res.string.onboarding_sign_in_hint_credentials_required), Icons.Rounded.Info) }
             return
         }
 
@@ -296,7 +299,7 @@ fun RouteOnboardingSignIn(
                         return@wrapRequest
                     }
 
-                    throw Error("UNDEFINED_USER")
+                    throw UserMessageException("Login failed: server did not return the signed-in user")
                 } else {
                     val credentials = TandoorCredentials(
                         instanceUrl = instanceUrlValue,
@@ -312,7 +315,7 @@ fun RouteOnboardingSignIn(
                     client.allAuth.login()?.let {
                         credentials.cookie = it
 
-                        TandoorRequestState().wrapRequest {
+                        TandoorRequestState(reportErrors = false).wrapRequest {
                             val user = p.vm.tandoorClient?.user?.get()
                             if (user != null) p.vm.uiState.userDisplayName = user.display_name
                         }
@@ -342,7 +345,7 @@ fun RouteOnboardingSignIn(
     }
 
     Scaffold(
-        snackbarHost = { SnackbarHost(snackbarHostState) },
+        snackbarHost = { KitshnSnackbarHost(snackbarHostState) },
         topBar = {
             CenterAlignedTopAppBar(
                 title = { Text(stringResource(Res.string.onboarding_sign_in_title)) },

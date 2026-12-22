@@ -70,7 +70,6 @@ import de.kitshn.api.tandoor.model.recipe.TandoorRecipe
 import de.kitshn.api.tandoor.rememberTandoorRequestState
 import de.kitshn.api.tandoor.route.TandoorAIProvider
 import de.kitshn.platformDetails
-import de.kitshn.ui.TandoorRequestErrorHandler
 import de.kitshn.ui.component.icons.IconWithState
 import de.kitshn.ui.component.loading.AnimatedContainedLoadingIndicator
 import de.kitshn.ui.dialog.AdaptiveFullscreenDialog
@@ -217,7 +216,7 @@ fun RecipeImportSocialMediaDialog(
     var aiProvider by remember { mutableStateOf<TandoorAIProvider?>(null) }
 
     LaunchedEffect(Unit) {
-        TandoorRequestState().wrapRequest {
+        TandoorRequestState(reportErrors = false).wrapRequest {
             val space = vm.tandoorClient!!.space.current()
             aiProvider = space.ai_default_provider
         }
@@ -227,7 +226,7 @@ fun RecipeImportSocialMediaDialog(
     fun fetchAi() = coroutineScope.launch {
         fetchAiRequestState.wrapRequest {
             if(state.recipeDescription.length <= 3)
-                throw Error("Recipe description has to be longer than three characters.")
+                throw UserMessageException("Recipe description has to be longer than three characters.")
 
             val response = client.aiImport.fetch(
                 file = null,
@@ -251,6 +250,8 @@ fun RecipeImportSocialMediaDialog(
         }
 
         hapticFeedback.handleTandoorRequestState(fetchAiRequestState)
+        // hide dialog to prevent crash on iOS; the error is shown by the central message host
+        if(fetchAiRequestState.state == TandoorRequestStateState.ERROR) state.dismiss()
     }
 
     var displayWebView by remember { mutableStateOf(false) }
@@ -269,7 +270,7 @@ fun RecipeImportSocialMediaDialog(
         webSettings.androidWebSettings.domStorageEnabled = true
     }
 
-    val fetchWebsiteRequestState = rememberTandoorRequestState()
+    val fetchWebsiteRequestState = rememberTandoorRequestState(reportErrors = false) // shown inline
     LaunchedEffect(webViewState.loadingState) {
         if(webViewState.loadingState != LoadingState.Finished) return@LaunchedEffect
 
@@ -314,7 +315,7 @@ fun RecipeImportSocialMediaDialog(
 
         if (aiProvider == null) {
             // refetch space to gain default AI provider
-            TandoorRequestState().wrapRequest {
+            TandoorRequestState(reportErrors = false).wrapRequest {
                 val space = vm.tandoorClient!!.space.current()
                 aiProvider = space.ai_default_provider
             }
@@ -534,8 +535,4 @@ fun RecipeImportSocialMediaDialog(
         aiProvider = it
         hapticFeedback.performHapticFeedback(HapticFeedbackType.Confirm)
     }
-
-    TandoorRequestErrorHandler(state = fetchWebsiteRequestState)
-    TandoorRequestErrorHandler(state = fetchAiRequestState) { state.dismiss() /* hide dialog to prevent crash on iOS */ }
-    TandoorRequestErrorHandler(state = recipeImportRequestState)
 }

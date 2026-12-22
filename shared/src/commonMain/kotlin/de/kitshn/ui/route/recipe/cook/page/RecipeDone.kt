@@ -54,7 +54,6 @@ import coil3.compose.AsyncImage
 import de.kitshn.api.tandoor.TandoorRequestStateState
 import de.kitshn.api.tandoor.model.recipe.TandoorRecipe
 import de.kitshn.api.tandoor.rememberTandoorRequestState
-import de.kitshn.ui.TandoorRequestErrorHandler
 import de.kitshn.ui.component.input.StarRatingSelectionInput
 import de.kitshn.ui.handleTandoorRequestState
 import de.kitshn.ui.layout.ResponsiveSideBySideLayout
@@ -287,6 +286,4 @@ fun RouteRecipeCookPageDone(
             focusRequester.requestFocus()
         }
     }
-
-    TandoorRequestErrorHandler(state = requestCookLogCreateState)
 }

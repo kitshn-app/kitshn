@@ -65,7 +65,7 @@ fun BaseRecipeSearchField(
             selectedRecipe = client.container.recipeOverview[value]
 
             if(selectedRecipe == null) {
-                TandoorRequestState().wrapRequest {
+                TandoorRequestState(reportErrors = false).wrapRequest {
                     client.recipe.retrieve(value).let {
                         selectedRecipe = it.toOverview()
                     }

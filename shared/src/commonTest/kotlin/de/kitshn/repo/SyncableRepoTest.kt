@@ -6,6 +6,8 @@ import androidx.sqlite.SQLiteException
 import de.kitshn.api.tandoor.TandoorApiException
 import de.kitshn.db.dao.RepoMetaDao
 import de.kitshn.db.entity.RepoMetaEntity
+import io.ktor.http.HttpMethod
+import io.ktor.http.HttpStatusCode
 import kotlinx.coroutines.test.runTest
 import kotlinx.io.IOException
 import kotlin.test.Test
@@ -200,6 +202,41 @@ class SyncableRepoTest {
         assertEquals(2, repo.fullReconciles)
         assertNull(dao.entries["fake"])
         assertFalse(repo.isSyncing.value)
+    }
+
+    private suspend fun reportedSyncFailures(failure: Exception): List<TandoorApiException> {
+        val reported = mutableListOf<TandoorApiException>()
+        SyncableRepo.onSyncFailure = { reported.add(it) }
+        try {
+            val repo = FakeRepo(dao)
+            repo.failWith = failure
+            repo.reconcileInteractive()
+        } finally {
+            SyncableRepo.onSyncFailure = null
+        }
+        return reported
+    }
+
+    private fun http(status: HttpStatusCode) =
+        TandoorApiException.Http(status, HttpMethod.Get, "/api/food/")
+
+    @Test
+    fun expiredSignInDuringSyncIsReported() = runTest {
+        assertEquals(1, reportedSyncFailures(http(HttpStatusCode.Unauthorized)).size)
+        assertEquals(1, reportedSyncFailures(http(HttpStatusCode.Forbidden)).size)
+    }
+
+    @Test
+    fun serverErrorsAndUnreadableResponsesDuringSyncAreReported() = runTest {
+        assertEquals(1, reportedSyncFailures(http(HttpStatusCode.InternalServerError)).size)
+        assertEquals(1, reportedSyncFailures(TandoorApiException.Parse(IllegalStateException())).size)
+    }
+
+    @Test
+    fun beingOfflineOrOtherRefusalsDuringSyncAreOnlyLogged() = runTest {
+        val offline = TandoorApiException.Network(TandoorApiException.Network.Kind.UNREACHABLE, IOException("offline"))
+        assertTrue(reportedSyncFailures(offline).isEmpty())
+        assertTrue(reportedSyncFailures(http(HttpStatusCode.NotFound)).isEmpty())
     }
 
     @Test

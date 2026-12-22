@@ -45,7 +45,6 @@ import androidx.compose.ui.platform.LocalHapticFeedback
 import androidx.compose.ui.unit.dp
 import de.kitshn.api.tandoor.model.TandoorMealPlan
 import de.kitshn.api.tandoor.rememberTandoorRequestState
-import de.kitshn.ui.TandoorRequestErrorHandler
 import de.kitshn.ui.component.alert.LoadingErrorAlertPaneWrapper
 import de.kitshn.ui.dialog.mealplan.MealPlanCreationAndEditDialog
 import de.kitshn.ui.dialog.mealplan.MealPlanDetailsDialog
@@ -307,9 +306,4 @@ fun RouteMainSubrouteMealplan(
     ) {
         DatePicker(state = datePickerState)
     }
-
-    TandoorRequestErrorHandler(state = moveRequestState)
-    TandoorRequestErrorHandler(state = deleteRequestState)
-
-    TandoorRequestErrorHandler(state = mainFetchRequestState)
 }

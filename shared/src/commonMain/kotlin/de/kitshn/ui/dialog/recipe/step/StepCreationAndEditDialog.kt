@@ -61,7 +61,6 @@ import de.kitshn.ui.form.KitshnFormSection
 import de.kitshn.ui.form.item.field.KitshnFormIntegerFieldItem
 import de.kitshn.ui.form.item.field.KitshnFormRecipeSearchFieldItem
 import de.kitshn.ui.form.item.field.KitshnFormTextFieldItem
-import de.kitshn.ui.TandoorRequestErrorHandler
 import de.kitshn.ui.component.editor.MarkdownEditor
 import de.kitshn.ui.component.icons.IconWithState
 import de.kitshn.ui.component.input.DoubleField
@@ -683,6 +682,4 @@ fun StepCreationAndEditDialog(
             }
         }
     }
-
-    TandoorRequestErrorHandler(state = requestStepState)
 }

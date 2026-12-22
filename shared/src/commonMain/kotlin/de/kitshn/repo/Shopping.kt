@@ -334,6 +334,8 @@ class ShoppingRepo(
             val msg = "Server refused push for entry $entryId: ${e.message}"
             Logger.e(e, tag = repoTag) { msg }
             dao.updateSyncError(entryId, msg)
+            // a refused change would otherwise be lost silently
+            reportSyncFailure(e, always = true)
         }
         null
     }

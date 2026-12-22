@@ -29,7 +29,6 @@ import androidx.compose.ui.platform.LocalHapticFeedback
 import androidx.compose.ui.unit.dp
 import de.kitshn.api.tandoor.model.TandoorMealPlan
 import de.kitshn.api.tandoor.rememberTandoorRequestState
-import de.kitshn.ui.TandoorRequestErrorHandler
 import de.kitshn.ui.component.icons.IconWithState
 import de.kitshn.ui.component.model.mealplan.MealPlanDetailsCard
 import de.kitshn.ui.dialog.AdaptiveFullscreenDialog
@@ -225,6 +224,4 @@ fun MealPlanDetailsDialog(
             )
         }
     }
-
-    TandoorRequestErrorHandler(state = requestMealPlanDeleteState)
 }

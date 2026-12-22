@@ -108,7 +108,6 @@ import de.kitshn.api.tandoor.model.TandoorStep
 import de.kitshn.api.tandoor.model.recipe.TandoorRecipe
 import de.kitshn.api.tandoor.rememberTandoorRequestState
 import de.kitshn.api.tandoor.route.TandoorUser
-import de.kitshn.ui.TandoorRequestErrorHandler
 import de.kitshn.ui.component.alert.FullSizeAlertPane
 import de.kitshn.ui.component.buttons.BackButton
 import de.kitshn.ui.component.buttons.WideActionChip
@@ -1150,10 +1149,6 @@ fun ViewRecipeDetails(
     LaunchTimerRangeBottomSheet(
         state = launchTimerRangeBottomSheetState
     )
-
-    TandoorRequestErrorHandler(fetchRequestState)
-    TandoorRequestErrorHandler(shareRequestState)
-    TandoorRequestErrorHandler(recipeAddToShoppingRequestState)
 
     if(behaviorKeepScreenOnInRecipeDetails.value)
         KeepScreenOn()

@@ -45,12 +45,12 @@ import de.kitshn.api.tandoor.model.TandoorKeyword
 import de.kitshn.api.tandoor.model.recipe.TandoorRecipe
 import de.kitshn.api.tandoor.rememberTandoorRequestState
 import de.kitshn.ui.form.KitshnForm
-import de.kitshn.ui.TandoorRequestErrorHandler
 import de.kitshn.ui.component.icons.IconWithState
 import de.kitshn.ui.component.model.SectionStepIndicator
 import de.kitshn.ui.dialog.AdaptiveFullscreenDialog
 import de.kitshn.ui.handlePagerState
 import de.kitshn.ui.handleTandoorRequestState
+import de.kitshn.ui.message.UserMessageCenter
 import de.kitshn.ui.selectionMode.component.SelectionModeTopAppBar
 import de.kitshn.ui.selectionMode.rememberSelectionModeState
 import de.kitshn.ui.state.foreverRememberNotSavable
@@ -74,6 +74,7 @@ import kitshn.shared.generated.resources.common_unsaved_changes_description
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
 import org.jetbrains.compose.resources.stringResource
+import org.koin.compose.koinInject
 import kotlin.time.Clock
 import kotlin.time.ExperimentalTime
 
@@ -215,6 +216,7 @@ fun RecipeCreationAndEditDialog(
     showFractionalValues: Boolean,
     onRefresh: () -> Unit
 ) {
+    val userMessages = koinInject<UserMessageCenter>()
     if(creationState?.shown?.value != true && editState?.shown?.value != true) return
 
     val coroutineScope = rememberCoroutineScope()
@@ -271,6 +273,7 @@ fun RecipeCreationAndEditDialog(
         try {
             creationState.recipe = client.recipe.create()
         } catch(e: TandoorApiException) {
+            userMessages.report(e)
             creationState.dismiss()
         }
     }
@@ -507,6 +510,4 @@ fun RecipeCreationAndEditDialog(
             LinearWavyProgressIndicator()
         }
     )
-
-    TandoorRequestErrorHandler(state = requestRecipeState)
 }

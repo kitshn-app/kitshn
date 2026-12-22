@@ -46,7 +46,6 @@ import de.kitshn.api.tandoor.TandoorRequestStateState
 import de.kitshn.api.tandoor.UserMessageException
 import de.kitshn.api.tandoor.model.recipe.TandoorRecipe
 import de.kitshn.api.tandoor.rememberTandoorRequestState
-import de.kitshn.ui.TandoorRequestErrorHandler
 import de.kitshn.ui.component.icons.IconWithState
 import de.kitshn.ui.dialog.AdaptiveFullscreenDialog
 import de.kitshn.ui.handleTandoorRequestState
@@ -127,7 +126,7 @@ fun RecipeImportUrlDialog(
         disableTextField = false
     }
 
-    val fetchRequestState = rememberTandoorRequestState()
+    val fetchRequestState = rememberTandoorRequestState(reportErrors = false) // shown inline
     fun fetch() = coroutineScope.launch {
         disableTextField = true
 
@@ -285,6 +284,4 @@ fun RecipeImportUrlDialog(
             }
         }
     }
-
-    TandoorRequestErrorHandler(state = recipeImportRequestState)
 }

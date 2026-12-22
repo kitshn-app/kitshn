@@ -35,7 +35,6 @@ import de.kitshn.ui.form.item.field.KitshnFormDoubleFieldItem
 import de.kitshn.ui.form.item.field.KitshnFormMealTypeSearchFieldItem
 import de.kitshn.ui.form.item.field.KitshnFormRecipeSearchFieldItem
 import de.kitshn.ui.form.item.field.KitshnFormTextFieldItem
-import de.kitshn.ui.TandoorRequestErrorHandler
 import de.kitshn.ui.dialog.AdaptiveFullscreenDialog
 import de.kitshn.ui.dialog.recipe.RecipeAddToShoppingDialog
 import de.kitshn.ui.dialog.recipe.rememberRecipeAddToShoppingDialogState
@@ -542,7 +541,4 @@ fun MealPlanCreationAndEditDialog(
             }
         }
     )
-
-    TandoorRequestErrorHandler(state = requestMealPlanState)
-    TandoorRequestErrorHandler(state = requestRecipeAddToShoppingState)
 }

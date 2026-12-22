@@ -52,7 +52,7 @@ fun RouteOnboardingWelcome(
     val coroutineScope = rememberCoroutineScope()
 
     LaunchedEffect(Unit) {
-        TandoorRequestState().wrapRequest {
+        TandoorRequestState(reportErrors = false).wrapRequest {
             val user = p.vm.tandoorClient?.user?.get()
             if(user != null) p.vm.uiState.userDisplayName = user.display_name
         }

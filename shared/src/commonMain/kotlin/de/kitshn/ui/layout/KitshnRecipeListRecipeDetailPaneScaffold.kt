@@ -56,7 +56,7 @@ fun KitshnRecipeListRecipeDetailPaneScaffold(
             // hide keyboard in search layout
             focusManager.clearFocus()
 
-            TandoorRequestState().wrapRequest {
+            TandoorRequestState(reportErrors = false).wrapRequest {
                 if(vm.tandoorClient?.container?.recipeOverview?.containsKey(selectId.toInt()) == true) return@wrapRequest
                 vm.tandoorClient?.container?.recipeOverview?.put(
                     selectId.toInt(),

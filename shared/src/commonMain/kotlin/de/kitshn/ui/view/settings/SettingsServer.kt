@@ -107,11 +107,11 @@ fun ViewSettingsServer(
     }
 
     LaunchedEffect(p.vm.tandoorClient) {
-        TandoorRequestState().wrapRequest {
+        TandoorRequestState(reportErrors = false).wrapRequest {
             val user = p.vm.tandoorClient?.user?.get()
             if (user != null) p.vm.uiState.userDisplayName = user.display_name
         }
-        TandoorRequestState().wrapRequest {
+        TandoorRequestState(reportErrors = false).wrapRequest {
             p.vm.tandoorClient?.serverSettings?.current()
         }
     }

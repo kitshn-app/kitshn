@@ -11,7 +11,6 @@ import androidx.compose.ui.platform.LocalHapticFeedback
 import de.kitshn.api.tandoor.model.recipe.TandoorRecipeOverview
 import de.kitshn.api.tandoor.rememberTandoorRequestState
 import de.kitshn.repo.FavoritesRepo
-import de.kitshn.ui.TandoorRequestErrorHandler
 import de.kitshn.ui.handleTandoorRequestState
 import kitshn.shared.generated.resources.Res
 import kitshn.shared.generated.resources.action_add_to_favorites
@@ -52,6 +51,4 @@ fun RecipeFavoriteButton(
             )
         }
     }
-
-    TandoorRequestErrorHandler(state = toggleFavoriteRequestState)
 }

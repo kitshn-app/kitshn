@@ -11,7 +11,6 @@ import androidx.compose.ui.Modifier
 import de.kitshn.api.tandoor.model.TandoorStep
 import de.kitshn.api.tandoor.model.recipe.TandoorRecipe
 import de.kitshn.api.tandoor.rememberTandoorRequestState
-import de.kitshn.ui.TandoorRequestErrorHandler
 import de.kitshn.ui.component.model.recipe.HorizontalRecipeCardLink
 
 @Composable
@@ -36,6 +35,4 @@ fun RecipeStepRecipeLink(
         recipeOverview = recipe!!.toOverview(),
         onClick = { onClick(recipe!!) }
     )
-
-    TandoorRequestErrorHandler(fetchStepRecipeRequestState)
 }

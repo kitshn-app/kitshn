@@ -30,7 +30,6 @@ import de.kitshn.api.tandoor.TandoorClient
 import de.kitshn.api.tandoor.TandoorRequestStateState
 import de.kitshn.api.tandoor.model.TandoorSpace
 import de.kitshn.api.tandoor.rememberTandoorRequestState
-import de.kitshn.ui.TandoorRequestErrorHandler
 import de.kitshn.ui.component.alert.LoadingErrorAlertPaneWrapper
 import de.kitshn.ui.component.icons.IconWithState
 import de.kitshn.ui.component.icons.IconWithStateState
@@ -152,6 +151,4 @@ fun SpaceSwitchDialog(
         },
         confirmButton = { }
     )
-
-    TandoorRequestErrorHandler(switchRequestState)
 }
