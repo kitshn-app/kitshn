@@ -1,6 +1,6 @@
 package de.kitshn.time
 
-import de.kitshn.RegexCommentsOption
+import de.kitshn.util.RegexCommentsOption
 
 data class TimerDetectionDefs(
     val hourDefs: Set<String>,

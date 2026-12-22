@@ -42,9 +42,6 @@ import de.kitshn.KitshnViewModel
 import de.kitshn.api.tandoor.model.TandoorStep
 import de.kitshn.api.tandoor.model.recipe.TandoorRecipe
 import de.kitshn.api.tandoor.rememberTandoorRequestState
-import de.kitshn.formatDuration
-import de.kitshn.isLaunchTimerHandlerImplemented
-import de.kitshn.launchTimerHandler
 import de.kitshn.ui.TandoorRequestErrorHandler
 import de.kitshn.ui.component.MarkdownRichTextWithTimerDetection
 import de.kitshn.ui.component.model.ingredient.IngredientsList
@@ -59,6 +56,9 @@ import de.kitshn.ui.dialog.rememberLaunchTimerRangeBottomSheetState
 import de.kitshn.ui.layout.ResponsiveSideBySideLayout
 import de.kitshn.ui.theme.Typography
 import de.kitshn.ui.view.ViewParameters
+import de.kitshn.util.formatDuration
+import de.kitshn.util.isLaunchTimerHandlerImplemented
+import de.kitshn.util.launchTimerHandler
 import kitshn.shared.generated.resources.Res
 import kitshn.shared.generated.resources.common_minute_min
 import kotlinx.coroutines.launch

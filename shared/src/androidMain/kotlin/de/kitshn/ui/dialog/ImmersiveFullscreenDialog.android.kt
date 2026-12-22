@@ -35,11 +35,11 @@ import androidx.compose.ui.platform.LocalView
 import androidx.compose.ui.window.Dialog
 import androidx.compose.ui.window.DialogProperties
 import com.google.accompanist.systemuicontroller.rememberSystemUiController
-import de.kitshn.BackHandler
-import de.kitshn.getActivityWindow
-import de.kitshn.getDialogWindow
 import de.kitshn.ui.component.buttons.BackButton
 import de.kitshn.ui.component.buttons.BackButtonType
+import de.kitshn.util.BackHandler
+import de.kitshn.util.getActivityWindow
+import de.kitshn.util.getDialogWindow
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable

@@ -28,7 +28,6 @@ import co.touchlab.kermit.Logger
 import de.kitshn.api.tandoor.TandoorApiException
 import de.kitshn.api.tandoor.TandoorClient
 import de.kitshn.api.tandoor.model.TandoorMealPlan
-import de.kitshn.parseTandoorDate
 import de.kitshn.ui.component.LoadingGradientWrapper
 import de.kitshn.ui.component.model.mealplan.MealPlanDayCard
 import de.kitshn.ui.dialog.mealplan.MealPlanCreationAndEditDefaultValues
@@ -36,6 +35,7 @@ import de.kitshn.ui.dialog.mealplan.MealPlanCreationDialogState
 import de.kitshn.ui.dialog.mealplan.MealPlanDetailsDialogState
 import de.kitshn.ui.selectionMode.SelectionModeState
 import de.kitshn.ui.state.ErrorLoadingSuccessState
+import de.kitshn.util.parseTandoorDate
 import kotlinx.coroutines.launch
 import kotlinx.datetime.DateTimeUnit
 import kotlinx.datetime.LocalDate

@@ -38,8 +38,8 @@ import androidx.compose.ui.unit.dp
 import de.kitshn.api.tandoor.model.TandoorFoodProperty
 import de.kitshn.api.tandoor.model.recipe.TandoorRecipe
 import de.kitshn.api.tandoor.model.recipe.TandoorRecipeProperty
-import de.kitshn.formatAmount
 import de.kitshn.ui.theme.Typography
+import de.kitshn.util.formatAmount
 import kitshn.shared.generated.resources.Res
 import kitshn.shared.generated.resources.common_ingredients
 import kitshn.shared.generated.resources.common_per_serving

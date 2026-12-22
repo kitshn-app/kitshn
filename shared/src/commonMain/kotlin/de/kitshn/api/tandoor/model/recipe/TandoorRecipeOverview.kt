@@ -5,7 +5,7 @@ import coil3.request.ImageRequest
 import coil3.request.crossfade
 import de.kitshn.api.tandoor.TandoorClient
 import de.kitshn.api.tandoor.model.TandoorKeywordOverview
-import de.kitshn.json
+import de.kitshn.util.json
 import kotlinx.serialization.Serializable
 import kotlinx.serialization.Transient
 import kotlinx.serialization.json.JsonObject

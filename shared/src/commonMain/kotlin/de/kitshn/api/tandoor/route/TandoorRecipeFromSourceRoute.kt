@@ -3,7 +3,7 @@ package de.kitshn.api.tandoor.route
 import de.kitshn.api.tandoor.TandoorClient
 import de.kitshn.api.tandoor.model.recipe.TandoorRecipeFromSource
 import de.kitshn.api.tandoor.postObject
-import de.kitshn.json
+import de.kitshn.util.json
 import kotlinx.serialization.json.JsonPrimitive
 import kotlinx.serialization.json.buildJsonObject
 import kotlinx.serialization.json.decodeFromJsonElement

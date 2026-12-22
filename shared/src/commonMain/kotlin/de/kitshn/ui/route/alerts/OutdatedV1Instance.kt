@@ -25,9 +25,9 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.hapticfeedback.HapticFeedbackType
 import androidx.compose.ui.platform.LocalHapticFeedback
 import androidx.compose.ui.unit.dp
-import de.kitshn.closeAppHandler
 import de.kitshn.ui.route.RouteParameters
 import de.kitshn.ui.theme.Typography
+import de.kitshn.util.closeAppHandler
 import kitshn.shared.generated.resources.Res
 import kitshn.shared.generated.resources.action_sign_out
 import kitshn.shared.generated.resources.error_outdated_v1_instance

@@ -1,7 +1,7 @@
 package de.kitshn.api.tandoor
 
-import de.kitshn.isTlsException
-import de.kitshn.json
+import de.kitshn.util.isTlsException
+import de.kitshn.util.json
 import io.ktor.client.network.sockets.ConnectTimeoutException
 import io.ktor.client.network.sockets.SocketTimeoutException
 import io.ktor.client.plugins.HttpRequestTimeoutException

@@ -50,12 +50,12 @@ import androidx.compose.ui.unit.dp
 import de.kitshn.api.tandoor.TandoorRequestState
 import de.kitshn.api.tandoor.model.shopping.TandoorShoppingListEntry
 import de.kitshn.api.tandoor.model.shopping.TandoorSupermarketCategory
-import de.kitshn.formatAmount
-import de.kitshn.handleTandoorRequestState
 import de.kitshn.ui.component.icons.IconWithState
 import de.kitshn.ui.component.model.shopping.IndividualShoppingListEntryDetailCard
 import de.kitshn.ui.dialog.select.SelectSupermarketCategoryDialog
 import de.kitshn.ui.dialog.select.rememberSelectSupermarketCategoryDialogState
+import de.kitshn.ui.handleTandoorRequestState
+import de.kitshn.util.formatAmount
 import kitshn.shared.generated.resources.Res
 import kitshn.shared.generated.resources.action_delete
 import kitshn.shared.generated.resources.action_mark_as_done

@@ -3,7 +3,7 @@ package de.kitshn.api.tandoor.model
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.setValue
-import de.kitshn.formatAmount
+import de.kitshn.util.formatAmount
 import kotlinx.serialization.Serializable
 
 @Serializable

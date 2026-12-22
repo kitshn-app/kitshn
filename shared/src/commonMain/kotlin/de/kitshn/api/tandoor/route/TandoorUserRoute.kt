@@ -2,7 +2,7 @@ package de.kitshn.api.tandoor.route
 
 import de.kitshn.api.tandoor.TandoorClient
 import de.kitshn.api.tandoor.getArray
-import de.kitshn.json
+import de.kitshn.util.json
 import kotlinx.serialization.Serializable
 
 @Serializable

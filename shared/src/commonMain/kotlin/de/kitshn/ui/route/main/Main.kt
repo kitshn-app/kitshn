@@ -27,11 +27,11 @@ import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.navigation.NavHostController
 import androidx.navigation.compose.currentBackStackEntryAsState
-import de.kitshn.saveBreadcrumb
 import de.kitshn.ui.dialog.version.TandoorBetaInfoDialog
 import de.kitshn.ui.dialog.version.TandoorServerVersionCompatibilityDialog
 import de.kitshn.ui.route.RouteParameters
 import de.kitshn.ui.route.main.subroute.MainSubrouteNavigation
+import de.kitshn.util.saveBreadcrumb
 import kitshn.shared.generated.resources.Res
 import kitshn.shared.generated.resources.navigation_books
 import kitshn.shared.generated.resources.navigation_home

@@ -11,8 +11,8 @@ import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
-import de.kitshn.formatDuration
 import de.kitshn.ui.theme.Typography
+import de.kitshn.util.formatDuration
 import dev.chrisbanes.haze.HazeState
 import kitshn.shared.generated.resources.Res
 import kitshn.shared.generated.resources.common_time_wait

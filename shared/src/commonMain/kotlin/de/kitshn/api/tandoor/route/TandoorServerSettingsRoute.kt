@@ -2,8 +2,8 @@ package de.kitshn.api.tandoor.route
 
 import de.kitshn.api.tandoor.TandoorClient
 import de.kitshn.api.tandoor.getObject
-import de.kitshn.json
-import de.kitshn.saveBreadcrumb
+import de.kitshn.util.json
+import de.kitshn.util.saveBreadcrumb
 import kotlinx.serialization.Serializable
 
 @Serializable

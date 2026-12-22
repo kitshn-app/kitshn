@@ -21,12 +21,12 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.hapticfeedback.HapticFeedbackType
 import androidx.compose.ui.platform.LocalHapticFeedback
 import androidx.compose.ui.unit.dp
-import de.kitshn.formatAmount
 import de.kitshn.ui.dialog.servings.ServingsChangeDialog
 import de.kitshn.ui.dialog.servings.rememberServingsChangeDialogState
 import de.kitshn.ui.modifier.loadingPlaceHolder
 import de.kitshn.ui.state.ErrorLoadingSuccessState
 import de.kitshn.ui.theme.Typography
+import de.kitshn.util.formatAmount
 import kitshn.shared.generated.resources.Res
 import kitshn.shared.generated.resources.action_add
 import kitshn.shared.generated.resources.action_minus

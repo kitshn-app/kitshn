@@ -69,7 +69,6 @@ import de.kitshn.api.tandoor.UserMessageException
 import de.kitshn.api.tandoor.model.recipe.TandoorRecipe
 import de.kitshn.api.tandoor.rememberTandoorRequestState
 import de.kitshn.api.tandoor.route.TandoorAIProvider
-import de.kitshn.handleTandoorRequestState
 import de.kitshn.platformDetails
 import de.kitshn.ui.TandoorRequestErrorHandler
 import de.kitshn.ui.component.icons.IconWithState
@@ -77,10 +76,10 @@ import de.kitshn.ui.component.loading.AnimatedContainedLoadingIndicator
 import de.kitshn.ui.dialog.AdaptiveFullscreenDialog
 import de.kitshn.ui.dialog.select.SelectAIProviderDialog
 import de.kitshn.ui.dialog.select.rememberSelectAIProviderDialogState
+import de.kitshn.ui.handleTandoorRequestState
 import io.ktor.client.HttpClient
 import io.ktor.client.request.get
 import io.ktor.client.statement.bodyAsBytes
-import kotlin.io.encoding.Base64
 import kitshn.shared.generated.resources.Res
 import kitshn.shared.generated.resources.action_download
 import kitshn.shared.generated.resources.action_import
@@ -96,6 +95,7 @@ import kotlinx.coroutines.launch
 import kotlinx.coroutines.withTimeoutOrNull
 import org.jetbrains.compose.resources.getString
 import org.jetbrains.compose.resources.stringResource
+import kotlin.io.encoding.Base64
 
 val SOCIAL_MEDIA_IMPORT_DOMAINS = listOf(
     "instagram.com",

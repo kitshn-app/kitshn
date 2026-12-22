@@ -44,13 +44,13 @@ import co.touchlab.kermit.Logger
 import de.kitshn.api.tandoor.model.shopping.TandoorShoppingList
 import de.kitshn.api.tandoor.model.shopping.TandoorShoppingListEntry
 import de.kitshn.api.tandoor.rememberTandoorRequestState
-import de.kitshn.handleTandoorRequestState
 import de.kitshn.repo.ShoppingRepo
 import de.kitshn.ui.TandoorRequestErrorHandler
 import de.kitshn.ui.component.input.FoodSearchField
 import de.kitshn.ui.component.input.NumberField
 import de.kitshn.ui.component.input.UnitSearchField
 import de.kitshn.ui.dialog.AdaptiveFullscreenDialog
+import de.kitshn.ui.handleTandoorRequestState
 import kitshn.shared.generated.resources.Res
 import kitshn.shared.generated.resources.action_add
 import kitshn.shared.generated.resources.action_add_to_shopping

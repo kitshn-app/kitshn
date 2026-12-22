@@ -28,8 +28,8 @@ import androidx.compose.ui.platform.LocalHapticFeedback
 import androidx.compose.ui.text.input.ImeAction
 import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.unit.dp
-import de.kitshn.roundToPrecision
 import de.kitshn.ui.component.input.DoubleField
+import de.kitshn.util.roundToPrecision
 import kitshn.shared.generated.resources.Res
 import kitshn.shared.generated.resources.action_minus
 import kitshn.shared.generated.resources.action_plus

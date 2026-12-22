@@ -1,8 +1,8 @@
 package de.kitshn.api.tandoor
 
 import co.touchlab.kermit.Logger
-import de.kitshn.json
 import de.kitshn.platformDetails
+import de.kitshn.util.json
 import io.ktor.client.HttpClientConfig
 import io.ktor.client.plugins.HttpResponseValidator
 import io.ktor.client.plugins.HttpTimeout

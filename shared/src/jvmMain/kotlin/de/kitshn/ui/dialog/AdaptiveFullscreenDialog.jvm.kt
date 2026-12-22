@@ -17,7 +17,7 @@ import androidx.compose.ui.input.nestedscroll.NestedScrollConnection
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.window.Dialog
 import androidx.compose.ui.window.DialogProperties
-import de.kitshn.BackHandler
+import de.kitshn.util.BackHandler
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable

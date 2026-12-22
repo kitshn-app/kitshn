@@ -35,9 +35,7 @@ import androidx.compose.ui.unit.dp
 import androidx.lifecycle.viewmodel.compose.viewModel
 import coil3.PlatformContext
 import coil3.compose.LocalPlatformContext
-import de.kitshn.KeepScreenOn
 import de.kitshn.api.tandoor.TandoorRequestStateState
-import de.kitshn.handleTandoorRequestState
 import de.kitshn.model.route.GroupDividerShoppingListItemModel
 import de.kitshn.model.route.GroupHeaderShoppingListItemModel
 import de.kitshn.model.route.GroupedFoodShoppingListItemModel
@@ -60,9 +58,11 @@ import de.kitshn.ui.dialog.recipe.RecipeLinkDialog
 import de.kitshn.ui.dialog.recipe.rememberRecipeLinkDialogState
 import de.kitshn.ui.dialog.shopping.ShoppingListEntryDetailsBottomSheet
 import de.kitshn.ui.dialog.shopping.rememberShoppingListEntryDetailsBottomSheetState
+import de.kitshn.ui.handleTandoorRequestState
 import de.kitshn.ui.route.RouteParameters
 import de.kitshn.ui.state.ErrorLoadingSuccessState
 import de.kitshn.ui.view.ViewParameters
+import de.kitshn.util.KeepScreenOn
 import kitshn.shared.generated.resources.Res
 import kitshn.shared.generated.resources.common_shopping_mode
 import kitshn.shared.generated.resources.shopping_list_empty

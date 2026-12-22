@@ -44,14 +44,14 @@ import de.kitshn.api.tandoor.TandoorApiException
 import de.kitshn.api.tandoor.TandoorClient
 import de.kitshn.api.tandoor.model.TandoorRecipeBook
 import de.kitshn.api.tandoor.rememberTandoorRequestState
-import de.kitshn.removeIf
 import de.kitshn.ui.TandoorRequestErrorHandler
 import de.kitshn.ui.component.alert.FullSizeAlertPane
 import de.kitshn.ui.component.input.AlwaysDockedSearchBar
 import de.kitshn.ui.component.input.iosKeyboardWorkaround.InputFieldWithIOSKeyboardWorkaround
 import de.kitshn.ui.component.model.recipebook.HorizontalRecipeBookCard
-import de.kitshn.ui.modifier.fullWidthAlertDialogPadding
 import de.kitshn.ui.component.search.RECIPE_SEARCH_PAGING_SIZE
+import de.kitshn.ui.modifier.fullWidthAlertDialogPadding
+import de.kitshn.util.removeIf
 import kitshn.shared.generated.resources.Res
 import kitshn.shared.generated.resources.action_apply
 import kitshn.shared.generated.resources.action_manage_recipe_books

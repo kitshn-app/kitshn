@@ -5,7 +5,7 @@ import de.kitshn.KitshnViewModel
 import de.kitshn.actions.handlers.handleAppLink
 import de.kitshn.actions.handlers.handleShortcut
 import de.kitshn.api.tandoor.TandoorCredentials
-import de.kitshn.extractUrl
+import de.kitshn.util.extractUrl
 
 /**
  * handles intents before credentials and onboarding checks

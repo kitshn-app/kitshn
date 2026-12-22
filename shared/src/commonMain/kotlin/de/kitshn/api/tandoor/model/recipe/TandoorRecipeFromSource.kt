@@ -1,7 +1,7 @@
 package de.kitshn.api.tandoor.model.recipe
 
 import de.kitshn.api.tandoor.TandoorClient
-import de.kitshn.json
+import de.kitshn.util.json
 import kotlinx.serialization.SerialName
 import kotlinx.serialization.Serializable
 import kotlinx.serialization.Transient

@@ -11,7 +11,6 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
 import androidx.savedstate.read
 import de.kitshn.api.tandoor.rememberTandoorRequestState
-import de.kitshn.closeAppHandler
 import de.kitshn.ui.TandoorRequestErrorHandler
 import de.kitshn.ui.component.alert.FullSizeAlertPane
 import de.kitshn.ui.component.buttons.BackButton
@@ -20,6 +19,7 @@ import de.kitshn.ui.component.settings.SettingsListItem
 import de.kitshn.ui.route.RouteParameters
 import de.kitshn.ui.view.ViewParameters
 import de.kitshn.ui.view.recipe.details.ViewRecipeDetails
+import de.kitshn.util.closeAppHandler
 import kitshn.shared.generated.resources.Res
 import kitshn.shared.generated.resources.common_shared_recipe
 import kitshn.shared.generated.resources.common_source

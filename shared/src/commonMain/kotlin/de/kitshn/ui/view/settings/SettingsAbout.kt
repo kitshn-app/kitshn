@@ -32,7 +32,6 @@ import androidx.compose.ui.platform.LocalUriHandler
 import androidx.compose.ui.unit.dp
 import com.mikepenz.aboutlibraries.ui.compose.produceLibraries
 import com.mikepenz.aboutlibraries.ui.compose.util.author
-import de.kitshn.launchWebsiteHandler
 import de.kitshn.platformDetails
 import de.kitshn.ui.component.buttons.BackButton
 import de.kitshn.ui.component.settings.SettingsListItem
@@ -42,6 +41,7 @@ import de.kitshn.ui.dialog.rememberAboutLibraryBottomSheetState
 import de.kitshn.ui.theme.KitshnYellow
 import de.kitshn.ui.theme.Typography
 import de.kitshn.ui.view.ViewParameters
+import de.kitshn.util.launchWebsiteHandler
 import kitshn.shared.BuildConfig
 import kitshn.shared.generated.resources.Res
 import kitshn.shared.generated.resources.action_open_issue

@@ -29,14 +29,14 @@ import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import de.kitshn.api.tandoor.model.TandoorStep
 import de.kitshn.api.tandoor.model.recipe.TandoorRecipe
-import de.kitshn.formatDuration
-import de.kitshn.isLaunchTimerHandlerImplemented
 import de.kitshn.ui.component.MarkdownRichTextWithTimerDetection
 import de.kitshn.ui.component.model.ingredient.IngredientsList
 import de.kitshn.ui.layout.ResponsiveSideBySideLayout
 import de.kitshn.ui.modifier.loadingPlaceHolder
 import de.kitshn.ui.state.ErrorLoadingSuccessState
 import de.kitshn.ui.theme.Typography
+import de.kitshn.util.formatDuration
+import de.kitshn.util.isLaunchTimerHandlerImplemented
 import kitshn.shared.generated.resources.Res
 import kitshn.shared.generated.resources.common_minute_min
 import kitshn.shared.generated.resources.common_step

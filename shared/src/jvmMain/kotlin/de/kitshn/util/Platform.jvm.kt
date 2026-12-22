@@ -1,4 +1,4 @@
-package de.kitshn
+package de.kitshn.util
 
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.rounded.ContentPaste
@@ -12,6 +12,7 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.platform.LocalUriHandler
+import de.kitshn.KitshnViewModel
 import de.kitshn.ui.dialog.LaunchTimerInfoBottomSheetState
 import de.kitshn.ui.dialog.LaunchTimerRangeBottomSheetState
 import kitshn.shared.generated.resources.Res

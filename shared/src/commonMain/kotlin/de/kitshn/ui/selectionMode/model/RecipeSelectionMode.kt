@@ -13,12 +13,12 @@ import androidx.compose.ui.platform.LocalHapticFeedback
 import de.kitshn.KitshnViewModel
 import de.kitshn.api.tandoor.delete
 import de.kitshn.api.tandoor.rememberTandoorRequestState
-import de.kitshn.handleTandoorRequestState
 import de.kitshn.ui.component.icons.IconWithState
 import de.kitshn.ui.dialog.common.CommonDeletionDialog
 import de.kitshn.ui.dialog.common.rememberCommonDeletionDialogState
 import de.kitshn.ui.dialog.select.SelectRecipeBookDialog
 import de.kitshn.ui.dialog.select.rememberSelectRecipeBookDialogState
+import de.kitshn.ui.handleTandoorRequestState
 import de.kitshn.ui.selectionMode.SelectionModeState
 import de.kitshn.ui.selectionMode.component.SelectionModeTopAppBar
 import kitshn.shared.generated.resources.Res

@@ -42,13 +42,13 @@ import co.touchlab.kermit.Logger
 import de.kitshn.api.tandoor.TandoorApiException
 import de.kitshn.api.tandoor.TandoorClient
 import de.kitshn.api.tandoor.route.TandoorUser
-import de.kitshn.removeIf
-import de.kitshn.scoreMatch
 import de.kitshn.ui.component.alert.FullSizeAlertPane
 import de.kitshn.ui.component.input.AlwaysDockedSearchBar
 import de.kitshn.ui.component.input.iosKeyboardWorkaround.InputFieldWithIOSKeyboardWorkaround
 import de.kitshn.ui.layout.ResponsiveSideBySideLayout
 import de.kitshn.ui.modifier.fullWidthAlertDialogPadding
+import de.kitshn.util.removeIf
+import de.kitshn.util.scoreMatch
 import kitshn.shared.generated.resources.Res
 import kitshn.shared.generated.resources.action_apply
 import kitshn.shared.generated.resources.search_users

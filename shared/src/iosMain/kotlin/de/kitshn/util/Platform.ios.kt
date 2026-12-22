@@ -1,4 +1,4 @@
-package de.kitshn
+package de.kitshn.util
 
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.DisposableEffect
@@ -7,6 +7,7 @@ import androidx.compose.ui.platform.LocalUriHandler
 import androidx.compose.ui.uikit.LocalUIViewController
 import co.touchlab.crashkios.bugsnag.BugsnagKotlin
 import com.eygraber.uri.Uri
+import de.kitshn.KitshnViewModel
 import de.kitshn.ui.dialog.LaunchTimerInfoBottomSheetState
 import de.kitshn.ui.dialog.LaunchTimerRangeBottomSheetState
 import kitshn.shared.BuildConfig

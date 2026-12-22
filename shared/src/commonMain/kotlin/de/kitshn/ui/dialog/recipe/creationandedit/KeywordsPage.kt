@@ -18,11 +18,11 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.unit.dp
 import de.kitshn.api.tandoor.TandoorClient
-import de.kitshn.removeIf
 import de.kitshn.ui.component.alert.FullSizeAlertPane
 import de.kitshn.ui.dialog.select.KeywordCheckedListItem
 import de.kitshn.ui.dialog.select.KeywordSearchBar
 import de.kitshn.ui.layout.ResponsiveSideBySideLayout
+import de.kitshn.util.removeIf
 import kitshn.shared.generated.resources.Res
 import kitshn.shared.generated.resources.recipe_edit_no_keywords_added
 import org.jetbrains.compose.resources.stringResource

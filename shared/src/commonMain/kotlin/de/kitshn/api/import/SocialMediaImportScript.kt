@@ -2,7 +2,7 @@ package de.kitshn.api.import
 
 import co.touchlab.kermit.Logger
 import com.multiplatform.webview.web.WebViewNavigator
-import de.kitshn.json
+import de.kitshn.util.json
 import kitshn.shared.generated.resources.Res
 import kotlinx.serialization.Serializable
 import kotlin.coroutines.resume

@@ -1,7 +1,7 @@
 package de.kitshn.api.funding
 
 import co.touchlab.kermit.Logger
-import de.kitshn.json
+import de.kitshn.util.json
 import io.ktor.client.HttpClient
 import io.ktor.client.call.body
 import io.ktor.client.request.request

@@ -34,10 +34,10 @@ import androidx.compose.ui.platform.LocalHapticFeedback
 import androidx.compose.ui.text.buildAnnotatedString
 import androidx.compose.ui.unit.dp
 import de.kitshn.api.tandoor.rememberTandoorRequestState
-import de.kitshn.removeIf
 import de.kitshn.repo.ShoppingListRepo
 import de.kitshn.ui.component.model.shopping.ShoppingListColorPill
 import de.kitshn.ui.component.shopping.AdditionalShoppingSettingsChipRowState
+import de.kitshn.util.removeIf
 import kitshn.shared.generated.resources.Res
 import kitshn.shared.generated.resources.action_remove
 import kitshn.shared.generated.resources.common_select

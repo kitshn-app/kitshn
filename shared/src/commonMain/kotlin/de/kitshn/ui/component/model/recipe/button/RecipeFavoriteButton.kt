@@ -8,11 +8,11 @@ import androidx.compose.material3.IconButton
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.ui.platform.LocalHapticFeedback
-import de.kitshn.repo.FavoritesRepo
 import de.kitshn.api.tandoor.model.recipe.TandoorRecipeOverview
 import de.kitshn.api.tandoor.rememberTandoorRequestState
-import de.kitshn.handleTandoorRequestState
+import de.kitshn.repo.FavoritesRepo
 import de.kitshn.ui.TandoorRequestErrorHandler
+import de.kitshn.ui.handleTandoorRequestState
 import kitshn.shared.generated.resources.Res
 import kitshn.shared.generated.resources.action_add_to_favorites
 import kitshn.shared.generated.resources.action_remove_from_favorites

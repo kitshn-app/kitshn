@@ -2,8 +2,8 @@ package de.kitshn.taste
 
 import de.kitshn.api.tandoor.TandoorClient
 import de.kitshn.api.tandoor.model.recipe.TandoorRecipe
-import de.kitshn.copy
 import de.kitshn.ui.dialog.recipe.step.IngredientModel
+import de.kitshn.util.copy
 import io.ktor.client.request.get
 import io.ktor.client.request.header
 import io.ktor.http.HttpHeaders

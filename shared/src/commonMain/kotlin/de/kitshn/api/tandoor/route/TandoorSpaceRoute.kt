@@ -5,7 +5,7 @@ import de.kitshn.api.tandoor.getObject
 import de.kitshn.api.tandoor.model.TandoorPagedResponse
 import de.kitshn.api.tandoor.model.TandoorSpace
 import de.kitshn.api.tandoor.reqAny
-import de.kitshn.json
+import de.kitshn.util.json
 import io.ktor.http.HttpMethod
 
 private const val PATH = "space/"

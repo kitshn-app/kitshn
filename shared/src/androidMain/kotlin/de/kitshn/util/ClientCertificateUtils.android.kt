@@ -1,4 +1,4 @@
-package de.kitshn.utils
+package de.kitshn.util
 
 import android.app.Activity
 import android.security.KeyChain

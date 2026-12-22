@@ -37,14 +37,14 @@ import de.kitshn.api.tandoor.TandoorRequestStateState
 import de.kitshn.api.tandoor.model.log.TandoorCookLog
 import de.kitshn.api.tandoor.model.recipe.TandoorRecipe
 import de.kitshn.api.tandoor.rememberTandoorRequestState
-import de.kitshn.handleTandoorRequestState
-import de.kitshn.reachedBottom
 import de.kitshn.ui.TandoorRequestErrorHandler
 import de.kitshn.ui.component.loading.AnimatedContainedLoadingIndicator
 import de.kitshn.ui.component.loading.LazyListAnimatedContainedLoadingIndicator
 import de.kitshn.ui.component.model.recipe.activity.RecipeActivityListItem
-import de.kitshn.ui.theme.Typography
 import de.kitshn.ui.component.search.RECIPE_SEARCH_PAGING_SIZE
+import de.kitshn.ui.handleTandoorRequestState
+import de.kitshn.ui.state.reachedBottom
+import de.kitshn.ui.theme.Typography
 import kitshn.shared.generated.resources.Res
 import kitshn.shared.generated.resources.common_activity
 import kotlinx.coroutines.delay

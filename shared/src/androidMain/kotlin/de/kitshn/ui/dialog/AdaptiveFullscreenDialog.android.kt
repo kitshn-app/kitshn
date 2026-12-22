@@ -33,8 +33,8 @@ import androidx.compose.ui.window.DialogProperties
 import androidx.window.core.layout.WindowHeightSizeClass
 import androidx.window.core.layout.WindowWidthSizeClass
 import com.google.accompanist.systemuicontroller.rememberSystemUiController
-import de.kitshn.getActivityWindow
-import de.kitshn.getDialogWindow
+import de.kitshn.util.getActivityWindow
+import de.kitshn.util.getDialogWindow
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable

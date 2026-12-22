@@ -11,12 +11,12 @@ import androidx.navigation.compose.composable
 import androidx.navigation.compose.currentBackStackEntryAsState
 import androidx.navigation.compose.rememberNavController
 import de.kitshn.KitshnViewModel
-import de.kitshn.saveBreadcrumb
 import de.kitshn.ui.IOSBackGestureHandler
 import de.kitshn.ui.route.RouteParameters
 import de.kitshn.ui.route.predictivePopEnterTransition
 import de.kitshn.ui.route.predictivePopExitTransition
 import de.kitshn.ui.route.routes
+import de.kitshn.util.saveBreadcrumb
 
 @Composable
 fun PrimaryNavigation(

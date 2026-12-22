@@ -1,6 +1,6 @@
 package de.kitshn.api.tandoor
 
-import de.kitshn.json
+import de.kitshn.util.json
 import io.ktor.client.plugins.timeout
 import io.ktor.client.request.HttpRequestBuilder
 import io.ktor.client.request.forms.FormBuilder

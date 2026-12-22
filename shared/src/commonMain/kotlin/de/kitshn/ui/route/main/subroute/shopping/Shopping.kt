@@ -53,12 +53,10 @@ import de.kitshn.TestTagRepository
 import de.kitshn.api.tandoor.TandoorRequestState
 import de.kitshn.api.tandoor.TandoorRequestStateState
 import de.kitshn.api.tandoor.model.shopping.TandoorShoppingListEntry
-import de.kitshn.handleTandoorRequestState
 import de.kitshn.model.route.GroupDividerShoppingListItemModel
 import de.kitshn.model.route.GroupHeaderShoppingListItemModel
 import de.kitshn.model.route.GroupedFoodShoppingListItemModel
 import de.kitshn.model.route.ShoppingViewModel
-import de.kitshn.removeIf
 import de.kitshn.ui.TandoorRequestErrorHandler
 import de.kitshn.ui.component.LoadingGradientWrapper
 import de.kitshn.ui.component.alert.FullSizeAlertPane
@@ -81,11 +79,13 @@ import de.kitshn.ui.dialog.shopping.ShoppingListEntryDetailsBottomSheet
 import de.kitshn.ui.dialog.shopping.rememberShoppingListEntriesClearDialogState
 import de.kitshn.ui.dialog.shopping.rememberShoppingListEntryCreationDialogState
 import de.kitshn.ui.dialog.shopping.rememberShoppingListEntryDetailsBottomSheetState
+import de.kitshn.ui.handleTandoorRequestState
 import de.kitshn.ui.route.RouteParameters
 import de.kitshn.ui.selectionMode.component.SelectionModeTopAppBar
 import de.kitshn.ui.selectionMode.rememberSelectionModeState
 import de.kitshn.ui.state.ErrorLoadingSuccessState
 import de.kitshn.ui.view.ViewParameters
+import de.kitshn.util.removeIf
 import kitshn.shared.generated.resources.Res
 import kitshn.shared.generated.resources.action_add
 import kitshn.shared.generated.resources.action_clear
@@ -96,8 +96,8 @@ import kitshn.shared.generated.resources.action_shop_now
 import kitshn.shared.generated.resources.action_start_shopping_mode
 import kitshn.shared.generated.resources.navigation_shopping
 import kitshn.shared.generated.resources.shopping_list_empty
-import kotlinx.coroutines.delay
 import kotlinx.coroutines.Job
+import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
 import org.jetbrains.compose.resources.stringResource
 

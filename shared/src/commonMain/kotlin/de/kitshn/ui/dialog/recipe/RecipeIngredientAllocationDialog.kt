@@ -54,13 +54,13 @@ import de.kitshn.api.tandoor.model.TandoorIngredient
 import de.kitshn.api.tandoor.model.TandoorStep
 import de.kitshn.api.tandoor.model.recipe.TandoorRecipe
 import de.kitshn.api.tandoor.rememberTandoorRequestState
-import de.kitshn.handlePagerState
 import de.kitshn.ui.TandoorRequestErrorHandler
 import de.kitshn.ui.component.MarkdownRichTextWithTimerDetection
 import de.kitshn.ui.component.model.ingredient.IngredientsList
 import de.kitshn.ui.component.model.recipe.step.RecipeStepIndicator
 import de.kitshn.ui.component.model.recipe.step.RecipeStepMultimediaBox
 import de.kitshn.ui.dialog.AdaptiveFullscreenDialog
+import de.kitshn.ui.handlePagerState
 import de.kitshn.ui.layout.ResponsiveSideBySideLayout
 import de.kitshn.ui.state.foreverRememberNotSavable
 import de.kitshn.ui.state.foreverRememberPagerState

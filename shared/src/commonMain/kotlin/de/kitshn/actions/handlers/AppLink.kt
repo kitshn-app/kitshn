@@ -1,7 +1,7 @@
 package de.kitshn.actions.handlers
 
 import com.eygraber.uri.Uri
-import de.kitshn.extractUrl
+import de.kitshn.util.extractUrl
 import kitshn.shared.BuildConfig
 
 /**

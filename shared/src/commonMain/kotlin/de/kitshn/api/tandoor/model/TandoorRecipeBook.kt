@@ -14,8 +14,8 @@ import de.kitshn.api.tandoor.patchObject
 import de.kitshn.api.tandoor.postObject
 import de.kitshn.api.tandoor.route.TandoorRecipeQueryParameters
 import de.kitshn.api.tandoor.route.TandoorUser
-import de.kitshn.json
-import de.kitshn.removeIf
+import de.kitshn.util.json
+import de.kitshn.util.removeIf
 import kotlinx.serialization.Serializable
 import kotlinx.serialization.Transient
 import kotlinx.serialization.json.JsonPrimitive

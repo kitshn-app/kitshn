@@ -5,8 +5,8 @@ import android.content.SharedPreferences
 import androidx.security.crypto.EncryptedSharedPreferences
 import androidx.security.crypto.MasterKey
 import de.kitshn.api.tandoor.TandoorCredentials
-import de.kitshn.json
-import de.kitshn.maybeDecodeFromString
+import de.kitshn.util.json
+import de.kitshn.util.maybeDecodeFromString
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.MutableStateFlow
 import org.koin.mp.KoinPlatform.getKoin

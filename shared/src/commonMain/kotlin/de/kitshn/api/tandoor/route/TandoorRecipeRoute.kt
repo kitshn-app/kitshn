@@ -7,7 +7,7 @@ import de.kitshn.api.tandoor.model.TandoorPagedResponse
 import de.kitshn.api.tandoor.model.recipe.TandoorRecipe
 import de.kitshn.api.tandoor.model.recipe.TandoorRecipeOverview
 import de.kitshn.api.tandoor.postObject
-import de.kitshn.toTFString
+import de.kitshn.util.toTFString
 import kitshn.shared.generated.resources.Res
 import kitshn.shared.generated.resources.common_name
 import kitshn.shared.generated.resources.common_review

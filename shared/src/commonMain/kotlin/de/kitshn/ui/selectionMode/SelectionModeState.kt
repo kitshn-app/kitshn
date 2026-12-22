@@ -3,7 +3,7 @@ package de.kitshn.ui.selectionMode
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.mutableStateListOf
 import androidx.compose.runtime.remember
-import de.kitshn.BackHandler
+import de.kitshn.util.BackHandler
 
 @Composable
 fun <T> rememberSelectionModeState(): SelectionModeState<T> {

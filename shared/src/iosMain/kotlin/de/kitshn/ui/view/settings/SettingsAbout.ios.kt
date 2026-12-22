@@ -8,9 +8,9 @@ import androidx.compose.material.icons.rounded.RateReview
 import androidx.compose.material3.Text
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
-import de.kitshn.launchMarketPageHandler
 import de.kitshn.ui.component.settings.SettingsListItem
 import de.kitshn.ui.component.settings.SettingsListItemPosition
+import de.kitshn.util.launchMarketPageHandler
 import kitshn.shared.generated.resources.Res
 import kitshn.shared.generated.resources.common_review
 import kitshn.shared.generated.resources.settings_section_about_item_review_ios_description

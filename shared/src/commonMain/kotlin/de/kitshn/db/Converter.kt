@@ -4,7 +4,7 @@ import androidx.room.TypeConverter
 import de.kitshn.api.tandoor.model.shopping.TandoorShoppingList
 import de.kitshn.api.tandoor.model.shopping.TandoorShoppingListEntryCreatedBy
 import de.kitshn.api.tandoor.model.shopping.TandoorShoppingListEntryListRecipeData
-import de.kitshn.json
+import de.kitshn.util.json
 
 class Converters {
     @TypeConverter

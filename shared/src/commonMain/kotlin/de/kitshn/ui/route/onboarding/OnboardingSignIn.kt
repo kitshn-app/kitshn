@@ -105,8 +105,8 @@ import de.kitshn.ui.component.HorizontalDividerWithLabel
 import de.kitshn.ui.component.buttons.LoadingMediumExtendedFloatingActionButton
 import de.kitshn.ui.route.RouteParameters
 import de.kitshn.ui.state.ErrorLoadingSuccessState
-import de.kitshn.utils.ClientCertificateData
-import de.kitshn.utils.rememberClientCertificateSelector
+import de.kitshn.util.ClientCertificateData
+import de.kitshn.util.rememberClientCertificateSelector
 import kitshn.shared.generated.resources.Res
 import kitshn.shared.generated.resources.action_abort
 import kitshn.shared.generated.resources.action_add_custom_header

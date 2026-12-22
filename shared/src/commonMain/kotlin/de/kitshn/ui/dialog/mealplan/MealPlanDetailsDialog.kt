@@ -29,13 +29,13 @@ import androidx.compose.ui.platform.LocalHapticFeedback
 import androidx.compose.ui.unit.dp
 import de.kitshn.api.tandoor.model.TandoorMealPlan
 import de.kitshn.api.tandoor.rememberTandoorRequestState
-import de.kitshn.handleTandoorRequestState
 import de.kitshn.ui.TandoorRequestErrorHandler
 import de.kitshn.ui.component.icons.IconWithState
 import de.kitshn.ui.component.model.mealplan.MealPlanDetailsCard
 import de.kitshn.ui.dialog.AdaptiveFullscreenDialog
 import de.kitshn.ui.dialog.recipe.RecipeLinkDialog
 import de.kitshn.ui.dialog.recipe.rememberRecipeLinkDialogState
+import de.kitshn.ui.handleTandoorRequestState
 import de.kitshn.ui.state.foreverRememberNotSavable
 import de.kitshn.ui.view.ViewParameters
 import kitshn.shared.generated.resources.Res

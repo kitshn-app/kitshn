@@ -18,13 +18,13 @@ import de.kitshn.api.tandoor.TandoorClient
 import de.kitshn.api.tandoor.model.TandoorMealPlan
 import de.kitshn.api.tandoor.model.recipe.TandoorRecipeOverview
 import de.kitshn.api.tandoor.rememberTandoorRequestState
-import de.kitshn.parseIsoTime
 import de.kitshn.ui.TandoorRequestErrorHandler
 import de.kitshn.ui.component.model.mealplan.HorizontalMealPlanCard
 import de.kitshn.ui.modifier.loadingPlaceHolder
 import de.kitshn.ui.state.ErrorLoadingSuccessState
 import de.kitshn.ui.state.foreverRememberMutableStateList
 import de.kitshn.ui.theme.Typography
+import de.kitshn.util.parseIsoTime
 import kitshn.shared.generated.resources.Res
 import kitshn.shared.generated.resources.home_meal_plan_promotion_today_title
 import kitshn.shared.generated.resources.home_meal_plan_promotion_tomorrow_title

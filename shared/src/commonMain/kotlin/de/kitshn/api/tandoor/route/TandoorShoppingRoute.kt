@@ -7,7 +7,7 @@ import de.kitshn.api.tandoor.model.shopping.TandoorShoppingList
 import de.kitshn.api.tandoor.model.shopping.TandoorShoppingListEntry
 import de.kitshn.api.tandoor.patchObject
 import de.kitshn.api.tandoor.postObject
-import de.kitshn.json
+import de.kitshn.util.json
 import kotlinx.serialization.json.JsonNull
 import kotlinx.serialization.json.JsonPrimitive
 import kotlinx.serialization.json.buildJsonArray

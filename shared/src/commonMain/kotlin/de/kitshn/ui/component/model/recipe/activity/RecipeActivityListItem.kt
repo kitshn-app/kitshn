@@ -22,9 +22,9 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import de.kitshn.api.tandoor.model.log.TandoorCookLog
-import de.kitshn.parseIsoTime
-import de.kitshn.toHumanReadableDateLabel
 import de.kitshn.ui.component.icons.FiveStarIconRow
+import de.kitshn.util.parseIsoTime
+import de.kitshn.util.toHumanReadableDateLabel
 
 @Composable
 fun RecipeActivityListItem(

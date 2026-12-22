@@ -35,7 +35,6 @@ import androidx.compose.ui.input.nestedscroll.nestedScroll
 import androidx.compose.ui.unit.dp
 import de.kitshn.Platforms
 import de.kitshn.crash.crashReportHandler
-import de.kitshn.launchWebsiteHandler
 import de.kitshn.model.SettingsBaseModel
 import de.kitshn.model.SettingsDividerModel
 import de.kitshn.model.SettingsItemModel
@@ -50,6 +49,7 @@ import de.kitshn.ui.view.settings.ViewSettingsAppearance
 import de.kitshn.ui.view.settings.ViewSettingsBehavior
 import de.kitshn.ui.view.settings.ViewSettingsDebug
 import de.kitshn.ui.view.settings.ViewSettingsServer
+import de.kitshn.util.launchWebsiteHandler
 import kitshn.shared.BuildConfig
 import kitshn.shared.generated.resources.Res
 import kitshn.shared.generated.resources.common_error_report

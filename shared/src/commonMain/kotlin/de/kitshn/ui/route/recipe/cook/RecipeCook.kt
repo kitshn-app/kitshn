@@ -26,19 +26,19 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalHapticFeedback
 import androidx.compose.ui.platform.LocalLayoutDirection
 import androidx.savedstate.read
-import de.kitshn.KeepScreenOn
 import de.kitshn.api.tandoor.TandoorRequestState
 import de.kitshn.api.tandoor.TandoorRequestStateState
 import de.kitshn.api.tandoor.model.TandoorStep
 import de.kitshn.api.tandoor.model.recipe.TandoorRecipe
-import de.kitshn.handlePagerState
 import de.kitshn.ui.component.buttons.BackButton
 import de.kitshn.ui.component.buttons.BackButtonType
 import de.kitshn.ui.component.model.recipe.step.RecipeStepIndicator
+import de.kitshn.ui.handlePagerState
 import de.kitshn.ui.route.RouteParameters
 import de.kitshn.ui.route.recipe.cook.page.RouteRecipeCookPageDone
 import de.kitshn.ui.route.recipe.cook.page.RouteRecipeCookPageStep
 import de.kitshn.ui.state.foreverRememberPagerState
+import de.kitshn.util.KeepScreenOn
 import kotlinx.coroutines.launch
 import kotlin.math.roundToInt
 

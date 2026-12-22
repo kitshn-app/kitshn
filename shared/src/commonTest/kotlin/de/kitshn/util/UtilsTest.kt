@@ -1,6 +1,6 @@
 @file:OptIn(ExperimentalTime::class)
 
-package de.kitshn
+package de.kitshn.util
 
 import kotlinx.datetime.LocalDate
 import kotlinx.datetime.LocalDateTime

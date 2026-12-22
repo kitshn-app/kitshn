@@ -50,14 +50,14 @@ import de.kitshn.api.tandoor.model.TandoorMealPlan
 import de.kitshn.api.tandoor.model.shopping.TandoorShoppingList
 import de.kitshn.api.tandoor.model.shopping.TandoorShoppingListEntry
 import de.kitshn.api.tandoor.model.shopping.TandoorShoppingListEntryFood
-import de.kitshn.formatAmount
-import de.kitshn.toHumanReadableDateTimeLabel
 import de.kitshn.ui.modifier.loadingPlaceHolder
 import de.kitshn.ui.selectionMode.SelectionModeState
 import de.kitshn.ui.selectionMode.values.selectionModeListItemColors
 import de.kitshn.ui.state.ErrorLoadingSuccessState
 import de.kitshn.ui.theme.Typography
 import de.kitshn.ui.theme.playfairDisplay
+import de.kitshn.util.formatAmount
+import de.kitshn.util.toHumanReadableDateTimeLabel
 import kitshn.shared.generated.resources.Res
 import kitshn.shared.generated.resources.action_more
 import kitshn.shared.generated.resources.action_shop_later

@@ -40,8 +40,8 @@ import de.kitshn.ui.component.settings.SettingsListItemPosition
 import de.kitshn.ui.dialog.TimeoutSelectionBottomSheet
 import de.kitshn.ui.dialog.rememberTimeoutSelectionBottomSheetState
 import de.kitshn.ui.view.ViewParameters
-import de.kitshn.utils.ClientCertificateData
-import de.kitshn.utils.rememberClientCertificateSelector
+import de.kitshn.util.ClientCertificateData
+import de.kitshn.util.rememberClientCertificateSelector
 import kitshn.shared.generated.resources.Res
 import kitshn.shared.generated.resources.action_abort
 import kitshn.shared.generated.resources.action_remove

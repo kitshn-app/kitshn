@@ -46,10 +46,10 @@ import de.kitshn.api.tandoor.TandoorRequestStateState
 import de.kitshn.api.tandoor.UserMessageException
 import de.kitshn.api.tandoor.model.recipe.TandoorRecipe
 import de.kitshn.api.tandoor.rememberTandoorRequestState
-import de.kitshn.handleTandoorRequestState
 import de.kitshn.ui.TandoorRequestErrorHandler
 import de.kitshn.ui.component.icons.IconWithState
 import de.kitshn.ui.dialog.AdaptiveFullscreenDialog
+import de.kitshn.ui.handleTandoorRequestState
 import de.kitshn.ui.state.foreverRememberNotSavable
 import kitshn.shared.BuildConfig
 import kitshn.shared.generated.resources.Res

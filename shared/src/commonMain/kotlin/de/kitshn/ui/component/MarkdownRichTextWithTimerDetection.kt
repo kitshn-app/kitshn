@@ -25,9 +25,9 @@ import androidx.compose.ui.unit.sp
 import com.mikepenz.markdown.coil3.Coil3ImageTransformerImpl
 import com.mikepenz.markdown.m3.Markdown
 import com.mikepenz.markdown.m3.markdownTypography
-import de.kitshn.isLaunchTimerHandlerImplemented
 import de.kitshn.time.TimerDetectionDefs
 import de.kitshn.time.detectTimers
+import de.kitshn.util.isLaunchTimerHandlerImplemented
 import kitshn.shared.generated.resources.Res
 import kitshn.shared.generated.resources.timer_detection_and_definitions
 import kitshn.shared.generated.resources.timer_detection_hour_definitions

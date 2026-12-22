@@ -1,4 +1,4 @@
-package de.kitshn
+package de.kitshn.util
 
 import android.app.Activity
 import android.content.ActivityNotFoundException
@@ -18,6 +18,7 @@ import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalView
 import androidx.compose.ui.window.DialogWindowProvider
 import co.touchlab.kermit.Logger
+import de.kitshn.KitshnViewModel
 import de.kitshn.ui.dialog.LaunchTimerInfoBottomSheetState
 import de.kitshn.ui.dialog.LaunchTimerRangeBottomSheetState
 import kitshn.shared.generated.resources.Res

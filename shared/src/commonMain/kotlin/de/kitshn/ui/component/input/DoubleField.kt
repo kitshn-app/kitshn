@@ -23,8 +23,8 @@ import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.text.input.VisualTransformation
 import co.touchlab.kermit.Logger
-import de.kitshn.formatAmount
-import de.kitshn.roundToPrecision
+import de.kitshn.util.formatAmount
+import de.kitshn.util.roundToPrecision
 
 @Composable
 fun BaseDoubleField(

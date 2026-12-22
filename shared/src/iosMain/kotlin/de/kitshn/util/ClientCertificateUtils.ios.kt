@@ -1,4 +1,4 @@
-package de.kitshn.utils
+package de.kitshn.util
 
 import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.Button

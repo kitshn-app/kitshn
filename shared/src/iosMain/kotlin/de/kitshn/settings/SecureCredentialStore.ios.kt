@@ -1,8 +1,8 @@
 package de.kitshn.settings
 
 import de.kitshn.api.tandoor.TandoorCredentials
-import de.kitshn.json
-import de.kitshn.maybeDecodeFromString
+import de.kitshn.util.json
+import de.kitshn.util.maybeDecodeFromString
 import kotlinx.cinterop.ExperimentalForeignApi
 import kotlinx.cinterop.alloc
 import kotlinx.cinterop.memScoped

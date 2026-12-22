@@ -30,11 +30,11 @@ import de.kitshn.api.tandoor.TandoorClient
 import de.kitshn.api.tandoor.TandoorRequestStateState
 import de.kitshn.api.tandoor.model.TandoorSpace
 import de.kitshn.api.tandoor.rememberTandoorRequestState
-import de.kitshn.handleTandoorRequestState
 import de.kitshn.ui.TandoorRequestErrorHandler
 import de.kitshn.ui.component.alert.LoadingErrorAlertPaneWrapper
 import de.kitshn.ui.component.icons.IconWithState
 import de.kitshn.ui.component.icons.IconWithStateState
+import de.kitshn.ui.handleTandoorRequestState
 import de.kitshn.ui.modifier.loadingPlaceHolder
 import kitshn.shared.generated.resources.Res
 import kitshn.shared.generated.resources.action_switch_space

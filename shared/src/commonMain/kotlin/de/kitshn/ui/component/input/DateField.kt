@@ -29,8 +29,8 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Shape
 import androidx.compose.ui.text.TextStyle
-import de.kitshn.toHumanReadableDateLabel
-import de.kitshn.toLocalDate
+import de.kitshn.util.toHumanReadableDateLabel
+import de.kitshn.util.toLocalDate
 import kitshn.shared.generated.resources.Res
 import kitshn.shared.generated.resources.common_okay
 import kotlinx.datetime.LocalDate

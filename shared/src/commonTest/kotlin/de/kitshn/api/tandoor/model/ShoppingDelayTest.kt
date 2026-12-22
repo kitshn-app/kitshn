@@ -1,7 +1,7 @@
 package de.kitshn.api.tandoor.model
 
 import de.kitshn.api.tandoor.model.shopping.TandoorShoppingListEntry
-import de.kitshn.json
+import de.kitshn.util.json
 import kotlin.test.Test
 import kotlin.test.assertEquals
 import kotlin.test.assertFalse

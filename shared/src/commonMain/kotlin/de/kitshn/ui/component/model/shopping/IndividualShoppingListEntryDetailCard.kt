@@ -30,12 +30,12 @@ import androidx.compose.ui.text.style.TextDecoration
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import de.kitshn.api.tandoor.model.shopping.TandoorShoppingListEntry
-import de.kitshn.formatAmount
-import de.kitshn.parseTandoorDate
-import de.kitshn.toHumanReadableDateLabel
-import de.kitshn.toHumanReadableDateTimeLabel
 import de.kitshn.ui.theme.Typography
 import de.kitshn.ui.theme.playfairDisplay
+import de.kitshn.util.formatAmount
+import de.kitshn.util.parseTandoorDate
+import de.kitshn.util.toHumanReadableDateLabel
+import de.kitshn.util.toHumanReadableDateTimeLabel
 import kitshn.shared.generated.resources.Res
 import kitshn.shared.generated.resources.action_edit_entry
 import kitshn.shared.generated.resources.action_mark_as_done

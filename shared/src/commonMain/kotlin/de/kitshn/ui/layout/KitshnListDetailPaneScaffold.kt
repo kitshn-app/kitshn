@@ -37,9 +37,9 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.alpha
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.unit.dp
-import de.kitshn.BackHandler
 import de.kitshn.ui.IOSBackGestureHandler
 import de.kitshn.ui.state.rememberForeverListDetailPaneScaffoldNavigation
+import de.kitshn.util.BackHandler
 import kitshn.shared.generated.resources.Res
 import kitshn.shared.generated.resources.app_name
 import kitshn.shared.generated.resources.ic_logo

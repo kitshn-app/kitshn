@@ -35,8 +35,8 @@ import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.unit.dp
 import com.mikepenz.aboutlibraries.entity.Library
 import com.mikepenz.aboutlibraries.ui.compose.util.author
-import de.kitshn.launchWebsiteHandler
 import de.kitshn.ui.theme.Typography
+import de.kitshn.util.launchWebsiteHandler
 import kitshn.shared.generated.resources.Res
 import kitshn.shared.generated.resources.action_open_source
 import org.jetbrains.compose.resources.stringResource

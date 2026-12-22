@@ -3,7 +3,7 @@ package de.kitshn.api.tandoor.route
 import de.kitshn.api.tandoor.TandoorClient
 import de.kitshn.api.tandoor.getObject
 import de.kitshn.api.tandoor.model.TandoorPagedResponse
-import de.kitshn.json
+import de.kitshn.util.json
 import kotlinx.serialization.Serializable
 
 @Serializable
