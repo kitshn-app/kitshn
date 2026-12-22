@@ -5,6 +5,10 @@ import io.ktor.client.HttpClient
 import io.ktor.client.HttpClientConfig
 import io.ktor.client.engine.darwin.ChallengeHandler
 import io.ktor.client.engine.darwin.Darwin
+import io.ktor.client.engine.darwin.DarwinHttpRequestException
+import io.ktor.client.plugins.HttpResponseValidator
+import io.ktor.http.HttpMethod
+import io.ktor.http.HttpStatusCode
 import kotlinx.cinterop.BetaInteropApi
 import kotlinx.cinterop.ExperimentalForeignApi
 import kotlinx.cinterop.addressOf
@@ -38,6 +42,8 @@ import platform.Foundation.NSURLAuthenticationMethodClientCertificate
 import platform.Foundation.NSURLAuthenticationMethodServerTrust
 import platform.Foundation.NSURLCredential
 import platform.Foundation.NSURLCredentialPersistence
+import platform.Foundation.NSURLErrorClientCertificateRequired
+import platform.Foundation.NSURLErrorDomain
 import platform.Foundation.NSURLSessionAuthChallengeCancelAuthenticationChallenge
 import platform.Foundation.NSURLSessionAuthChallengeDisposition
 import platform.Foundation.NSURLSessionAuthChallengePerformDefaultHandling
@@ -84,7 +90,30 @@ actual fun createTandoorHttpClient(
         }
 
         configure()
+
+        // Registered after configure(): Ktor runs exception handlers in reverse order, so this sees
+        // the raw Darwin error before installTandoor() turns it into a network failure.
+        if (bundle != null) HttpResponseValidator {
+            handleResponseExceptionWithRequest { cause, request ->
+                cause.forbiddenFromClientCertificateQuirk(request.method, request.url.encodedPath)?.let {
+                    Logger.d(TAG) { "Treating NSURLErrorClientCertificateRequired as 403 (client certificate was presented)" }
+                    throw it
+                }
+            }
+        }
     }
+}
+
+/**
+ * When a client certificate was presented and the server answers 403, URLSession drops the response
+ * and fails with NSURLErrorClientCertificateRequired instead (rdar://41009229). Tandoor answers 403
+ * for missing auth (e.g. `/api/` before sign-in), so turn it back into the 403 it was. The body is lost.
+ * A server that really rejects the certificate fails differently (TLS alert / nginx 400).
+ */
+internal fun Throwable.forbiddenFromClientCertificateQuirk(method: HttpMethod, path: String): TandoorApiException.Http? {
+    val origin = (this as? DarwinHttpRequestException)?.origin ?: return null
+    if (origin.domain != NSURLErrorDomain || origin.code != NSURLErrorClientCertificateRequired) return null
+    return TandoorApiException.Http(HttpStatusCode.Forbidden, method, path)
 }
 
 private typealias ChallengeCompletion =
