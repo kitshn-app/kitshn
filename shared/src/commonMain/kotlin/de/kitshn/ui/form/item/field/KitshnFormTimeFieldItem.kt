@@ -1,4 +1,4 @@
-package de.kitshn.model.form.item.field
+package de.kitshn.ui.form.item.field
 
 import androidx.compose.foundation.layout.Row
 import androidx.compose.material3.MaterialTheme
@@ -9,15 +9,15 @@ import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.graphics.Color
-import de.kitshn.ui.component.input.ColorPickerField
+import de.kitshn.ui.component.input.TimeField
 import kitshn.shared.generated.resources.Res
 import kitshn.shared.generated.resources.form_error_field_empty
+import kotlinx.datetime.LocalTime
 import org.jetbrains.compose.resources.getString
 
-class KitshnFormColorFieldItem(
-    val value: () -> Color?,
-    val onValueChange: (value: Color?) -> Unit,
+class KitshnFormTimeFieldItem(
+    val value: () -> LocalTime?,
+    val onValueChange: (value: LocalTime?) -> Unit,
 
     label: @Composable () -> Unit,
     placeholder: @Composable (() -> Unit)? = null,
@@ -28,7 +28,7 @@ class KitshnFormColorFieldItem(
 
     optional: Boolean = false,
 
-    val check: (value: Color?) -> String?
+    val check: (value: LocalTime?) -> String?
 ) : KitshnFormBaseFieldItem(
     label = label,
     placeholder = placeholder,
@@ -46,7 +46,7 @@ class KitshnFormColorFieldItem(
         var error by rememberSaveable { mutableStateOf<String?>(null) }
         val value = value()
 
-        ColorPickerField(
+        TimeField(
             modifier = modifier,
 
             value = value,

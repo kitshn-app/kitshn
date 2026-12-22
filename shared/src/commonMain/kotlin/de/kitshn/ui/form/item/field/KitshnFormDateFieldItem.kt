@@ -1,48 +1,42 @@
-package de.kitshn.model.form.item.field
+package de.kitshn.ui.form.item.field
 
 import androidx.compose.foundation.layout.Row
-import androidx.compose.foundation.layout.fillMaxWidth
-import androidx.compose.foundation.text.KeyboardActions
-import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
-import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.focus.FocusDirection
-import androidx.compose.ui.platform.LocalFocusManager
-import androidx.compose.ui.text.input.ImeAction
-import de.kitshn.api.tandoor.TandoorClient
-import de.kitshn.ui.component.input.recipe.RecipeSearchField
+import de.kitshn.ui.component.input.DateField
 import kitshn.shared.generated.resources.Res
 import kitshn.shared.generated.resources.form_error_field_empty
-import kotlinx.coroutines.launch
+import kotlinx.datetime.LocalDate
 import org.jetbrains.compose.resources.getString
 
-class KitshnFormRecipeSearchFieldItem(
-    val client: TandoorClient,
-    val value: () -> Int?,
-    val onValueChange: (value: Int?) -> Unit,
+class KitshnFormDateFieldItem(
+    val value: () -> LocalDate?,
+    val onValueChange: (value: LocalDate?) -> Unit,
 
     label: @Composable () -> Unit,
+    placeholder: @Composable (() -> Unit)? = null,
     leadingIcon: @Composable (() -> Unit)? = null,
     trailingIcon: @Composable (() -> Unit)? = null,
-    placeholder: @Composable (() -> Unit)? = null,
     prefix: @Composable (() -> Unit)? = null,
     suffix: @Composable (() -> Unit)? = null,
 
+    val minDate: @Composable () -> LocalDate? = { null },
+    val maxDate: @Composable () -> LocalDate? = { null },
+
     optional: Boolean = false,
 
-    val check: suspend (data: Int?) -> String?
+    val check: (value: LocalDate?) -> String?
 ) : KitshnFormBaseFieldItem(
     label = label,
+    placeholder = placeholder,
     leadingIcon = leadingIcon,
     trailingIcon = trailingIcon,
-    placeholder = placeholder,
     prefix = prefix,
     suffix = suffix,
     optional = optional
@@ -52,16 +46,12 @@ class KitshnFormRecipeSearchFieldItem(
     override fun Render(
         modifier: Modifier
     ) {
-        val focusManager = LocalFocusManager.current
-
         var error by rememberSaveable { mutableStateOf<String?>(null) }
         val value = value()
 
-        val coroutineScope = rememberCoroutineScope()
+        DateField(
+            modifier = modifier,
 
-        RecipeSearchField(
-            modifier = modifier.fillMaxWidth(),
-            client = client,
             value = value,
             label = {
                 Row {
@@ -70,11 +60,14 @@ class KitshnFormRecipeSearchFieldItem(
                 }
             },
 
+            placeholder = placeholder,
             leadingIcon = leadingIcon,
             trailingIcon = trailingIcon,
-            placeholder = placeholder,
             prefix = prefix,
             suffix = suffix,
+
+            minDate = minDate(),
+            maxDate = maxDate(),
 
             isError = error != null || generalError != null,
             supportingText = if(error != null || generalError != null) {
@@ -86,23 +79,14 @@ class KitshnFormRecipeSearchFieldItem(
                 }
             } else null,
 
-            keyboardActions = KeyboardActions(
-                onNext = { focusManager.moveFocus(FocusDirection.Down) }
-            ),
-            keyboardOptions = KeyboardOptions(
-                imeAction = ImeAction.Next
-            ),
-
             onValueChange = {
-                coroutineScope.launch {
-                    generalError = null
-                    onValueChange(it)
+                generalError = null
+                onValueChange(it)
 
-                    error = if(it == null)
-                        null
-                    else
-                        check(it)
-                }
+                error = if(it == null)
+                    null
+                else
+                    check(it)
             }
         )
     }

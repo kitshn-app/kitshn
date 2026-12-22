@@ -23,11 +23,11 @@ import androidx.compose.ui.platform.LocalHapticFeedback
 import de.kitshn.api.tandoor.TandoorClient
 import de.kitshn.api.tandoor.model.TandoorMealType
 import de.kitshn.api.tandoor.rememberTandoorRequestState
-import de.kitshn.model.form.KitshnForm
-import de.kitshn.model.form.KitshnFormSection
-import de.kitshn.model.form.item.field.KitshnFormColorFieldItem
-import de.kitshn.model.form.item.field.KitshnFormTextFieldItem
-import de.kitshn.model.form.item.field.KitshnFormTimeFieldItem
+import de.kitshn.ui.form.KitshnForm
+import de.kitshn.ui.form.KitshnFormSection
+import de.kitshn.ui.form.item.field.KitshnFormColorFieldItem
+import de.kitshn.ui.form.item.field.KitshnFormTextFieldItem
+import de.kitshn.ui.form.item.field.KitshnFormTimeFieldItem
 import de.kitshn.ui.TandoorRequestErrorHandler
 import de.kitshn.ui.dialog.AdaptiveFullscreenDialog
 import de.kitshn.ui.dialog.common.CommonDeletionDialog

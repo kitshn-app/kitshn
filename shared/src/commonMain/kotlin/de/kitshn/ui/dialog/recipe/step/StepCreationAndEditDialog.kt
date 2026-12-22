@@ -56,11 +56,11 @@ import de.kitshn.api.tandoor.model.TandoorIngredient
 import de.kitshn.api.tandoor.model.TandoorStep
 import de.kitshn.api.tandoor.model.recipe.TandoorRecipe
 import de.kitshn.api.tandoor.rememberTandoorRequestState
-import de.kitshn.model.form.KitshnForm
-import de.kitshn.model.form.KitshnFormSection
-import de.kitshn.model.form.item.field.KitshnFormIntegerFieldItem
-import de.kitshn.model.form.item.field.KitshnFormRecipeSearchFieldItem
-import de.kitshn.model.form.item.field.KitshnFormTextFieldItem
+import de.kitshn.ui.form.KitshnForm
+import de.kitshn.ui.form.KitshnFormSection
+import de.kitshn.ui.form.item.field.KitshnFormIntegerFieldItem
+import de.kitshn.ui.form.item.field.KitshnFormRecipeSearchFieldItem
+import de.kitshn.ui.form.item.field.KitshnFormTextFieldItem
 import de.kitshn.ui.TandoorRequestErrorHandler
 import de.kitshn.ui.component.editor.MarkdownEditor
 import de.kitshn.ui.component.icons.IconWithState

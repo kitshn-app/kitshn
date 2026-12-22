@@ -11,11 +11,11 @@ import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.remember
 import de.kitshn.api.tandoor.model.recipe.TandoorRecipe
-import de.kitshn.model.form.KitshnForm
-import de.kitshn.model.form.KitshnFormSection
-import de.kitshn.model.form.item.KitshnFormImageUploadItem
-import de.kitshn.model.form.item.field.KitshnFormIntegerFieldItem
-import de.kitshn.model.form.item.field.KitshnFormTextFieldItem
+import de.kitshn.ui.form.KitshnForm
+import de.kitshn.ui.form.KitshnFormSection
+import de.kitshn.ui.form.item.KitshnFormImageUploadItem
+import de.kitshn.ui.form.item.field.KitshnFormIntegerFieldItem
+import de.kitshn.ui.form.item.field.KitshnFormTextFieldItem
 import kitshn.shared.generated.resources.Res
 import kitshn.shared.generated.resources.common_description
 import kitshn.shared.generated.resources.common_minute_min

@@ -1,4 +1,4 @@
-package de.kitshn.model
+package de.kitshn.ui.route.main.subroute.settings
 
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.graphics.vector.ImageVector

@@ -1,23 +1,30 @@
-package de.kitshn.model.form.item.field
+package de.kitshn.ui.form.item.field
 
 import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.text.KeyboardActions
+import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
+import androidx.compose.material3.TextField
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
-import de.kitshn.ui.component.input.DateField
+import androidx.compose.ui.focus.FocusDirection
+import androidx.compose.ui.platform.LocalFocusManager
+import androidx.compose.ui.text.input.ImeAction
+import androidx.compose.ui.text.input.VisualTransformation
 import kitshn.shared.generated.resources.Res
 import kitshn.shared.generated.resources.form_error_field_empty
-import kotlinx.datetime.LocalDate
+import kotlinx.coroutines.launch
 import org.jetbrains.compose.resources.getString
 
-class KitshnFormDateFieldItem(
-    val value: () -> LocalDate?,
-    val onValueChange: (value: LocalDate?) -> Unit,
+class KitshnFormTextFieldItem(
+    val value: () -> String,
+    val onValueChange: (value: String) -> Unit,
 
     label: @Composable () -> Unit,
     placeholder: @Composable (() -> Unit)? = null,
@@ -26,12 +33,14 @@ class KitshnFormDateFieldItem(
     prefix: @Composable (() -> Unit)? = null,
     suffix: @Composable (() -> Unit)? = null,
 
-    val minDate: @Composable () -> LocalDate? = { null },
-    val maxDate: @Composable () -> LocalDate? = { null },
-
     optional: Boolean = false,
 
-    val check: (value: LocalDate?) -> String?
+    val visualTransformation: VisualTransformation = VisualTransformation.None,
+    val singleLine: Boolean = false,
+    val maxLines: Int = if(singleLine) 1 else Int.MAX_VALUE,
+    val minLines: Int = 1,
+
+    val check: suspend (data: String) -> String?
 ) : KitshnFormBaseFieldItem(
     label = label,
     placeholder = placeholder,
@@ -46,10 +55,14 @@ class KitshnFormDateFieldItem(
     override fun Render(
         modifier: Modifier
     ) {
+        val focusManager = LocalFocusManager.current
+
         var error by rememberSaveable { mutableStateOf<String?>(null) }
         val value = value()
 
-        DateField(
+        val coroutineScope = rememberCoroutineScope()
+
+        TextField(
             modifier = modifier,
 
             value = value,
@@ -66,8 +79,17 @@ class KitshnFormDateFieldItem(
             prefix = prefix,
             suffix = suffix,
 
-            minDate = minDate(),
-            maxDate = maxDate(),
+            visualTransformation = visualTransformation,
+            singleLine = singleLine,
+            maxLines = maxLines,
+            minLines = minLines,
+
+            keyboardActions = KeyboardActions(
+                onNext = { focusManager.moveFocus(FocusDirection.Down) }
+            ),
+            keyboardOptions = KeyboardOptions(
+                imeAction = ImeAction.Next
+            ),
 
             isError = error != null || generalError != null,
             supportingText = if(error != null || generalError != null) {
@@ -80,13 +102,15 @@ class KitshnFormDateFieldItem(
             } else null,
 
             onValueChange = {
-                generalError = null
-                onValueChange(it)
+                coroutineScope.launch {
+                    generalError = null
+                    onValueChange(it)
 
-                error = if(it == null)
-                    null
-                else
-                    check(it)
+                    error = if(it.isBlank())
+                        null
+                    else
+                        check(it)
+                }
             }
         )
     }
@@ -95,7 +119,7 @@ class KitshnFormDateFieldItem(
         val value = value()
         val checkResult = check(value)
 
-        if(!optional && value == null) {
+        if(!optional && value.isBlank()) {
             generalError = getString(Res.string.form_error_field_empty)
             return false
         } else if(checkResult != null) {

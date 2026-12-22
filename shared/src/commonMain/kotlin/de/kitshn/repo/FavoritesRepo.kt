@@ -1,6 +1,5 @@
 package de.kitshn.repo
 
-import androidx.compose.runtime.Composable
 import de.kitshn.api.tandoor.TandoorClient
 import de.kitshn.api.tandoor.TandoorRequestState
 import de.kitshn.api.tandoor.TandoorApiException
@@ -85,16 +84,10 @@ class FavoritesRepo(
     private fun TandoorRecipeBook.isFavoritesRecipeBook() =
         description.endsWith(KITSHN_FAVORITE_RECIPE_BOOK_DESCRIPTION_TAG)
 
-    @Composable
     fun isFavorite(recipe: TandoorRecipeOverview) = isFavorite(recipeId = recipe.id)
 
-    @Composable
+    /** Reads snapshot state, so calling it during composition recomposes when favorites change. */
     fun isFavorite(recipeId: Int): Boolean {
-        return this.client?.container?.recipeBook?.get(_favoritesBookId)
-            ?.entryByRecipeId?.containsKey(recipeId) ?: false
-    }
-
-    fun isFavorite(recipeId: Int, isComposable: Boolean = false): Boolean {
         return this.client?.container?.recipeBook?.get(_favoritesBookId)
             ?.entryByRecipeId?.containsKey(recipeId) ?: false
     }
@@ -115,7 +108,7 @@ class FavoritesRepo(
 
     suspend fun toggleFavorite(recipe: TandoorRecipeOverview) = toggleFavorite(recipeId = recipe.id)
     suspend fun toggleFavorite(recipeId: Int) {
-        if(isFavorite(recipeId = recipeId, false)) {
+        if(isFavorite(recipeId = recipeId)) {
             removeFromFavorites(recipeId = recipeId)
         } else {
             addToFavorites(recipeId = recipeId)

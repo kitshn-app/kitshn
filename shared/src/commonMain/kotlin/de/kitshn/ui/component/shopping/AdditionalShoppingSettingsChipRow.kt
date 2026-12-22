@@ -22,7 +22,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
 import de.kitshn.api.tandoor.model.shopping.TandoorShoppingList
 import de.kitshn.api.tandoor.model.shopping.TandoorSupermarket
-import de.kitshn.model.route.ShoppingViewModel
+import de.kitshn.viewmodel.ShoppingViewModel
 import de.kitshn.settings.KEY_SETTINGS_SHOPPING_GROUP_BY
 import de.kitshn.settings.KEY_SETTINGS_SHOPPING_LISTS
 import de.kitshn.settings.KEY_SETTINGS_SHOPPING_SUPERMARKET

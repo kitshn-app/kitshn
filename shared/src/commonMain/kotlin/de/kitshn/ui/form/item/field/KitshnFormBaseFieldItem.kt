@@ -1,7 +1,7 @@
-package de.kitshn.model.form.item.field
+package de.kitshn.ui.form.item.field
 
 import androidx.compose.runtime.Composable
-import de.kitshn.model.form.item.KitshnFormBaseItem
+import de.kitshn.ui.form.item.KitshnFormBaseItem
 
 abstract class KitshnFormBaseFieldItem(
     val label: @Composable () -> Unit,

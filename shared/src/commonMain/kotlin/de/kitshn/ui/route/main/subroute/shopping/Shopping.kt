@@ -53,10 +53,10 @@ import de.kitshn.TestTagRepository
 import de.kitshn.api.tandoor.TandoorRequestState
 import de.kitshn.api.tandoor.TandoorRequestStateState
 import de.kitshn.api.tandoor.model.shopping.TandoorShoppingListEntry
-import de.kitshn.model.route.GroupDividerShoppingListItemModel
-import de.kitshn.model.route.GroupHeaderShoppingListItemModel
-import de.kitshn.model.route.GroupedFoodShoppingListItemModel
-import de.kitshn.model.route.ShoppingViewModel
+import de.kitshn.viewmodel.GroupDividerShoppingListItemModel
+import de.kitshn.viewmodel.GroupHeaderShoppingListItemModel
+import de.kitshn.viewmodel.GroupedFoodShoppingListItemModel
+import de.kitshn.viewmodel.ShoppingViewModel
 import de.kitshn.ui.TandoorRequestErrorHandler
 import de.kitshn.ui.component.LoadingGradientWrapper
 import de.kitshn.ui.component.alert.FullSizeAlertPane

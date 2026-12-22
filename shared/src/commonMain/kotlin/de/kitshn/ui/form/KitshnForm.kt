@@ -1,4 +1,4 @@
-package de.kitshn.model.form
+package de.kitshn.ui.form
 
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.PaddingValues

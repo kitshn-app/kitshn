@@ -35,9 +35,6 @@ import androidx.compose.ui.input.nestedscroll.nestedScroll
 import androidx.compose.ui.unit.dp
 import de.kitshn.Platforms
 import de.kitshn.crash.crashReportHandler
-import de.kitshn.model.SettingsBaseModel
-import de.kitshn.model.SettingsDividerModel
-import de.kitshn.model.SettingsItemModel
 import de.kitshn.platformDetails
 import de.kitshn.ui.component.settings.SettingsListItem
 import de.kitshn.ui.component.settings.SettingsListItemPosition

@@ -1,39 +1,48 @@
-package de.kitshn.model.form.item.field
+package de.kitshn.ui.form.item.field
 
 import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.text.KeyboardActions
+import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
-import de.kitshn.ui.component.input.TimeField
+import androidx.compose.ui.focus.FocusDirection
+import androidx.compose.ui.platform.LocalFocusManager
+import androidx.compose.ui.text.input.ImeAction
+import de.kitshn.api.tandoor.TandoorClient
+import de.kitshn.ui.component.input.recipe.RecipeSearchField
 import kitshn.shared.generated.resources.Res
 import kitshn.shared.generated.resources.form_error_field_empty
-import kotlinx.datetime.LocalTime
+import kotlinx.coroutines.launch
 import org.jetbrains.compose.resources.getString
 
-class KitshnFormTimeFieldItem(
-    val value: () -> LocalTime?,
-    val onValueChange: (value: LocalTime?) -> Unit,
+class KitshnFormRecipeSearchFieldItem(
+    val client: TandoorClient,
+    val value: () -> Int?,
+    val onValueChange: (value: Int?) -> Unit,
 
     label: @Composable () -> Unit,
-    placeholder: @Composable (() -> Unit)? = null,
     leadingIcon: @Composable (() -> Unit)? = null,
     trailingIcon: @Composable (() -> Unit)? = null,
+    placeholder: @Composable (() -> Unit)? = null,
     prefix: @Composable (() -> Unit)? = null,
     suffix: @Composable (() -> Unit)? = null,
 
     optional: Boolean = false,
 
-    val check: (value: LocalTime?) -> String?
+    val check: suspend (data: Int?) -> String?
 ) : KitshnFormBaseFieldItem(
     label = label,
-    placeholder = placeholder,
     leadingIcon = leadingIcon,
     trailingIcon = trailingIcon,
+    placeholder = placeholder,
     prefix = prefix,
     suffix = suffix,
     optional = optional
@@ -43,12 +52,16 @@ class KitshnFormTimeFieldItem(
     override fun Render(
         modifier: Modifier
     ) {
+        val focusManager = LocalFocusManager.current
+
         var error by rememberSaveable { mutableStateOf<String?>(null) }
         val value = value()
 
-        TimeField(
-            modifier = modifier,
+        val coroutineScope = rememberCoroutineScope()
 
+        RecipeSearchField(
+            modifier = modifier.fillMaxWidth(),
+            client = client,
             value = value,
             label = {
                 Row {
@@ -57,9 +70,9 @@ class KitshnFormTimeFieldItem(
                 }
             },
 
-            placeholder = placeholder,
             leadingIcon = leadingIcon,
             trailingIcon = trailingIcon,
+            placeholder = placeholder,
             prefix = prefix,
             suffix = suffix,
 
@@ -73,14 +86,23 @@ class KitshnFormTimeFieldItem(
                 }
             } else null,
 
-            onValueChange = {
-                generalError = null
-                onValueChange(it)
+            keyboardActions = KeyboardActions(
+                onNext = { focusManager.moveFocus(FocusDirection.Down) }
+            ),
+            keyboardOptions = KeyboardOptions(
+                imeAction = ImeAction.Next
+            ),
 
-                error = if(it == null)
-                    null
-                else
-                    check(it)
+            onValueChange = {
+                coroutineScope.launch {
+                    generalError = null
+                    onValueChange(it)
+
+                    error = if(it == null)
+                        null
+                    else
+                        check(it)
+                }
             }
         )
     }

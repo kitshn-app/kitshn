@@ -1,4 +1,4 @@
-package de.kitshn.model
+package de.kitshn.api.tandoor.model
 
 import android.content.Context
 import de.kitshn.api.tandoor.getByteArray

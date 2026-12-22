@@ -1,51 +1,46 @@
-package de.kitshn.model.form.item.field
+package de.kitshn.ui.form.item.field
 
 import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.text.KeyboardActions
 import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
-import androidx.compose.material3.TextField
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
-import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.focus.FocusDirection
 import androidx.compose.ui.platform.LocalFocusManager
 import androidx.compose.ui.text.input.ImeAction
-import androidx.compose.ui.text.input.VisualTransformation
+import de.kitshn.api.tandoor.TandoorClient
+import de.kitshn.ui.component.input.MealTypePickerField
 import kitshn.shared.generated.resources.Res
 import kitshn.shared.generated.resources.form_error_field_empty
-import kotlinx.coroutines.launch
 import org.jetbrains.compose.resources.getString
 
-class KitshnFormTextFieldItem(
-    val value: () -> String,
-    val onValueChange: (value: String) -> Unit,
+class KitshnFormMealTypeSearchFieldItem(
+    val client: TandoorClient,
+    val value: () -> Int?,
+    val onValueChange: (value: Int?) -> Unit,
 
     label: @Composable () -> Unit,
-    placeholder: @Composable (() -> Unit)? = null,
     leadingIcon: @Composable (() -> Unit)? = null,
     trailingIcon: @Composable (() -> Unit)? = null,
+    placeholder: @Composable (() -> Unit)? = null,
     prefix: @Composable (() -> Unit)? = null,
     suffix: @Composable (() -> Unit)? = null,
 
     optional: Boolean = false,
 
-    val visualTransformation: VisualTransformation = VisualTransformation.None,
-    val singleLine: Boolean = false,
-    val maxLines: Int = if(singleLine) 1 else Int.MAX_VALUE,
-    val minLines: Int = 1,
-
-    val check: suspend (data: String) -> String?
+    val check: (data: Int?) -> String?
 ) : KitshnFormBaseFieldItem(
     label = label,
-    placeholder = placeholder,
     leadingIcon = leadingIcon,
     trailingIcon = trailingIcon,
+    placeholder = placeholder,
     prefix = prefix,
     suffix = suffix,
     optional = optional
@@ -60,11 +55,9 @@ class KitshnFormTextFieldItem(
         var error by rememberSaveable { mutableStateOf<String?>(null) }
         val value = value()
 
-        val coroutineScope = rememberCoroutineScope()
-
-        TextField(
-            modifier = modifier,
-
+        MealTypePickerField(
+            modifier = modifier.fillMaxWidth(),
+            client = client,
             value = value,
             label = {
                 Row {
@@ -73,23 +66,11 @@ class KitshnFormTextFieldItem(
                 }
             },
 
-            placeholder = placeholder,
             leadingIcon = leadingIcon,
             trailingIcon = trailingIcon,
+            placeholder = placeholder,
             prefix = prefix,
             suffix = suffix,
-
-            visualTransformation = visualTransformation,
-            singleLine = singleLine,
-            maxLines = maxLines,
-            minLines = minLines,
-
-            keyboardActions = KeyboardActions(
-                onNext = { focusManager.moveFocus(FocusDirection.Down) }
-            ),
-            keyboardOptions = KeyboardOptions(
-                imeAction = ImeAction.Next
-            ),
 
             isError = error != null || generalError != null,
             supportingText = if(error != null || generalError != null) {
@@ -101,16 +82,20 @@ class KitshnFormTextFieldItem(
                 }
             } else null,
 
+            keyboardActions = KeyboardActions(
+                onNext = { focusManager.moveFocus(FocusDirection.Down) }
+            ),
+            keyboardOptions = KeyboardOptions(
+                imeAction = ImeAction.Next
+            ),
             onValueChange = {
-                coroutineScope.launch {
-                    generalError = null
-                    onValueChange(it)
+                generalError = null
+                onValueChange(it)
+                error = if(it == null)
+                    null
+                else
+                    check(it)
 
-                    error = if(it.isBlank())
-                        null
-                    else
-                        check(it)
-                }
             }
         )
     }
@@ -119,7 +104,7 @@ class KitshnFormTextFieldItem(
         val value = value()
         val checkResult = check(value)
 
-        if(!optional && value.isBlank()) {
+        if(!optional && value == null) {
             generalError = getString(Res.string.form_error_field_empty)
             return false
         } else if(checkResult != null) {

@@ -1,4 +1,4 @@
-package de.kitshn.model.form.item
+package de.kitshn.ui.form.item
 
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Box

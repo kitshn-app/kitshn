@@ -135,6 +135,6 @@ class FavoritesRepoTest {
         favorites.removeFromFavorites(1)
         favorites.toggleFavorite(1)
 
-        assertFalse(favorites.isFavorite(1, isComposable = false))
+        assertFalse(favorites.isFavorite(1))
     }
 }

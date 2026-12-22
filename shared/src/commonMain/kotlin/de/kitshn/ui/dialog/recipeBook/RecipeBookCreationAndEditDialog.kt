@@ -21,10 +21,10 @@ import de.kitshn.api.tandoor.TandoorClient
 import de.kitshn.api.tandoor.model.TandoorRecipeBook
 import de.kitshn.api.tandoor.rememberTandoorRequestState
 import de.kitshn.api.tandoor.route.TandoorUser
-import de.kitshn.model.form.KitshnForm
-import de.kitshn.model.form.KitshnFormSection
-import de.kitshn.model.form.item.field.KitshnFormSelectUsersFieldItem
-import de.kitshn.model.form.item.field.KitshnFormTextFieldItem
+import de.kitshn.ui.form.KitshnForm
+import de.kitshn.ui.form.KitshnFormSection
+import de.kitshn.ui.form.item.field.KitshnFormSelectUsersFieldItem
+import de.kitshn.ui.form.item.field.KitshnFormTextFieldItem
 import de.kitshn.ui.TandoorRequestErrorHandler
 import de.kitshn.ui.dialog.AdaptiveFullscreenDialog
 import de.kitshn.ui.handleTandoorRequestState

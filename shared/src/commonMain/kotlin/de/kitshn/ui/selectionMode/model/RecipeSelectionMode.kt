@@ -58,10 +58,7 @@ fun RecipeSelectionModeTopAppBar(
                         addRecipesToFavoritesRequestState.wrapRequest {
                             if(isFavorite) {
                                 state.selectedItems.forEach { id ->
-                                    if(!vm.favorites.isFavorite(
-                                            recipeId = id,
-                                            false
-                                        )
+                                    if(!vm.favorites.isFavorite(recipeId = id)
                                     ) return@forEach
                                     vm.favorites.removeFromFavorites(id)
 
@@ -70,7 +67,7 @@ fun RecipeSelectionModeTopAppBar(
                                 }
                             } else {
                                 state.selectedItems.forEach { id ->
-                                    if(vm.favorites.isFavorite(recipeId = id, false)) return@forEach
+                                    if(vm.favorites.isFavorite(recipeId = id)) return@forEach
                                     vm.favorites.addToFavorites(id)
 
                                     hapticFeedback.performHapticFeedback(HapticFeedbackType.SegmentTick)

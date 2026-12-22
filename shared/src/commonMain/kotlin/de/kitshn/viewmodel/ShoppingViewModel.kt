@@ -1,4 +1,4 @@
-package de.kitshn.model.route
+package de.kitshn.viewmodel
 
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateListOf
