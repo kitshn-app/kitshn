@@ -2,7 +2,7 @@ package de.kitshn.repo
 
 import co.touchlab.kermit.Logger
 import de.kitshn.AppDatabase
-import de.kitshn.api.tandoor.TandoorRequestsError
+import de.kitshn.api.tandoor.TandoorApiException
 import de.kitshn.api.tandoor.model.TandoorUnit
 import de.kitshn.db.entity.UnitEntity
 import de.kitshn.db.entity.UnitPendingDeleteEntity
@@ -82,7 +82,7 @@ class UnitRepo(
         if (client != null && session.isOnline.value) {
             try {
                 client.unit.delete(remoteId)
-            } catch (e: TandoorRequestsError) {
+            } catch (e: TandoorApiException) {
                 // sync to remote but offline currently
                 if (e.isNetworkFailure) return tombstoneAndDelete(remoteId, row.name, localId)
                 Logger.e(e, tag = repoTag) { "Server refused unit delete remoteId=$remoteId" }
@@ -129,7 +129,7 @@ class UnitRepo(
             val keepIds = resp.results.map { it.id }.filter { it !in tombstoned }
             dao.deleteSyncedNotIn(keepIds)
             ReconcileResult(nextPage = 1)
-        } catch (e: TandoorRequestsError) {
+        } catch (e: TandoorApiException) {
             logSyncFailure(e, "reconcile")
             null
         }
@@ -148,7 +148,7 @@ class UnitRepo(
                 val resp = client.unit.retrieve(remoteId)
                 upsertAll(listOf(resp))
             }
-        } catch (e: TandoorRequestsError) {
+        } catch (e: TandoorApiException) {
             Logger.w(e, tag = repoTag) { "Failed item sync localId=$localId" }
         }
     }
@@ -166,7 +166,7 @@ class UnitRepo(
             try {
                 client.unit.delete(tombstone.remoteId)
                 dao.deletePendingDelete(tombstone.remoteId)
-            } catch (e: TandoorRequestsError) {
+            } catch (e: TandoorApiException) {
                 if (e.isNetworkFailure) continue
                 Logger.w(e, tag = repoTag) {
                     "Server refused unit delete remoteId=${tombstone.remoteId}; clearing tombstone"
@@ -181,7 +181,7 @@ class UnitRepo(
         for (stub in dao.getPendingCreates()) {
             val server = try {
                 client.unit.create(stub.name)
-            } catch (e: TandoorRequestsError) {
+            } catch (e: TandoorApiException) {
                 Logger.w(e, tag = repoTag) { "Failed pending create for localId=${stub.localId}" }
                 continue
             }

@@ -6,7 +6,8 @@ import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.setValue
 import de.kitshn.api.tandoor.TandoorClient
-import de.kitshn.api.tandoor.TandoorRequestsError
+import de.kitshn.api.tandoor.TandoorApiException
+import de.kitshn.api.tandoor.UserMessageException
 import de.kitshn.cache.KeywordNameIdMapCache
 import de.kitshn.homepage.builder.HomePageSectionEnum
 import de.kitshn.homepage.builder.HomePageSectionEnumCheckData
@@ -81,8 +82,8 @@ class HomePageBuilder(
 
         val failure = firstFailure
         if (failure != null && homePage.sections.isEmpty()) throw when (failure) {
-            is TandoorRequestsError -> failure
-            else -> TandoorRequestsError(failure, null)
+            is TandoorApiException -> failure
+            else -> UserMessageException(failure.message ?: failure::class.simpleName.orEmpty(), failure)
         }
     }
 }

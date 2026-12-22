@@ -1,7 +1,7 @@
 package de.kitshn.taste
 
 import de.kitshn.api.tandoor.TandoorClient
-import de.kitshn.api.tandoor.TandoorRequestsError
+import de.kitshn.api.tandoor.TandoorApiException
 import de.kitshn.api.tandoor.model.TandoorKeyword
 import de.kitshn.api.tandoor.model.recipe.TandoorRecipe
 import de.kitshn.api.tandoor.route.TandoorRecipeQueryParameters
@@ -85,8 +85,8 @@ class RecipeTaste {
         assertEquals(name, fetched.name)
 
         fetched.delete()
-        val error = assertFailsWith<TandoorRequestsError> { recipe.retrieve(created.id) }
-        assertEquals(HttpStatusCode.NotFound, error.response?.status)
+        val error = assertFailsWith<TandoorApiException> { recipe.retrieve(created.id) }
+        assertEquals(HttpStatusCode.NotFound.value, error.statusCode)
     }
 
     @Test

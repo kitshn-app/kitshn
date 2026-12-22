@@ -3,7 +3,7 @@ package de.kitshn.repo
 import co.touchlab.kermit.Logger
 import de.kitshn.AppDatabase
 import de.kitshn.api.tandoor.TandoorClient
-import de.kitshn.api.tandoor.TandoorRequestsError
+import de.kitshn.api.tandoor.TandoorApiException
 import de.kitshn.api.tandoor.model.shopping.TandoorShoppingList
 import de.kitshn.api.tandoor.model.shopping.TandoorShoppingListEntry
 import de.kitshn.api.tandoor.model.shopping.TandoorShoppingListEntryCreatedBy
@@ -327,7 +327,7 @@ class ShoppingRepo(
         val result = block()
         dao.updateSyncError(entryId, null)
         result
-    } catch (e: TandoorRequestsError) {
+    } catch (e: TandoorApiException) {
         if (e.isNetworkFailure) {
             Logger.w(e, tag = repoTag) { "Network error pushing entry $entryId; leaving queued" }
         } else {

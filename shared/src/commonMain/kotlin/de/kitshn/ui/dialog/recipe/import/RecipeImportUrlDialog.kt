@@ -43,7 +43,7 @@ import co.touchlab.kermit.Logger
 import com.eygraber.uri.Uri
 import de.kitshn.KitshnViewModel
 import de.kitshn.api.tandoor.TandoorRequestStateState
-import de.kitshn.api.tandoor.TandoorRequestsError
+import de.kitshn.api.tandoor.UserMessageException
 import de.kitshn.api.tandoor.model.recipe.TandoorRecipe
 import de.kitshn.api.tandoor.rememberTandoorRequestState
 import de.kitshn.handleTandoorRequestState
@@ -150,11 +150,7 @@ fun RecipeImportUrlDialog(
             }
 
             if(response.error) {
-                throw TandoorRequestsError(
-                    null,
-                    null,
-                    overrideMessage = response.msg
-                )
+                throw UserMessageException(response.msg.orEmpty())
             }
 
             state.data.recipeFromSource = response

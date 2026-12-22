@@ -19,14 +19,12 @@ import de.kitshn.api.tandoor.route.TandoorSupermarketRoute
 import de.kitshn.api.tandoor.route.TandoorUnitRoute
 import de.kitshn.api.tandoor.route.TandoorUserPreferenceRoute
 import de.kitshn.api.tandoor.route.TandoorUserRoute
-import de.kitshn.isTlsException
 import io.ktor.http.HttpStatusCode
 import io.ktor.http.Url
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.serialization.Serializable
-import kotlinx.serialization.SerializationException
 
 @Serializable
 data class TandoorTimeoutSettings(
@@ -133,11 +131,10 @@ class TandoorClient(
         try {
             getObject("/")
             return true
-        } catch(e: TandoorRequestsError) {
-            if (e.isTlsException) tlsHandshakeFailed = true
-            if(ignoreAuth) return e.response?.status == HttpStatusCode.Forbidden
-            return false
-        } catch(_: SerializationException) {
+        } catch(e: TandoorApiException) {
+            if((e as? TandoorApiException.Network)?.kind == TandoorApiException.Network.Kind.TLS) tlsHandshakeFailed = true
+            // Parse: something answered, but not a Tandoor API (e.g. a captive portal)
+            if(ignoreAuth) return e.statusCode == HttpStatusCode.Forbidden.value
             return false
         }
     }

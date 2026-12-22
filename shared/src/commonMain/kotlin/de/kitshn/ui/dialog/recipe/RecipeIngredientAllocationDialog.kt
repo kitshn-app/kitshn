@@ -48,6 +48,7 @@ import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.platform.LocalHapticFeedback
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
+import de.kitshn.api.tandoor.TandoorApiException
 import de.kitshn.api.tandoor.TandoorRequestStateState
 import de.kitshn.api.tandoor.model.TandoorIngredient
 import de.kitshn.api.tandoor.model.TandoorStep
@@ -253,7 +254,7 @@ fun RecipeIngredientAllocationDialog(
 
                             if(partialUpdateRequestState.state == TandoorRequestStateState.ERROR) {
                                 // fixing bug
-                                if(partialUpdateRequestState.error != null) if(partialUpdateRequestState.error?.response?.status?.value == 500)
+                                if((partialUpdateRequestState.error as? TandoorApiException)?.statusCode == 500)
                                     return@stepForeach
 
                                 return@launch

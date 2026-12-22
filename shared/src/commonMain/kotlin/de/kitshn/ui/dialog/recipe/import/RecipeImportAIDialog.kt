@@ -49,7 +49,7 @@ import de.kitshn.FileFormats
 import de.kitshn.KitshnViewModel
 import de.kitshn.api.tandoor.TandoorRequestState
 import de.kitshn.api.tandoor.TandoorRequestStateState
-import de.kitshn.api.tandoor.TandoorRequestsError
+import de.kitshn.api.tandoor.UserMessageException
 import de.kitshn.api.tandoor.model.recipe.TandoorRecipe
 import de.kitshn.api.tandoor.rememberTandoorRequestState
 import de.kitshn.api.tandoor.route.TandoorAIImportRoute
@@ -156,11 +156,7 @@ fun RecipeImportAIDialog(
             }
 
             if(response.error) {
-                throw TandoorRequestsError(
-                    null,
-                    null,
-                    overrideMessage = response.msg
-                )
+                throw UserMessageException(response.msg.orEmpty())
             }
 
             state.data.recipeFromSource = response

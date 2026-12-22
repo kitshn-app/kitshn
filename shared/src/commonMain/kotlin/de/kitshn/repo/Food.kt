@@ -2,7 +2,7 @@ package de.kitshn.repo
 
 import co.touchlab.kermit.Logger
 import de.kitshn.AppDatabase
-import de.kitshn.api.tandoor.TandoorRequestsError
+import de.kitshn.api.tandoor.TandoorApiException
 import de.kitshn.api.tandoor.model.TandoorFood
 import de.kitshn.api.tandoor.model.shopping.TandoorShoppingListEntryFood
 import de.kitshn.api.tandoor.model.shopping.TandoorSupermarketCategory
@@ -158,7 +158,7 @@ class FoodRepo(
                 client.food.delete(remoteId)
                 dao.deleteByLocalId(localId)
                 return DeleteResult.Deleted
-            } catch (e: TandoorRequestsError) {
+            } catch (e: TandoorApiException) {
                 if (e.isNetworkFailure) return tombstoneAndDelete(remoteId, row.name, localId)
                 Logger.w(e, tag = repoTag) { "Server refused to delete food (remoteId=$remoteId)" }
                 return DeleteResult.InUse
@@ -207,7 +207,7 @@ class FoodRepo(
             val updated = client.food.updateSupermarketCategory(remoteFood, remoteCategory)
             upsertAll(listOf(updated))
             retrieve(id) ?: updated
-        } catch (e: TandoorRequestsError) {
+        } catch (e: TandoorApiException) {
             Logger.w(
                 e,
                 tag = repoTag
@@ -231,7 +231,7 @@ class FoodRepo(
             try {
                 client.food.delete(tombstone.remoteId)
                 dao.deletePendingDelete(tombstone.remoteId)
-            } catch (e: TandoorRequestsError) {
+            } catch (e: TandoorApiException) {
                 if (e.isNetworkFailure) continue
                 Logger.w(e, tag = repoTag) {
                     "Server refused food delete Food (remoteId=${tombstone.remoteId}). Clearing tombstone..."
@@ -246,7 +246,7 @@ class FoodRepo(
         for (stub in dao.getPendingCreates()) {
             val server = try {
                 client.food.create(stub.name)
-            } catch (e: TandoorRequestsError) {
+            } catch (e: TandoorApiException) {
                 Logger.w(e, tag = repoTag) { "Failed pending create for localId=${stub.localId}" }
                 continue
             }
@@ -303,7 +303,7 @@ class FoodRepo(
         val client = session.client ?: return
         try {
             upsertAll(listOf(client.food.get(remoteId)))
-        } catch (e: TandoorRequestsError) {
+        } catch (e: TandoorApiException) {
             Logger.e(e, tag = repoTag) { "Failed to sync food remoteId=$remoteId" }
         }
     }

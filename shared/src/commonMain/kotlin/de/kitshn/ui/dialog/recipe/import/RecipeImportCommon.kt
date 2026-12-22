@@ -43,7 +43,7 @@ import androidx.compose.ui.unit.dp
 import coil3.compose.AsyncImage
 import de.kitshn.api.tandoor.TandoorRequestState
 import de.kitshn.api.tandoor.TandoorRequestStateState
-import de.kitshn.api.tandoor.TandoorRequestsError
+import de.kitshn.api.tandoor.UserMessageException
 import de.kitshn.api.tandoor.model.recipe.TandoorRecipe
 import de.kitshn.api.tandoor.model.recipe.TandoorRecipeFromSource
 import de.kitshn.ui.component.settings.SettingsListItemPosition
@@ -100,11 +100,7 @@ class RecipeImportCommonStateData {
         onDismiss: () -> Unit
     ) {
         if(recipeFromSource!!.recipe!!.name.isBlank()) {
-            throw TandoorRequestsError(
-                null,
-                null,
-                overrideMessage = getString(Res.string.error_recipe_name_required)
-            )
+            throw UserMessageException(getString(Res.string.error_recipe_name_required))
         }
 
         if(url.isNotBlank()) {

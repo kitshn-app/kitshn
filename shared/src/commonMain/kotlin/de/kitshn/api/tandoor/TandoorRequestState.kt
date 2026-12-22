@@ -36,9 +36,17 @@ enum class TandoorRequestStateState {
     }
 }
 
+/**
+ * A message for the user that isn't an API failure (e.g. "recipe name required"), shown in the
+ * same error dialog as [TandoorApiException]s when thrown inside [TandoorRequestState.wrapRequest].
+ */
+class UserMessageException(message: String, cause: Throwable? = null) : Exception(message, cause)
+
 class TandoorRequestState {
     var state by mutableStateOf(TandoorRequestStateState.IDLE)
-    var error by mutableStateOf<TandoorRequestsError?>(null)
+
+    /** a [TandoorApiException] or [UserMessageException] */
+    var error by mutableStateOf<Exception?>(null)
 
     suspend fun <T> wrapRequest(request: suspend () -> T): T? {
         error = null
@@ -51,9 +59,11 @@ class TandoorRequestState {
             return value
         } catch(e: CancellationException) {
             throw e
-        } catch(e: TandoorRequestsError) {
+        } catch(e: TandoorApiException) {
             Logger.e("TandoorRequestState.kt", e)
-            Logger.e("TandoorRequestState.kt", e.throwable)
+            error = e
+            state = TandoorRequestStateState.ERROR
+        } catch(e: UserMessageException) {
             error = e
             state = TandoorRequestStateState.ERROR
         }

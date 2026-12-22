@@ -11,7 +11,7 @@ import androidx.sqlite.SQLiteException
 import co.touchlab.kermit.Logger
 import de.kitshn.api.tandoor.TandoorClient
 import de.kitshn.api.tandoor.TandoorCredentials
-import de.kitshn.api.tandoor.TandoorRequestsError
+import de.kitshn.api.tandoor.TandoorApiException
 import de.kitshn.crash.reportHandledException
 import de.kitshn.repo.FoodRepo
 import de.kitshn.repo.ShoppingListRepo
@@ -154,8 +154,8 @@ class KitshnViewModel(
 
             try {
                 session.client!!.serverSettings.current()
-            } catch(e: TandoorRequestsError) {
-                if(e.response?.status == HttpStatusCode.NotFound) {
+            } catch(e: TandoorApiException) {
+                if(e.statusCode == HttpStatusCode.NotFound.value) {
                     navHostController?.navigate("alert/outdatedV1Instance") {
                         popUpTo("main") {
                             inclusive = true

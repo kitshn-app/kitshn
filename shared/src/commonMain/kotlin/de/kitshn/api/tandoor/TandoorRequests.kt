@@ -11,38 +11,18 @@ import io.ktor.client.request.setBody
 import io.ktor.client.request.url
 import io.ktor.client.statement.HttpResponse
 import io.ktor.client.statement.readRawBytes
-import io.ktor.client.statement.request
 import io.ktor.http.ContentType
 import io.ktor.http.HttpMethod
 import io.ktor.http.contentType
+import kotlinx.serialization.SerializationException
 import kotlinx.serialization.json.JsonArray
 import kotlinx.serialization.json.JsonObject
 
-class TandoorRequestsError(
-    val throwable: Throwable?,
-    val response: HttpResponse?,
-    private val additionalText: String = "",
-    val overrideMessage: String? = null,
-    /** start of the error response body; Tandoor usually explains the refusal there */
-    val responseBody: String? = null
-) : Exception(throwable) {
-    override val message: String
-        get() = overrideMessage ?: ((
-                throwable?.message
-                    ?: buildString {
-                        append("${response?.request?.method?.value} ${response?.request?.url} | ${response?.status}")
-                        if(!responseBody.isNullOrBlank()) append(" | $responseBody")
-                    }
-                ) + additionalText)
-
-    /** HTTP status code if the server answered */
-    val statusCode: Int? get() = response?.status?.value
-
-    /** Server answered with 4xx/5xx — reachable, but refused. */
-    val isServerRefused: Boolean get() = response != null
-
-    /** No response at all — transport failure (DNS, connect, timeout, TLS, …). */
-    val isNetworkFailure: Boolean get() = response == null
+/** Unreadable responses become [TandoorApiException.Parse] instead of crashing the caller. */
+private inline fun <reified T> decodeOrThrowParse(text: String): T = try {
+    json.decodeFromString(text)
+} catch(e: SerializationException) {
+    throw TandoorApiException.Parse(e)
 }
 
 /** Endpoints are relative to `/api`; a leading `@` makes them relative to the instance root. */
@@ -52,7 +32,8 @@ private fun TandoorClient.resolveUrl(endpoint: String) = if(endpoint.startsWith(
     "${credentials.instanceUrl}/api${endpoint}"
 }
 
-// auth, timeouts, logging and error mapping are handled by installTandoor()
+// auth, timeouts, logging and error mapping are handled by installTandoor();
+// a 4xx/5xx response throws TandoorApiException.Http unless acceptAnyStatus() is set
 suspend fun TandoorClient.reqAny(
     endpoint: String,
     _method: HttpMethod,
@@ -75,31 +56,17 @@ suspend fun TandoorClient.reqArray(
     endpoint: String,
     method: HttpMethod,
     data: JsonArray? = null
-): JsonArray {
-    return json.decodeFromString(
-        reqAny(
-            endpoint,
-            method,
-            data?.toString(),
-            ContentType.Application.Json
-        ).readRawBytes().decodeToString()
-    )
-}
+): JsonArray = decodeOrThrowParse(
+    reqAny(endpoint, method, data?.toString(), ContentType.Application.Json).readRawBytes().decodeToString()
+)
 
 suspend fun TandoorClient.reqObject(
     endpoint: String,
     method: HttpMethod,
     data: JsonObject? = null
-): JsonObject {
-    return json.decodeFromString(
-        reqAny(
-            endpoint,
-            method,
-            data?.toString(),
-            ContentType.Application.Json
-        ).readRawBytes().decodeToString()
-    )
-}
+): JsonObject = decodeOrThrowParse(
+    reqAny(endpoint, method, data?.toString(), ContentType.Application.Json).readRawBytes().decodeToString()
+)
 
 suspend fun TandoorClient.reqByteArray(
     endpoint: String,

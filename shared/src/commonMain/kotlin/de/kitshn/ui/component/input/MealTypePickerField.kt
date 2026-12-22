@@ -50,7 +50,7 @@ import androidx.compose.ui.text.input.VisualTransformation
 import androidx.compose.ui.unit.dp
 import co.touchlab.kermit.Logger
 import de.kitshn.api.tandoor.TandoorClient
-import de.kitshn.api.tandoor.TandoorRequestsError
+import de.kitshn.api.tandoor.TandoorApiException
 import de.kitshn.api.tandoor.model.TandoorMealType
 import de.kitshn.ui.dialog.mealtype.MealTypeCreationAndEditDialog
 import de.kitshn.ui.dialog.mealtype.rememberMealTypeCreationAndEditDialogState
@@ -85,7 +85,7 @@ fun BaseMealTypePickerField(
                 mealTypeList.clear()
                 mealTypeList.addAll(mealTypes.sortedWith(compareBy({ it.order }, { it.time })))
             }
-        } catch(e: TandoorRequestsError) {
+        } catch(e: TandoorApiException) {
             Logger.e("MealTypePickerField.kt", e)
         }
     }

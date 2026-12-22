@@ -91,15 +91,15 @@ fun TandoorRequestErrorDialog(
                             contentPadding = PaddingValues(8.dp),
                             verticalArrangement = Arrangement.spacedBy(16.dp)
                         ) {
-                            if(state.error?.throwable?.message != null) item {
+                            if(state.error?.cause?.message != null) item {
                                 Text(
-                                    text = state.error?.throwable?.message ?: ""
+                                    text = state.error?.cause?.message ?: ""
                                 )
                             }
 
-                            if(state.error?.throwable != null) item {
+                            if(state.error?.cause != null) item {
                                 Text(
-                                    text = state.error?.throwable?.stackTraceToString() ?: ""
+                                    text = state.error?.cause?.stackTraceToString() ?: ""
                                 )
 
                                 HorizontalDivider(Modifier.padding(top = 16.dp, bottom = 16.dp))
@@ -124,7 +124,7 @@ fun TandoorRequestErrorDialog(
         dismissButton = {
             if(crashReportHandler != null) IconButton(
                 onClick = {
-                    state.error?.let { crashReportHandler(it.throwable ?: it) }
+                    state.error?.let { crashReportHandler(it.cause ?: it) }
                 },
             ) {
                 Icon(

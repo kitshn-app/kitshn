@@ -4,7 +4,7 @@ package de.kitshn.repo
 
 import androidx.sqlite.SQLiteException
 import co.touchlab.kermit.Logger
-import de.kitshn.api.tandoor.TandoorRequestsError
+import de.kitshn.api.tandoor.TandoorApiException
 import de.kitshn.db.dao.RepoMetaDao
 import de.kitshn.db.entity.RepoMetaEntity
 import kotlinx.coroutines.flow.MutableStateFlow
@@ -137,12 +137,12 @@ abstract class SyncableRepo(
         if (withinReconcileInterval()) return
         try {
             executeReconcile(selectStrategy())
-        } catch (e: TandoorRequestsError) {
+        } catch (e: TandoorApiException) {
             logSyncFailure(e, "reconcile")
         }
     }
 
-    protected fun logSyncFailure(e: TandoorRequestsError, action: String) {
+    protected fun logSyncFailure(e: TandoorApiException, action: String) {
         if (e.isNetworkFailure) {
             Logger.w(tag = repoTag) { "$repoMetaName $action skipped: offline" }
         } else {
@@ -199,7 +199,7 @@ abstract class SyncableRepo(
         try {
             if (withinReconcileInterval()) return
             executeReconcile(selectStrategy())
-        } catch (e: TandoorRequestsError) {
+        } catch (e: TandoorApiException) {
             logSyncFailure(e, "reconcile")
         } catch (e: SQLiteException) {
             handleLocalDatabaseError(e, "reconcile")
@@ -233,7 +233,7 @@ abstract class SyncableRepo(
                         lastReconciledAt = Clock.System.now().toEpochMilliseconds(),
                     )
                 }
-            } catch (e: TandoorRequestsError) {
+            } catch (e: TandoorApiException) {
                 logSyncFailure(e, "reconcileInteractive")
             } catch (e: SQLiteException) {
                 handleLocalDatabaseError(e, "reconcileInteractive")

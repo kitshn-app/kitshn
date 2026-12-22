@@ -1,6 +1,6 @@
 package de.kitshn.taste
 
-import de.kitshn.api.tandoor.TandoorRequestsError
+import de.kitshn.api.tandoor.TandoorApiException
 import io.ktor.http.HttpStatusCode
 import kotlin.test.Test
 import kotlin.test.assertEquals
@@ -25,8 +25,8 @@ class PantryTaste {
         assertTrue(food.list(query = name, pageSize = 20).results.any { it.id == created.id })
 
         food.delete(created.id)
-        val error = assertFailsWith<TandoorRequestsError> { food.get(created.id) }
-        assertEquals(HttpStatusCode.NotFound, error.response?.status)
+        val error = assertFailsWith<TandoorApiException> { food.get(created.id) }
+        assertEquals(HttpStatusCode.NotFound.value, error.statusCode)
     }
 
     @Test
@@ -63,7 +63,7 @@ class PantryTaste {
         assertTrue(unit.listAll().results.any { it.id == created.id })
 
         unit.delete(created.id)
-        assertFailsWith<TandoorRequestsError> { unit.retrieve(created.id) }
+        assertFailsWith<TandoorApiException> { unit.retrieve(created.id) }
     }
 
     @Test

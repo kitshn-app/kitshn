@@ -2,7 +2,7 @@ package de.kitshn.repo
 
 import co.touchlab.kermit.Logger
 import de.kitshn.AppDatabase
-import de.kitshn.api.tandoor.TandoorRequestsError
+import de.kitshn.api.tandoor.TandoorApiException
 import de.kitshn.api.tandoor.model.shopping.TandoorShoppingList
 import de.kitshn.db.entity.toEntity
 import de.kitshn.db.entity.toModel
@@ -49,7 +49,7 @@ class ShoppingListRepo(
             dao.upsertAll(remote.map { it.toEntity() })
             dao.deleteSyncedNotIn(remote.map { it.id })
             ReconcileResult(nextPage = 1)
-        } catch (e: TandoorRequestsError) {
+        } catch (e: TandoorApiException) {
             logSyncFailure(e, "reconcile")
             null
         }

@@ -10,7 +10,7 @@ import co.touchlab.kermit.Logger
 import coil3.request.ImageRequest
 import coil3.request.crossfade
 import de.kitshn.api.tandoor.TandoorClient
-import de.kitshn.api.tandoor.TandoorRequestsError
+import de.kitshn.api.tandoor.TandoorApiException
 import de.kitshn.api.tandoor.delete
 import de.kitshn.api.tandoor.model.recipe.TandoorRecipe
 import de.kitshn.api.tandoor.model.recipe.TandoorStepRecipeData
@@ -140,7 +140,7 @@ class TandoorStep(
 
         try {
             return client!!.recipe.retrieve(step_recipe!!)
-        } catch(e: TandoorRequestsError) {
+        } catch(e: TandoorApiException) {
             Logger.e("TandoorStep.kt", e)
             return null
         }

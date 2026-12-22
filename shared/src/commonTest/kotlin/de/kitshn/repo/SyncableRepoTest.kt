@@ -3,7 +3,7 @@
 package de.kitshn.repo
 
 import androidx.sqlite.SQLiteException
-import de.kitshn.api.tandoor.TandoorRequestsError
+import de.kitshn.api.tandoor.TandoorApiException
 import de.kitshn.db.dao.RepoMetaDao
 import de.kitshn.db.entity.RepoMetaEntity
 import kotlinx.coroutines.test.runTest
@@ -192,7 +192,7 @@ class SyncableRepoTest {
     @Test
     fun requestErrorsAreSwallowedAndMetaIsUntouched() = runTest {
         val repo = FakeRepo(dao)
-        repo.failWith = TandoorRequestsError(IOException("offline"), null)
+        repo.failWith = TandoorApiException.Network(TandoorApiException.Network.Kind.UNREACHABLE, IOException("offline"))
 
         repo.reconcile()
         repo.reconcileInteractive()

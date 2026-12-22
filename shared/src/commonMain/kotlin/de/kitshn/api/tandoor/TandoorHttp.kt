@@ -10,6 +10,7 @@ import io.ktor.client.plugins.HttpTimeoutCapability
 import io.ktor.client.plugins.api.createClientPlugin
 import io.ktor.client.plugins.contentnegotiation.ContentNegotiation
 import io.ktor.client.plugins.timeout
+import io.ktor.client.request.HttpRequestBuilder
 import io.ktor.client.statement.bodyAsText
 import io.ktor.http.HeadersBuilder
 import io.ktor.http.HttpHeaders
@@ -56,20 +57,25 @@ internal fun HttpClientConfig<*>.installTandoor(client: TandoorClient) {
 
             val body = runCatching { response.bodyAsText().take(MAX_ERROR_BODY_LENGTH) }.getOrNull()
             Logger.w(TAG) { TandoorHttpLog.response(request.method.value, request.url, status, millis, body) }
-            throw TandoorRequestsError(null, response, responseBody = body)
+            if(request.attributes.contains(AcceptAnyStatusKey)) return@validateResponse
+
+            throw TandoorApiException.Http(response.status, request.method, request.url.encodedPath, body)
         }
 
         handleResponseExceptionWithRequest { cause, request ->
-            if(cause is TandoorRequestsError || cause is CancellationException) return@handleResponseExceptionWithRequest
-            // parsing problems are not connectivity problems
-            if(cause is SerializationException || cause is ContentConvertException) return@handleResponseExceptionWithRequest
+            if(cause is TandoorApiException || cause is CancellationException) return@handleResponseExceptionWithRequest
             if(!client.isInstanceRequest(request.url)) return@handleResponseExceptionWithRequest
+
+            // Tandoor answered, but the body couldn't be read (body<T>()) — not a connectivity problem
+            if(cause is SerializationException || cause is ContentConvertException) {
+                throw TandoorApiException.Parse(cause)
+            }
 
             Logger.w(TAG) {
                 TandoorHttpLog.failure(request.method.value, request.url, request.attributes.elapsedMillis(), cause)
             }
             client.reportCallNetworkFailure()
-            throw TandoorRequestsError(cause, null)
+            throw TandoorApiException.Network(cause.toNetworkFailureKind(), cause)
         }
     }
 }
@@ -103,6 +109,15 @@ internal val TandoorRequestPlugin = createClientPlugin("TandoorRequest", ::Tando
 }
 
 private val RequestStartKey = AttributeKey<TimeMark>("TandoorRequestStart")
+private val AcceptAnyStatusKey = AttributeKey<Unit>("TandoorAcceptAnyStatus")
+
+/**
+ * Lets the caller inspect 4xx/5xx responses itself instead of getting a
+ * [TandoorApiException.Http] (e.g. the allauth login reads cookies from a 401).
+ */
+fun HttpRequestBuilder.acceptAnyStatus() {
+    attributes.put(AcceptAnyStatusKey, Unit)
+}
 
 private fun Attributes.elapsedMillis(): Long? = getOrNull(RequestStartKey)?.elapsedNow()?.inWholeMilliseconds
 

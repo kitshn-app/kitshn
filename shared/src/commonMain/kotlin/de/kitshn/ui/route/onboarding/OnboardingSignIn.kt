@@ -97,7 +97,7 @@ import de.kitshn.api.tandoor.TandoorCredentialsCustomHeader
 import de.kitshn.api.tandoor.TandoorCredentialsToken
 import de.kitshn.api.tandoor.TandoorRequestState
 import de.kitshn.api.tandoor.TandoorRequestStateState
-import de.kitshn.api.tandoor.TandoorRequestsError
+import de.kitshn.api.tandoor.UserMessageException
 import de.kitshn.api.tandoor.rememberTandoorRequestState
 import de.kitshn.crash.crashReportHandler
 import de.kitshn.platformDetails
@@ -323,7 +323,7 @@ fun RouteOnboardingSignIn(
                         return@wrapRequest
                     }
 
-                    throw TandoorRequestsError(null, null, overrideMessage = "Login failed: server did not return a token")
+                    throw UserMessageException("Login failed: server did not return a token")
                 }
             }
 

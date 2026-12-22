@@ -1,7 +1,7 @@
 package de.kitshn.repo
 
 import de.kitshn.AppDatabase
-import de.kitshn.api.tandoor.TandoorRequestsError
+import de.kitshn.api.tandoor.TandoorApiException
 import de.kitshn.api.tandoor.model.shopping.TandoorSupermarket
 import de.kitshn.db.entity.SupermarketCategoryToSupermarketEntity
 import de.kitshn.db.entity.toEntity
@@ -74,7 +74,7 @@ class SupermarketRepo(
             }
 
             ReconcileResult(nextPage = 1)
-        } catch (e: TandoorRequestsError) {
+        } catch (e: TandoorApiException) {
             logSyncFailure(e, "reconcile")
             null
         }

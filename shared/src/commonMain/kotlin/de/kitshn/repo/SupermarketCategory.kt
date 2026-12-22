@@ -2,7 +2,7 @@ package de.kitshn.repo
 
 import co.touchlab.kermit.Logger
 import de.kitshn.AppDatabase
-import de.kitshn.api.tandoor.TandoorRequestsError
+import de.kitshn.api.tandoor.TandoorApiException
 import de.kitshn.api.tandoor.model.shopping.TandoorSupermarketCategory
 import de.kitshn.db.entity.SupermarketCategoryEntity
 import de.kitshn.db.entity.SupermarketCategoryPendingDeleteEntity
@@ -77,7 +77,7 @@ class SupermarketCategoryRepo(
                 client.supermarket.deleteCategory(remoteId)
                 dao.deleteByLocalId(localId)
                 return
-            } catch (e: TandoorRequestsError) {
+            } catch (e: TandoorApiException) {
                 if (!e.isNetworkFailure) {
                     Logger.w(e, tag = repoTag) {
                         "Server refused category delete remoteId=$remoteId; dropping local row"
@@ -98,7 +98,7 @@ class SupermarketCategoryRepo(
             try {
                 client.supermarket.deleteCategory(tombstone.remoteId)
                 dao.deletePendingDelete(tombstone.remoteId)
-            } catch (e: TandoorRequestsError) {
+            } catch (e: TandoorApiException) {
                 if (e.isNetworkFailure) continue
                 Logger.w(e, tag = repoTag) {
                     "Server refused category delete remoteId=${tombstone.remoteId}; clearing tombstone"
@@ -120,7 +120,7 @@ class SupermarketCategoryRepo(
             val keepIds = resp.results.mapNotNull { it.id }.filter { it !in tombstoned }
             dao.deleteSyncedNotIn(keepIds)
             ReconcileResult(nextPage = 1)
-        } catch (e: TandoorRequestsError) {
+        } catch (e: TandoorApiException) {
             logSyncFailure(e, "reconcile")
             null
         }
@@ -141,7 +141,7 @@ class SupermarketCategoryRepo(
                 val resp = client.supermarket.retrieveCategory(remoteId)
                 upsertAll(listOf(resp))
             }
-        } catch (e: TandoorRequestsError) {
+        } catch (e: TandoorApiException) {
             Logger.w(e, tag = repoTag) { "Failed item sync localId=$localId" }
         }
     }

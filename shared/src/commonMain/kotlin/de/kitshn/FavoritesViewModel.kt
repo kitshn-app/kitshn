@@ -5,7 +5,7 @@ import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import de.kitshn.api.tandoor.TandoorClient
 import de.kitshn.api.tandoor.TandoorRequestState
-import de.kitshn.api.tandoor.TandoorRequestsError
+import de.kitshn.api.tandoor.TandoorApiException
 import de.kitshn.api.tandoor.model.TandoorRecipeBook
 import de.kitshn.api.tandoor.model.recipe.TandoorRecipeOverview
 import kitshn.shared.generated.resources.Res
@@ -53,7 +53,7 @@ class FavoritesViewModel : ViewModel() {
             _favoritesBookId = favoritesBook.id
 
             return favoritesBook
-        } catch(e: TandoorRequestsError) {
+        } catch(e: TandoorApiException) {
             return null
         }
     }

@@ -3,7 +3,7 @@
 package de.kitshn.repo
 
 import androidx.sqlite.SQLiteException
-import de.kitshn.api.tandoor.TandoorRequestsError
+import de.kitshn.api.tandoor.TandoorApiException
 import de.kitshn.db.dao.RepoMetaDao
 import kotlin.time.Clock
 import kotlin.time.Duration
@@ -34,7 +34,7 @@ abstract class DeltaSyncableRepo(
         if (withinDeltaInterval()) return
         try {
             executeDeltaSync(deltaMaxPages)
-        } catch (e: TandoorRequestsError) {
+        } catch (e: TandoorApiException) {
             logSyncFailure(e, "deltaSync")
         }
     }
@@ -45,7 +45,7 @@ abstract class DeltaSyncableRepo(
         try {
             if (withinDeltaInterval()) return
             executeDeltaSync(maxPages)
-        } catch (e: TandoorRequestsError) {
+        } catch (e: TandoorApiException) {
             logSyncFailure(e, "deltaSync")
         } catch (e: SQLiteException) {
             handleLocalDatabaseError(e, "deltaSync")

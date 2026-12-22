@@ -65,7 +65,7 @@ import de.kitshn.api.import.SocialMediaImportScriptResponse
 import de.kitshn.api.import.runSocialMediaImportScript
 import de.kitshn.api.tandoor.TandoorRequestState
 import de.kitshn.api.tandoor.TandoorRequestStateState
-import de.kitshn.api.tandoor.TandoorRequestsError
+import de.kitshn.api.tandoor.UserMessageException
 import de.kitshn.api.tandoor.model.recipe.TandoorRecipe
 import de.kitshn.api.tandoor.rememberTandoorRequestState
 import de.kitshn.api.tandoor.route.TandoorAIProvider
@@ -241,11 +241,7 @@ fun RecipeImportSocialMediaDialog(
             }
 
             if(response.error) {
-                throw TandoorRequestsError(
-                    null,
-                    null,
-                    overrideMessage = response.msg
-                )
+                throw UserMessageException(response.msg.orEmpty())
             }
 
             response.recipe?.sourceUrl = state.data.url
@@ -287,11 +283,7 @@ fun RecipeImportSocialMediaDialog(
                     scriptResponse = webViewNavigator.runSocialMediaImportScript()
                 }
                 scriptResponse
-            } ?: throw TandoorRequestsError(
-                null,
-                null,
-                overrideMessage = getString(Res.string.error_social_media_post_unavailable)
-            )
+            } ?: throw UserMessageException(getString(Res.string.error_social_media_post_unavailable))
 
             if(response.imageURL != null) {
                 val imageUrl = response.imageURL

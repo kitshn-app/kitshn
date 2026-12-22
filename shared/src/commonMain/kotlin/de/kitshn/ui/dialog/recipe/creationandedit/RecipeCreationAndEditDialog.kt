@@ -39,7 +39,7 @@ import androidx.compose.ui.unit.dp
 import de.kitshn.TestTagRepository
 import de.kitshn.api.tandoor.TandoorClient
 import de.kitshn.api.tandoor.TandoorRequestStateState
-import de.kitshn.api.tandoor.TandoorRequestsError
+import de.kitshn.api.tandoor.TandoorApiException
 import de.kitshn.api.tandoor.model.TandoorKeyword
 import de.kitshn.api.tandoor.model.recipe.TandoorRecipe
 import de.kitshn.api.tandoor.rememberTandoorRequestState
@@ -269,7 +269,7 @@ fun RecipeCreationAndEditDialog(
 
         try {
             creationState.recipe = client.recipe.create()
-        } catch(e: TandoorRequestsError) {
+        } catch(e: TandoorApiException) {
             creationState.dismiss()
         }
     }
