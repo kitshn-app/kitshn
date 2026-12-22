@@ -24,6 +24,8 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.input.nestedscroll.nestedScroll
 import androidx.compose.ui.unit.dp
+import co.touchlab.kermit.Logger
+import de.kitshn.api.tandoor.TandoorApiException
 import de.kitshn.api.tandoor.TandoorClient
 import de.kitshn.api.tandoor.model.TandoorMealPlan
 import de.kitshn.parseTandoorDate
@@ -116,12 +118,18 @@ fun RouteMainSubrouteMealplanScaffoldContent(
                             }
                         ) {
                             coroutineScope.launch {
-                                val userPreference = client.userPreference.fetch()
+                                // open the dialog anyway (e.g. offline), just without a default meal type
+                                val defaultMealTypeId = try {
+                                    client.userPreference.fetch().default_meal_type?.id
+                                } catch(e: TandoorApiException) {
+                                    Logger.w("MealplanScaffoldContent.kt", e)
+                                    null
+                                }
 
                                 creationDialogState.open(
                                     MealPlanCreationAndEditDefaultValues(
                                         startDate = day,
-                                        mealTypeId = userPreference.default_meal_type?.id
+                                        mealTypeId = defaultMealTypeId
                                     )
                                 )
                             }

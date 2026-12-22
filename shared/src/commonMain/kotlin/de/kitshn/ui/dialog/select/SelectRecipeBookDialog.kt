@@ -27,6 +27,8 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalSoftwareKeyboardController
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.window.DialogProperties
+import co.touchlab.kermit.Logger
+import de.kitshn.api.tandoor.TandoorApiException
 import de.kitshn.api.tandoor.TandoorClient
 import de.kitshn.api.tandoor.model.TandoorRecipeBook
 import de.kitshn.removeIf
@@ -127,7 +129,11 @@ fun RecipeBookSearchBar(
     // fetch recipeBooks, if empty
     LaunchedEffect(Unit) {
         if(client.container.recipeBook.size != 0) return@LaunchedEffect
-        client.recipeBook.list()
+        try {
+            client.recipeBook.list()
+        } catch(e: TandoorApiException) {
+            Logger.w("SelectRecipeBookDialog.kt", e)
+        }
     }
 
     val searchResults = remember { mutableStateListOf<TandoorRecipeBook>() }

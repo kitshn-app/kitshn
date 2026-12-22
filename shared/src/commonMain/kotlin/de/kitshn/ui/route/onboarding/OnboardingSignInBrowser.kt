@@ -25,11 +25,13 @@ import androidx.compose.ui.draw.clip
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import androidx.savedstate.read
+import co.touchlab.kermit.Logger
 import com.multiplatform.webview.web.LoadingState
 import com.multiplatform.webview.web.WebView
 import com.multiplatform.webview.web.rememberWebViewNavigator
 import com.multiplatform.webview.web.rememberWebViewState
 import de.kitshn.Platforms
+import de.kitshn.api.tandoor.TandoorApiException
 import de.kitshn.api.tandoor.TandoorClient
 import de.kitshn.api.tandoor.TandoorCredentials
 import de.kitshn.platformDetails
@@ -159,9 +161,14 @@ fun RouteOnboardingSignInBrowser(
 
                         if(!result) return@launch
 
-                        client.user.get()?.let {
-                            credentials.username = it.display_name
-                            p.vm.signIn(client, credentials)
+                        try {
+                            client.user.get()?.let {
+                                credentials.username = it.display_name
+                                p.vm.signIn(client, credentials)
+                            }
+                        } catch(e: TandoorApiException) {
+                            // stay in the web view; the next page load checks again
+                            Logger.w("OnboardingSignInBrowser.kt", e)
                         }
                     }
                 }

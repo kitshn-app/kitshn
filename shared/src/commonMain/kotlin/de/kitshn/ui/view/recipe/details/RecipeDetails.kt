@@ -92,6 +92,7 @@ import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.text.withStyle
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
+import co.touchlab.kermit.Logger
 import coil3.compose.AsyncImage
 import com.eygraber.uri.Uri
 import de.kitshn.KITSHN_KEYWORD_FLAG_PREFIX
@@ -99,6 +100,7 @@ import de.kitshn.KITSHN_KEYWORD_FLAG__HIDE_INGREDIENT_ALLOCATION_ACTION_CHIP
 import de.kitshn.KITSHN_KEYWORD_FLAG__HIDE_INGREDIENT_ALLOCATION_ACTION_CHIP_DESC
 import de.kitshn.KeepScreenOn
 import de.kitshn.TestTagRepository
+import de.kitshn.api.tandoor.TandoorApiException
 import de.kitshn.api.tandoor.TandoorClient
 import de.kitshn.api.tandoor.TandoorRequestState
 import de.kitshn.api.tandoor.model.TandoorIngredient
@@ -580,13 +582,19 @@ fun ViewRecipeDetails(
                                 },
                                 onAddToMealPlan = {
                                     coroutineScope.launch {
-                                        val userPreference = client.userPreference.fetch()
+                                        // open the dialog anyway (e.g. offline), just without a default meal type
+                                        val defaultMealTypeId = try {
+                                            client.userPreference.fetch().default_meal_type?.id
+                                        } catch(e: TandoorApiException) {
+                                            Logger.w("RecipeDetails.kt", e)
+                                            null
+                                        }
 
                                         mealPlanCreationDialogState.open(
                                             MealPlanCreationAndEditDefaultValues(
                                                 recipeId = recipeOverview.id,
                                                 servings = recipeOverview.servings.toDouble(),
-                                                mealTypeId = userPreference.default_meal_type?.id
+                                                mealTypeId = defaultMealTypeId
                                             )
                                         )
                                     }

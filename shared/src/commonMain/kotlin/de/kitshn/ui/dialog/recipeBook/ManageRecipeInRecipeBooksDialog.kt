@@ -39,6 +39,8 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalSoftwareKeyboardController
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.window.DialogProperties
+import co.touchlab.kermit.Logger
+import de.kitshn.api.tandoor.TandoorApiException
 import de.kitshn.api.tandoor.TandoorClient
 import de.kitshn.api.tandoor.model.TandoorRecipeBook
 import de.kitshn.api.tandoor.rememberTandoorRequestState
@@ -116,7 +118,11 @@ fun ManageRecipeInRecipeBooksDialog(
             state.selectedRecipeBooks.firstOrNull { it.id == book.id } == null
         }.forEach {
             coroutineScope.launch {
-                it.entryByRecipeId[state.recipeId.value]?.delete()
+                try {
+                    it.entryByRecipeId[state.recipeId.value]?.delete()
+                } catch(e: TandoorApiException) {
+                    Logger.w("ManageRecipeInRecipeBooksDialog.kt", e)
+                }
             }
         }
 
@@ -124,8 +130,10 @@ fun ManageRecipeInRecipeBooksDialog(
             state.defaultSelectedRecipeBooks.firstOrNull { it.id == book.id } == null
         }.forEach {
             coroutineScope.launch {
-                state.recipeId.value?.let { id ->
-                    it.createEntry(id)
+                try {
+                    state.recipeId.value?.let { id -> it.createEntry(id) }
+                } catch(e: TandoorApiException) {
+                    Logger.w("ManageRecipeInRecipeBooksDialog.kt", e)
                 }
             }
         }

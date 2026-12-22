@@ -38,6 +38,8 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalSoftwareKeyboardController
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.window.DialogProperties
+import co.touchlab.kermit.Logger
+import de.kitshn.api.tandoor.TandoorApiException
 import de.kitshn.api.tandoor.TandoorClient
 import de.kitshn.api.tandoor.route.TandoorUser
 import de.kitshn.removeIf
@@ -228,7 +230,13 @@ fun UserSearchBar(
     }
 
     val availableUsers = remember { mutableStateListOf<TandoorUser>() }
-    LaunchedEffect(Unit) { availableUsers.addAll(client.user.getUsers()) }
+    LaunchedEffect(Unit) {
+        try {
+            availableUsers.addAll(client.user.getUsers())
+        } catch(e: TandoorApiException) {
+            Logger.w("SelectMultipleUsersDialog.kt", e)
+        }
+    }
 
     val searchResults = remember { mutableStateListOf<TandoorUser>() }
     LaunchedEffect(availableUsers.toList(), search) {

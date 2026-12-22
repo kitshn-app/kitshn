@@ -460,25 +460,31 @@ fun MealPlanCreationAndEditDialog(
                         if(mealPlan != null) {
                             if(addToShopping && recipeId != null) {
                                 if(reviewAddToShopping) {
-                                    recipeAddToShoppingDialogRecipe = client.recipe.retrieve(recipeId!!)
-                                    recipeAddToShoppingDialogMealPlan = mealPlan
+                                    val recipe = requestRecipeAddToShoppingState.wrapRequest {
+                                        client.recipe.retrieve(recipeId!!)
+                                    }
 
-                                    recipeAddToShoppingDialogState.open(
-                                        recipe = recipeAddToShoppingDialogRecipe!!,
-                                        servings = servings!!
-                                    )
-                                    return@launch
-                                }
+                                    if(recipe != null) {
+                                        recipeAddToShoppingDialogRecipe = recipe
+                                        recipeAddToShoppingDialogMealPlan = mealPlan
 
-                                requestRecipeAddToShoppingState.wrapRequest {
-                                    val recipe = client.recipe.retrieve(recipeId!!)
-                                    recipe.addToShopping(
-                                        entries = recipe.steps
-                                            .flatMap { it.ingredients }
-                                            .filter { it.food != null && !it.food.ignore_shopping },
-                                        servings = servings!!,
-                                        mealplan = mealPlan
-                                    )
+                                        recipeAddToShoppingDialogState.open(
+                                            recipe = recipe,
+                                            servings = servings!!
+                                        )
+                                        return@launch
+                                    }
+                                } else {
+                                    requestRecipeAddToShoppingState.wrapRequest {
+                                        val recipe = client.recipe.retrieve(recipeId!!)
+                                        recipe.addToShopping(
+                                            entries = recipe.steps
+                                                .flatMap { it.ingredients }
+                                                .filter { it.food != null && !it.food.ignore_shopping },
+                                            servings = servings!!,
+                                            mealplan = mealPlan
+                                        )
+                                    }
                                 }
 
                                 hapticFeedback.handleTandoorRequestState(requestRecipeAddToShoppingState)

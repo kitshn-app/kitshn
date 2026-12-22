@@ -28,6 +28,8 @@ import androidx.compose.ui.graphics.Shape
 import androidx.compose.ui.platform.LocalFocusManager
 import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.input.VisualTransformation
+import co.touchlab.kermit.Logger
+import de.kitshn.api.tandoor.TandoorApiException
 import de.kitshn.api.tandoor.TandoorClient
 import de.kitshn.api.tandoor.route.TandoorUser
 import kitshn.shared.generated.resources.Res
@@ -50,7 +52,11 @@ fun BaseUserSearchField(
     val users = remember { mutableStateListOf<TandoorUser>() }
     LaunchedEffect(Unit) {
         if(users.size > 0) return@LaunchedEffect
-        users.addAll(client.user.getUsers())
+        try {
+            users.addAll(client.user.getUsers())
+        } catch(e: TandoorApiException) {
+            Logger.w("UserSearchField.kt", e)
+        }
     }
 
     var selectedUser by remember { mutableStateOf<TandoorUser?>(null) }

@@ -49,7 +49,9 @@ import androidx.compose.ui.text.style.TextDecoration
 import androidx.compose.ui.text.withLink
 import androidx.compose.ui.text.withStyle
 import androidx.compose.ui.unit.dp
+import co.touchlab.kermit.Logger
 import de.kitshn.BackHandler
+import de.kitshn.api.tandoor.TandoorApiException
 import de.kitshn.api.tandoor.TandoorRequestState
 import de.kitshn.closeAppHandler
 import de.kitshn.launchWebsiteHandler
@@ -330,7 +332,12 @@ fun ViewSettingsServer(
                 Button(
                     onClick = {
                         coroutineScope.launch {
-                            val spaceId = p.vm.tandoorClient?.space?.current()?.id ?: -1
+                            val spaceId = try {
+                                p.vm.tandoorClient?.space?.current()?.id
+                            } catch(e: TandoorApiException) {
+                                Logger.w("SettingsServer.kt", e)
+                                null
+                            } ?: -1
                             launchWebsiteHandler.invoke("${p.vm.tandoorClient?.credentials?.instanceUrl}/space-manage/${spaceId}")
                         }
                     }

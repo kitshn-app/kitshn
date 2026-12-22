@@ -36,6 +36,7 @@ import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.platform.LocalHapticFeedback
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.unit.dp
+import co.touchlab.kermit.Logger
 import de.kitshn.TestTagRepository
 import de.kitshn.api.tandoor.TandoorClient
 import de.kitshn.api.tandoor.TandoorRequestStateState
@@ -300,8 +301,12 @@ fun RecipeCreationAndEditDialog(
 
     fun dismiss() {
         coroutineScope.launch {
-            // deleting (temporary) recipe
-            if(creationState?.recipe != null) creationState.recipe!!.delete()
+            // deleting (temporary) recipe; if that fails (e.g. offline) it stays behind on the server
+            if(creationState?.recipe != null) try {
+                creationState.recipe!!.delete()
+            } catch(e: TandoorApiException) {
+                Logger.w("RecipeCreationAndEditDialog.kt", e)
+            }
 
             onRefresh()
 
