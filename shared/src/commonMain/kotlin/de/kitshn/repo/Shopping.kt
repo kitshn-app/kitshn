@@ -18,6 +18,7 @@ import de.kitshn.db.entity.ShoppingTransactionEntity
 import de.kitshn.db.entity.toEntity
 import de.kitshn.db.entity.toModel
 import de.kitshn.session.TandoorSession
+import io.ktor.http.HttpStatusCode
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.flow.Flow
@@ -279,7 +280,7 @@ class ShoppingRepo(
 
             val terminal = actions.lastOrNull { it.action in TERMINAL_ACTIONS }
             if (terminal != null) {
-                val pushed = runPush(entryId) {
+                val pushed = runPush(entryId, dropIfGone = true) {
                     when (terminal.action) {
                         CHECK -> client.shopping.check(setOf(remoteId))
                         UNCHECK -> client.shopping.uncheck(setOf(remoteId))
@@ -310,7 +311,7 @@ class ShoppingRepo(
         val item = row.item
         val unit = row.unit
 
-        return runPush(entryId) {
+        return runPush(entryId, dropIfGone = true) {
             client.shopping.partialUpdate(
                 entryId = remoteId,
                 amount = if (dirtyAmount) item.amount else null,
@@ -323,12 +324,25 @@ class ShoppingRepo(
         } != null
     }
 
-    private suspend fun <T> runPush(entryId: Int, block: suspend () -> T): T? = try {
+    /**
+     * @param dropIfGone for changes to existing entries: a 404 means the entry was deleted on the
+     * server meanwhile, so it's removed locally (with its queued changes) instead of being retried
+     * forever. Not used for creates, where a 404 must never drop the user's offline entry.
+     */
+    private suspend fun <T> runPush(
+        entryId: Int,
+        dropIfGone: Boolean = false,
+        block: suspend () -> T
+    ): T? = try {
         val result = block()
         dao.updateSyncError(entryId, null)
         result
     } catch (e: TandoorApiException) {
-        if (e.isNetworkFailure) {
+        if (dropIfGone && e.statusCode == HttpStatusCode.NotFound.value) {
+            Logger.i(tag = repoTag) { "Entry $entryId no longer exists on the server; dropping it locally" }
+            // cascades to the entry's queued transactions
+            dao.delete(entryId)
+        } else if (e.isNetworkFailure) {
             Logger.w(e, tag = repoTag) { "Network error pushing entry $entryId; leaving queued" }
         } else {
             val msg = "Server refused push for entry $entryId: ${e.message}"
