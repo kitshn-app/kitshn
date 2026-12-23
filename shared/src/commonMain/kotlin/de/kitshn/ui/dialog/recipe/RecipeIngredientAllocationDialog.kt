@@ -76,7 +76,6 @@ import kotlinx.coroutines.launch
 import kotlinx.serialization.json.JsonObject
 import kotlinx.serialization.json.JsonPrimitive
 import kotlinx.serialization.json.buildJsonArray
-import kotlinx.serialization.json.jsonObject
 import org.jetbrains.compose.resources.stringResource
 
 @Composable
@@ -219,27 +218,6 @@ fun RecipeIngredientAllocationDialog(
                                         val rawIngredient = rawIngredientsList[index].toMutableMap()
 
                                         rawIngredient.remove("id")
-                                        if(!rawIngredient.contains("food")) {
-                                            val food =
-                                                rawIngredient.get("food")?.jsonObject?.toMutableMap()
-                                            food?.let {
-                                                food.remove("id")
-                                                food.remove("parent")
-                                                food.remove("numchild")
-                                                rawIngredient.put("food", JsonObject(food))
-                                            }
-                                        }
-
-                                        //TODO: check if works
-                                        if(!rawIngredient.contains("unit")) {
-                                            val unit =
-                                                rawIngredient["unit"]?.jsonObject?.toMutableMap()
-                                            unit?.let {
-                                                unit.remove("id")
-                                                rawIngredient.put("unit", JsonObject(unit))
-                                            }
-                                        }
-
                                         rawIngredient.remove("used_in_recipes")
                                         rawIngredient["order"] = JsonPrimitive(index)
 
