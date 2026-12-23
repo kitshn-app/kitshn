@@ -248,6 +248,10 @@ aboutLibraries {
         exclusionPatterns.addAll(
             Pattern.compile("org\\.jetbrains\\.compose\\.desktop:desktop-jvm-.*"),
             Pattern.compile("org\\.jetbrains\\.skiko:skiko-awt-runtime-.*"),
+            // desktop-only (via KCEF) and only available from jogamp.org, which F-Droid's build
+            // recipe removes; the leniently resolved list would otherwise differ from release builds
+            Pattern.compile("org\\.jogamp\\..*"),
+            Pattern.compile("antlr:antlr"),
         )
     }
 }
