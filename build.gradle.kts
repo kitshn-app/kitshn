@@ -25,10 +25,10 @@ val prop by extra(Properties().apply {
 
 val date by extra(LocalDate.now().toString())
 
-val kitshnVersionName by extra("2.1.6")
-val kitshnVersionCode by extra(20106)
+val kitshnVersionName by extra("2.2.0")
+val kitshnVersionCode by extra(20200)
 
-val kitshnAlternateVersionName by extra("2.1.6")
+val kitshnAlternateVersionName by extra("2.2.0")
 val kitshnAlternateBuildVersionName by extra(kitshnAlternateVersionName.split(".").run {
     this[0] + "." + this[1] + "." + kitshnVersionCode
 })

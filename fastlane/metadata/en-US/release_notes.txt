@@ -1,4 +1,18 @@
-🐛 Fixed
-- Fixed sign-in failing on iOS
-- Picking a recipe in a meal plan no longer messes up the servings
-- Social media (TikTok/Instagram) AI import no longer fails on certain thumbnails
+New
+- Errors now show up in one consistent place with Tandoor's own explanation, and you can select and copy them
+- Shop later / shop now: postpone shopping list entries and they come back on their own
+
+Fixed
+- No more crash on launch when sync runs into conflicting local data
+- Going offline or a server error no longer crashes the app on several screens
+- Adding a meal plan's recipe to the shopping list works again
+- Creating a new recipe after saving one no longer overwrites the saved recipe
+- Shopping list entries deleted on the server no longer block syncing, so adding single items works again
+- Recipes shared from servers on a non-default port open correctly
+- Unit and food dropdowns behave better and no longer steal focus
+- Social media import is more reliable and lets you edit the recipe name
+- Tapping anywhere on a row or chip in ingredient dialogs and meal plan cards works
+- The back gesture uses the right animations
+- Unchecked Tandoor versions show as "Compatibility unknown"
+- mTLS client certificates work, including on servers with an untrusted certificate
+- Meal plan day labels are no longer off by one west of UTC

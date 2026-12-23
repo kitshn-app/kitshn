@@ -1,0 +1,15 @@
+New
+- Shop later / shop now in the shopping list
+- Clearer, copyable error messages
+
+Fixed
+- Fewer crashes when offline or sync fails
+- Add to shopping list from meal plans works again
+- New recipes no longer overwrite saved ones
+- Deleted shopping entries no longer stall sync
+- Shared links keep their server port
+- Unit/food dropdowns behave better
+- More reliable social media import
+- Whole rows/chips tappable in dialogs
+- Smoother predictive back
+- Unchecked Tandoor versions show as unknown
