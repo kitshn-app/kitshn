@@ -1,5 +1,7 @@
 package de.kitshn
 
+import co.touchlab.kermit.Logger
+import co.touchlab.kermit.Severity
 import kitshn.shared.BuildConfig
 
 private fun androidPlatformDetails(buildType: String, debug: Boolean) = PlatformDetails(
@@ -17,7 +19,11 @@ private var currentPlatformDetails = androidPlatformDetails(buildType = "release
 actual val platformDetails: PlatformDetails
     get() = currentPlatformDetails
 
-/** Called by the Android app shell on startup with its own `BuildConfig.BUILD_TYPE` and `BuildConfig.DEBUG`. */
+/**
+ * Called by the Android app shell on startup with its own `BuildConfig.BUILD_TYPE` and `BuildConfig.DEBUG`.
+ * Also sets the log level, matching desktop: Debug in debug builds, Info otherwise.
+ */
 fun initAndroidPlatformDetails(buildType: String, debug: Boolean) {
     currentPlatformDetails = androidPlatformDetails(buildType, debug)
+    Logger.setMinSeverity(if(debug) Severity.Debug else Severity.Info)
 }
