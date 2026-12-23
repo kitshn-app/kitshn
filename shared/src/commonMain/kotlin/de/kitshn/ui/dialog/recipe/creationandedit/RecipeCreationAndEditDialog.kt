@@ -310,6 +310,7 @@ fun RecipeCreationAndEditDialog(
             } catch(e: TandoorApiException) {
                 Logger.w("RecipeCreationAndEditDialog.kt", e)
             }
+            creationState?.recipe = null
 
             onRefresh()
 
@@ -423,6 +424,11 @@ fun RecipeCreationAndEditDialog(
                                 }
 
                                 onRefresh()
+
+                                // the recipe is saved now: forget it, so the next "new recipe" starts
+                                // with a fresh temporary recipe instead of reusing (and on cancel
+                                // deleting) this one
+                                creationState?.recipe = null
 
                                 editState?.dismiss()
                                 creationState?.dismiss()
