@@ -27,8 +27,7 @@ import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.rounded.OpenInNew
 import androidx.compose.material.icons.rounded.Close
-import androidx.compose.material.icons.rounded.Delete
-import androidx.compose.material.icons.rounded.Edit
+import androidx.compose.material.icons.rounded.DateRange
 import androidx.compose.material.icons.rounded.Link
 import androidx.compose.material.icons.rounded.LocalDining
 import androidx.compose.material.icons.rounded.MoreVert
@@ -37,6 +36,7 @@ import androidx.compose.material.icons.rounded.Person
 import androidx.compose.material.icons.rounded.SaveAlt
 import androidx.compose.material.icons.rounded.SearchOff
 import androidx.compose.material.icons.rounded.Share
+import androidx.compose.material.icons.rounded.ShoppingCart
 import androidx.compose.material.icons.rounded.Stars
 import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.Button
@@ -159,9 +159,9 @@ import de.kitshn.util.shareContentHandler
 import de.kitshn.util.toHumanReadableDateLabel
 import kitshn.shared.BuildConfig
 import kitshn.shared.generated.resources.Res
+import kitshn.shared.generated.resources.action_add_to_meal_plan
+import kitshn.shared.generated.resources.action_add_to_shopping
 import kitshn.shared.generated.resources.action_close
-import kitshn.shared.generated.resources.action_delete
-import kitshn.shared.generated.resources.action_edit
 import kitshn.shared.generated.resources.action_import
 import kitshn.shared.generated.resources.action_more
 import kitshn.shared.generated.resources.action_open_original
@@ -543,15 +543,46 @@ fun ViewRecipeDetails(
                         )
 
                         IconButton(
-                            onClick = { recipe?.let { recipeEditDialogState.open(it) } }
+                            onClick = {
+                                recipe?.let {
+                                    recipeAddToShoppingDialogState.open(
+                                        recipe = it,
+                                        servings = servingsValue
+                                    )
+                                }
+                            }
                         ) {
-                            Icon(Icons.Rounded.Edit, stringResource(Res.string.action_edit))
+                            Icon(
+                                Icons.Rounded.ShoppingCart,
+                                stringResource(Res.string.action_add_to_shopping)
+                            )
                         }
 
                         IconButton(
-                            onClick = { recipe?.let { recipeDeleteDialogState.open(it) } }
+                            onClick = {
+                                coroutineScope.launch {
+                                    // open the dialog anyway (e.g. offline), just without a default meal type
+                                    val defaultMealTypeId = try {
+                                        client.userPreference.fetch().default_meal_type?.id
+                                    } catch(e: TandoorApiException) {
+                                        Logger.w("RecipeDetails.kt", e)
+                                        null
+                                    }
+
+                                    mealPlanCreationDialogState.open(
+                                        MealPlanCreationAndEditDefaultValues(
+                                            recipeId = recipeOverview.id,
+                                            servings = recipeOverview.servings.toDouble(),
+                                            mealTypeId = defaultMealTypeId
+                                        )
+                                    )
+                                }
+                            }
                         ) {
-                            Icon(Icons.Rounded.Delete, stringResource(Res.string.action_delete))
+                            Icon(
+                                Icons.Rounded.DateRange,
+                                stringResource(Res.string.action_add_to_meal_plan)
+                            )
                         }
 
                         IconButton(
@@ -574,37 +605,13 @@ fun ViewRecipeDetails(
 
                             RecipeDetailsDropdown(
                                 expanded = isMenuExpanded,
+                                onEdit = {
+                                    recipe?.let { recipeEditDialogState.open(it) }
+                                },
                                 onManageRecipeBooks = {
                                     manageRecipeInRecipeBooksDialogState.open(
                                         recipeId
                                     )
-                                },
-                                onAddToMealPlan = {
-                                    coroutineScope.launch {
-                                        // open the dialog anyway (e.g. offline), just without a default meal type
-                                        val defaultMealTypeId = try {
-                                            client.userPreference.fetch().default_meal_type?.id
-                                        } catch(e: TandoorApiException) {
-                                            Logger.w("RecipeDetails.kt", e)
-                                            null
-                                        }
-
-                                        mealPlanCreationDialogState.open(
-                                            MealPlanCreationAndEditDefaultValues(
-                                                recipeId = recipeOverview.id,
-                                                servings = recipeOverview.servings.toDouble(),
-                                                mealTypeId = defaultMealTypeId
-                                            )
-                                        )
-                                    }
-                                },
-                                onAddToShopping = {
-                                    recipe?.let {
-                                        recipeAddToShoppingDialogState.open(
-                                            recipe = it,
-                                            servings = servingsValue
-                                        )
-                                    }
                                 },
                                 onAllocateIngredients = {
                                     recipe?.let {
@@ -612,6 +619,9 @@ fun ViewRecipeDetails(
                                             it
                                         )
                                     }
+                                },
+                                onDelete = {
+                                    recipe?.let { recipeDeleteDialogState.open(it) }
                                 }
                             ) {
                                 isMenuExpanded = false
