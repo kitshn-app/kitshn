@@ -5,6 +5,7 @@ package de.kitshn.ui.view.recipe.details
 import androidx.compose.animation.core.Animatable
 import androidx.compose.animation.core.tween
 import androidx.compose.foundation.clickable
+import androidx.compose.foundation.interaction.MutableInteractionSource
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -121,6 +122,7 @@ import de.kitshn.ui.component.model.recipe.activity.RecipeActivityPreviewCard
 import de.kitshn.ui.component.model.recipe.button.RecipeFavoriteButton
 import de.kitshn.ui.component.model.recipe.step.RecipeStepCard
 import de.kitshn.ui.component.model.servings.ServingsSelector
+import de.kitshn.ui.dialog.ImageViewerDialog
 import de.kitshn.ui.dialog.LaunchTimerInfoBottomSheet
 import de.kitshn.ui.dialog.LaunchTimerRangeBottomSheet
 import de.kitshn.ui.dialog.UseShareWrapperDialog
@@ -479,9 +481,20 @@ fun ViewRecipeDetails(
     val scrollState = rememberScrollState()
     var expandedToolbar by remember { mutableStateOf(true) }
 
+    val headerImageRequest = recipeOverview.loadThumbnail()
+    val hasHeaderImage = !recipeOverview.image.isNullOrBlank() && headerImageRequest != null
+    var showHeaderImageDialog by rememberSaveable(recipeOverview.id) { mutableStateOf(false) }
+
     Scaffold(
         topBar = {
             CenterAlignedTopAppBar(
+                modifier = Modifier.clickable(
+                    interactionSource = remember { MutableInteractionSource() },
+                    indication = null,
+                    enabled = hasHeaderImage && scrollState.value == 0
+                ) {
+                    showHeaderImageDialog = true
+                },
                 colors = TopAppBarDefaults.topAppBarColors(
                     containerColor = Color.Transparent
                 ),
@@ -661,7 +674,7 @@ fun ViewRecipeDetails(
                 val roundness = getImageRoundness()
 
                 AsyncImage(
-                    model = recipeOverview.loadThumbnail(),
+                    model = headerImageRequest,
                     contentDescription = recipeOverview.name,
                     contentScale = ContentScale.Crop,
                     modifier = Modifier
@@ -673,6 +686,9 @@ fun ViewRecipeDetails(
                                 bottomEnd = roundness
                             )
                         )
+                        .clickable(enabled = hasHeaderImage) {
+                            showHeaderImageDialog = true
+                        }
                 )
             }
 
@@ -1063,6 +1079,15 @@ fun ViewRecipeDetails(
     }
 
     // DIALOGS
+
+    if (showHeaderImageDialog && hasHeaderImage) {
+        ImageViewerDialog(
+            model = headerImageRequest,
+            contentDescription = recipeOverview.name,
+            title = recipeOverview.name,
+            onDismiss = { showHeaderImageDialog = false }
+        )
+    }
 
     if(p.vm.tandoorClient != null) {
         RecipeCreationAndEditDialog(
