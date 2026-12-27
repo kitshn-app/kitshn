@@ -109,8 +109,15 @@ fun IngredientsList(
                     )
                 }
             } else {
+                // every header starts a new group of items
+                val headers = list.indices.filter { list[it].is_header }
+
                 repeat(list.size) {
                     val ingredient = list[it]
+
+                    val groupStart = (headers.lastOrNull { header -> header < it } ?: -1) + 1
+                    val groupEnd = headers.firstOrNull { header -> header > it } ?: list.size
+
                     IngredientItem(
                         modifier = itemModifier(ingredient),
                         trailingContent = { itemTrailingContent(ingredient) },
@@ -121,8 +128,8 @@ fun IngredientsList(
 
                         colors = colors,
 
-                        index = it,
-                        count = list.size,
+                        index = it - groupStart,
+                        count = groupEnd - groupStart,
 
                         maxWidth = maxWidth,
                         minAmountWidth = minAmountWidth,
