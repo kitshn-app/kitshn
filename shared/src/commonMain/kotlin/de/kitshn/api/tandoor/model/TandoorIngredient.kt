@@ -28,6 +28,8 @@ class TandoorIngredient(
     }
 
     fun getLabel(amount: Double = this.amount): String {
+        // Tandoor stores the title of a header in its note
+        if(is_header && !note.isNullOrBlank()) return note
         if((amount > 1) && !food?.plural_name.isNullOrBlank()) return food!!.plural_name!!
         if(food?.name != null) return food.name
         return original_text ?: ""

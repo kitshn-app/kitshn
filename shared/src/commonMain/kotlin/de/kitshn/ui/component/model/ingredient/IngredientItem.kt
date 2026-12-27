@@ -1,5 +1,6 @@
 package de.kitshn.ui.component.model.ingredient
 
+import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.padding
@@ -7,6 +8,7 @@ import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.ExperimentalMaterial3ExpressiveApi
+import androidx.compose.material3.ListItem
 import androidx.compose.material3.ListItemColors
 import androidx.compose.material3.ListItemDefaults
 import androidx.compose.material3.MaterialTheme
@@ -16,6 +18,8 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.alpha
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.semantics.heading
+import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextDecoration
 import androidx.compose.ui.unit.Dp
@@ -60,6 +64,24 @@ fun IngredientItem(
 
     onOpenRecipe: (recipe: TandoorFoodRecipe) -> Unit
 ) {
+    if(ingredient?.is_header == true) {
+        ListItem(
+            modifier = modifier
+                .then(if(onClick != null) Modifier.clickable(onClick = onClick) else Modifier)
+                .semantics { heading() },
+
+            colors = ListItemDefaults.colors(containerColor = Color.Transparent),
+            trailingContent = trailingContent
+        ) {
+            Text(
+                text = ingredient.getLabel(),
+                fontWeight = FontWeight.Bold
+            )
+        }
+
+        return
+    }
+
     val amount = (ingredient?.amount ?: 1.0) * servingsFactor
 
     val foodHasRecipe = ingredient?.food?.recipe != null
