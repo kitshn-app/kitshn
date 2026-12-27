@@ -116,7 +116,9 @@ class RecipeSearchTaste {
         // (recipe books backed by a filter use the same call in listFilterEntries)
         val name = tasteName("Taste Filtered")
         val match = createTasteRecipe(name = name)
-        val other = createTasteRecipe()
+        // no shared word with `name`: Tandoor's default trigram search on names would
+        // otherwise match "Taste Pancakes …" now and then
+        val other = createTasteRecipe(name = tasteName("Waffles"))
         val filterId = postObject("/custom-filter/", buildJsonObject {
             put("name", tasteName("Taste filter"))
             put("search", """{"query": "$name"}""")
