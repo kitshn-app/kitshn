@@ -14,7 +14,7 @@ import kotlin.test.assertNull
 
 class IosClientCertificateQuirkTest {
 
-    private fun darwinError(code: Long, domain: String = NSURLErrorDomain) =
+    private fun darwinError(code: Long, domain: String? = NSURLErrorDomain) =
         DarwinHttpRequestException(NSError(domain = domain, code = code, userInfo = null))
 
     @Test
