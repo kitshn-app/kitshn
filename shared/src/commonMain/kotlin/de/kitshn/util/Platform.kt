@@ -41,3 +41,9 @@ expect val Throwable.isTlsException: Boolean
  * but not in the common stdlib, so it is provided per platform.
  */
 expect val RegexCommentsOption: RegexOption
+
+/**
+ * Unicode NFC normalization (e.g. `a` + combining diaeresis → `ä`), which every kitshn
+ * target has but the common stdlib doesn't.
+ */
+expect fun String.normalizeNfc(): String

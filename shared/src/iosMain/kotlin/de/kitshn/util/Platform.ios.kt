@@ -22,6 +22,8 @@ import platform.Foundation.NSURLErrorClientCertificateRequired
 import platform.Foundation.NSURLErrorDomain
 import platform.Foundation.NSURLErrorSecureConnectionFailed
 import platform.Foundation.NSLocale
+import platform.Foundation.NSString
+import platform.Foundation.precomposedStringWithCanonicalMapping
 import platform.Foundation.NSTimeZone
 import platform.Foundation.currentLocale
 import platform.Foundation.timeZoneForSecondsFromGMT
@@ -174,3 +176,6 @@ internal val NSError.isTlsError: Boolean
             code in NSURLErrorClientCertificateRequired..NSURLErrorSecureConnectionFailed
 
 actual val RegexCommentsOption: RegexOption = RegexOption.COMMENTS
+
+@Suppress("CAST_NEVER_SUCCEEDS")
+actual fun String.normalizeNfc(): String = (this as NSString).precomposedStringWithCanonicalMapping

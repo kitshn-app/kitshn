@@ -109,6 +109,7 @@ import de.kitshn.ui.component.snackbar.showKitshnSnackbar
 import de.kitshn.ui.route.RouteParameters
 import de.kitshn.ui.state.ErrorLoadingSuccessState
 import de.kitshn.util.ClientCertificateData
+import de.kitshn.util.idnUrlToAscii
 import de.kitshn.util.rememberClientCertificateSelector
 import kitshn.shared.generated.resources.Res
 import kitshn.shared.generated.resources.action_abort
@@ -441,7 +442,7 @@ fun RouteOnboardingSignIn(
                         value = instanceUrlDisplayValue,
                         onValueChange = { value ->
                             instanceUrlDisplayValue = value
-                            instanceUrlValue = value.trimEnd('/')
+                            instanceUrlValue = value.trimEnd('/').idnUrlToAscii()
                         }
                     )
 

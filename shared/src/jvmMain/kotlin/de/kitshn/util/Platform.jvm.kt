@@ -24,6 +24,7 @@ import org.jetbrains.compose.resources.stringResource
 import java.awt.Toolkit
 import java.awt.datatransfer.Clipboard
 import java.awt.datatransfer.StringSelection
+import java.text.Normalizer
 import java.time.format.DateTimeFormatter
 import kotlin.system.exitProcess
 
@@ -118,3 +119,5 @@ actual val Throwable.isTlsException: Boolean
         }
 
 actual val RegexCommentsOption: RegexOption = RegexOption.COMMENTS
+
+actual fun String.normalizeNfc(): String = Normalizer.normalize(this, Normalizer.Form.NFC)

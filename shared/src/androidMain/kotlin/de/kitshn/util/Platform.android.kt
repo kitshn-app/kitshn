@@ -27,6 +27,7 @@ import kitshn.shared.generated.resources.recipe_step_timer_error_no_app
 import kotlinx.coroutines.launch
 import org.acra.ACRA
 import org.jetbrains.compose.resources.getString
+import java.text.Normalizer
 import java.time.LocalDate
 import java.time.format.DateTimeFormatter
 
@@ -197,3 +198,5 @@ actual val Throwable.isTlsException: Boolean
         }
 
 actual val RegexCommentsOption: RegexOption = RegexOption.COMMENTS
+
+actual fun String.normalizeNfc(): String = Normalizer.normalize(this, Normalizer.Form.NFC)
