@@ -290,13 +290,6 @@
     <string name="recipe_import_auto_sort_ingredients_description">Tilldela ingrediens om steg texten innehåller ingrediensnamn</string>
     <string name="recipe_import_divide_steps">Dela upp steg</string>
     <string name="recipe_import_divide_steps_description">Dela upp steg för radbrytningar</string>
-    <string name="recipe_import_type_ai_label">Importera med AI</string>
-    <string name="recipe_import_type_ai_description">Ladda upp bilder eller ange ett recept i textform</string>
-    <string name="recipe_import_type_social_media_label">Importera från sociala medier</string>
-    <string name="recipe_import_type_social_media_description">Lägg till recept från Instagram eller TikTok med hjälp av AI</string>
-    <string name="recipe_import_type_social_media_disclaimer">För närvarande stöds endast Instagram och TikTok aktivt. Andra plattformar kan också stödjas.</string>
-    <string name="recipe_import_type_url_label">Importera från hemsida</string>
-    <string name="recipe_import_type_url_description">Ange en URL och importera ett recept från webben</string>
     <string name="recipe_not_found">Detta recept kunde inte hittas.</string>
     <string name="recipe_sorting_cooking_frequency">Tillagningsfrekvens</string>
     <string name="recipe_sorting_creation_date">Skapandedatum</string>

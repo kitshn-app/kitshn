@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">kitshn</string>
+    <string name="common_import_recipe">Importera recept</string>
+    <string name="shortcuts_new_instance_label_long">Skapa ny instans</string>
+    <string name="shortcuts_new_instance_label_short">Ny instans</string>
+    <string name="shortcuts_meal_plan_label_long">Öppna måltidsplan</string>
+    <string name="shortcuts_meal_plan_label_short">Måltidsplan</string>
+    <string name="shortcuts_shopping_label_long">Öppna shopping</string>
+    <string name="shortcuts_shopping_label_short">Shopping</string>
+    <string name="shortcuts_shopping_mode_label_long">Börja shopping läge</string>
+    <string name="shortcuts_shopping_mode_label_short">Shopping läge</string>
+    <string name="shortcuts_books_label_long">Öppna böcker</string>
+    <string name="shortcuts_books_label_short">Böcker</string>
+</resources>
