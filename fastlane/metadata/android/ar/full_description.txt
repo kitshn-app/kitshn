@@ -18,7 +18,7 @@
       <li><a href="https://kitshn.app/docs/features/embedding-videos-inside-steps.html">تضمين مقاطع الفيديو</a> inside steps</li>
       <li>الاستيراد</li>
         <li><a href="https://kitshn.app/docs/features/social-media-import.html">استيراد الوصفات من وسائل التواصل الاجتماعي</a> <i>المدعوم بالذكاء الاصطناعي</i></li>
-        <li>مشاركة الروابط مع <i>كِتشن</i> للاستيراد</li>
+        <li>مشاركة الروابط مع <i>kitshn</i> للاستيراد</li>
       <li>أداة سهلة لتخصيص المكونات</li>
     </ul>
     <li>خطة الوجبات</li>

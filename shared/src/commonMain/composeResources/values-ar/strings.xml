@@ -8,7 +8,7 @@
     <string name="acra_dialog_title">عفوًا!</string>
     <string name="acra_email_address_helper">إذا رغبت، يمكنك إدخال عنوان بريدك الإلكتروني لتلقي تحديثات بشأن تقريرك.</string>
     <string name="action_download">تنزيل</string>
-    <string name="app_name">كِتشن</string>
+    <string name="app_name">kitshn</string>
     <string name="common_comment">تعليق</string>
     <string name="common_email_address">عنوان البريد الإلكتروني</string>
     <string name="common_error_report">تقرير الأخطاء</string>
@@ -83,6 +83,6 @@
     <string name="action_yes">نعم</string>
     <string name="action_create_meal_type">نوع وجبة جديد</string>
     <string name="action_edit_meal_type">تعديل نوع الوجبة</string>
-    <string name="beta_dialog_title">كِتشن (الإصدار التجريبي)</string>
-    <string name="beta_dialog_description">نشكرك على تجربة الإصدار التجريبي من كِتشن. قد يحتوي هذا الإصدار على بعض مشاكل التوافق. يمكنك الإبلاغ عن الأخطاء والمشاكل باستخدام أي من خيارات الاتصال المذكورة في » الإعدادات / حول «.\n\nاستمتع بالطهي مع كِتشن! 😄</string>
+    <string name="beta_dialog_title">kitshn (الإصدار التجريبي)</string>
+    <string name="beta_dialog_description">نشكرك على تجربة الإصدار التجريبي من kitshn. قد يحتوي هذا الإصدار على بعض مشاكل التوافق. يمكنك الإبلاغ عن الأخطاء والمشاكل باستخدام أي من خيارات الاتصال المذكورة في » الإعدادات / حول «.\n\nاستمتع بالطهي مع kitshn! 😄</string>
 </resources>

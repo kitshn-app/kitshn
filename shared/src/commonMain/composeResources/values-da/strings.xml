@@ -308,7 +308,7 @@
     <string name="settings_section_behavior_hide_ingredient_allocation_action_chip_label">Ignorer ikke fordelte ingredienser</string>
     <string name="settings_section_behavior_ingredients_show_fractional_values_description">Kan være nemmere at læse, men også mindre præcis</string>
     <string name="settings_section_behavior_ingredients_show_fractional_values_label">Afktionelle værdier for ingredienser</string>
-    <string name="settings_section_behavior_ios_install_timer_shortcut_description">Påkrævet for at starte timere direkte fra Kithn appen</string>
+    <string name="settings_section_behavior_ios_install_timer_shortcut_description">Påkrævet for at starte timere direkte fra kitshn appen</string>
     <string name="settings_section_behavior_ios_install_timer_shortcut_label">Installer IOS timer genvej</string>
     <string name="settings_section_behavior_keep_screen_on_in_recipe_details_description">Hold skærmen fra at sove mens du ser detaljer på opskrifter ligesom i madlavningsmode</string>
     <string name="settings_section_behavior_keep_screen_on_in_recipe_details_label">Hold skærmen på opskriftsoversigten</string>
@@ -343,8 +343,8 @@
     <string name="tandoor_compatibility_not_checkable_description">Versionen af din Tandoor-server kan ikke hentes. Sørg for, at versionsnummeret på din server er tilgængelig på følgende liste, så alle funktioner kan bruges.</string>
     <string name="tandoor_compatibility_not_checkable_label">Kompatibilitet kan ikke kontrolleres</string>
     <string name="tandoor_compatibility_unknown_description">Versionen af din Tandoor-server er endnu ikke blevet kontrolleret. Appens funktionalitet kan være begrænset.</string>
-    <string name="beta_dialog_description">Tak for at prøve kitshn Beta. Denne version kan stadig indeholde kompatibilitetsproblemer. Du kan rapportere fejl ved hjælp af de kontaktmuligheder, der er anført under » Settings / About «.\n\nHav det sjovt mens du laver mad med kithn! 😄</string>
-    <string name="bugsnag_dialog_message">kithn til iOS afhænger af nedbrudsrapporter for at blive forbedret. Appen bruger Bugsnag library/platforme til at opnå det. Er du fin med automatisk at uploade oplysninger om nedbrud og bugs?\n\nDette valg kan ændres i Indstillinger/Behavior.</string>
+    <string name="beta_dialog_description">Tak for at prøve kitshn Beta. Denne version kan stadig indeholde kompatibilitetsproblemer. Du kan rapportere fejl ved hjælp af de kontaktmuligheder, der er anført under » Settings / About «.\n\nHav det sjovt mens du laver mad med kitshn! 😄</string>
+    <string name="bugsnag_dialog_message">kitshn til iOS afhænger af nedbrudsrapporter for at blive forbedret. Appen bruger Bugsnag library/platforme til at opnå det. Er du fin med automatisk at uploade oplysninger om nedbrud og bugs?\n\nDette valg kan ændres i Indstillinger/Behavior.</string>
     <string name="common_delete_permanently">Slet permanent</string>
     <string name="common_delete_permanently_text">Denne proces kan ikke gøres om. Ønsker du at fortsætte?</string>
     <string name="common_description">Beskrivelse</string>
