@@ -1,2 +1,0 @@
-- fix(build.gradle): видалено kotlinCompilerExtensionVersion
-- fix(build.gradle): додано інформацію про залежності

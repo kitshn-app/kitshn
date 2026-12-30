@@ -1,2 +1,0 @@
-- fix(build.gradle): odstranjeno pomanjševanje
-- fix(mealplan): barva vrste mealplanType je zdaj morda nedefinirana

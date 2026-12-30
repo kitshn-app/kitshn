@@ -1,2 +1,0 @@
-- fix(build.gradle): видалено скорочення
-- fix(mealplan): колір mealplanType тепер може бути невизначеним
