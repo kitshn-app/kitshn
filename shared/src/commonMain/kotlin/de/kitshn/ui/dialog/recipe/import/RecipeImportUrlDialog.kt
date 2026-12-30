@@ -1,9 +1,7 @@
 package de.kitshn.ui.dialog.recipe.import
 
-import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.BoxWithConstraints
 import androidx.compose.foundation.layout.Column
-import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.lazy.LazyColumn
@@ -11,25 +9,22 @@ import androidx.compose.foundation.text.KeyboardActions
 import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.rounded.Add
-import androidx.compose.material.icons.rounded.Download
 import androidx.compose.material.icons.rounded.Receipt
 import androidx.compose.material3.ExperimentalMaterial3ExpressiveApi
 import androidx.compose.material3.FilledIconButton
 import androidx.compose.material3.Icon
-import androidx.compose.material3.IconButton
-import androidx.compose.material3.IconButtonDefaults
 import androidx.compose.material3.LinearWavyProgressIndicator
 import androidx.compose.material3.LocalContentColor
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextField
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
-import androidx.compose.runtime.MutableState
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.setValue
+import androidx.compose.runtime.MutableState
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberCoroutineScope
-import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.alpha
 import androidx.compose.ui.focus.FocusRequester
@@ -40,19 +35,18 @@ import androidx.compose.ui.text.input.ImeAction
 import androidx.compose.ui.unit.coerceAtLeast
 import androidx.compose.ui.unit.dp
 import co.touchlab.kermit.Logger
-import com.eygraber.uri.Uri
 import de.kitshn.KitshnViewModel
 import de.kitshn.api.tandoor.TandoorRequestStateState
 import de.kitshn.api.tandoor.UserMessageException
 import de.kitshn.api.tandoor.model.recipe.TandoorRecipe
 import de.kitshn.api.tandoor.rememberTandoorRequestState
+import de.kitshn.socialimport.SocialMediaPlatform
 import de.kitshn.ui.component.icons.IconWithState
 import de.kitshn.ui.dialog.AdaptiveFullscreenDialog
 import de.kitshn.ui.handleTandoorRequestState
 import de.kitshn.ui.state.foreverRememberNotSavable
 import kitshn.shared.BuildConfig
 import kitshn.shared.generated.resources.Res
-import kitshn.shared.generated.resources.action_download
 import kitshn.shared.generated.resources.action_import
 import kitshn.shared.generated.resources.common_recipe_url
 import kitshn.shared.generated.resources.error_recipe_could_not_be_loaded
@@ -132,9 +126,8 @@ fun RecipeImportUrlDialog(
 
         val url = state.data.url.replaceFirst(BuildConfig.SHARE_WRAPPER_URL, "")
 
-        // detect social media import domain and forward to RecipeImportSocialMediaDialog
-        val uri = Uri.parse(url)
-        if(SOCIAL_MEDIA_IMPORT_DOMAINS.contains(uri.host)) {
+        // Tandoor's scraper can't read social media posts, RecipeImportSocialMediaDialog does
+        if(SocialMediaPlatform.detect(url) != null) {
             state.dismiss()
             onSocialMediaImport(url)
             return@launch
@@ -213,15 +206,14 @@ fun RecipeImportUrlDialog(
                     Modifier.nestedScroll(nsc)
                 ) {
                     item {
-                        Row(
+                        Column(
                             Modifier
                                 .fillMaxWidth()
-                                .padding(16.dp),
-                            horizontalArrangement = Arrangement.SpaceBetween
+                                .padding(16.dp)
                         ) {
                             TextField(
                                 modifier = Modifier
-                                    .weight(1f, true)
+                                    .fillMaxWidth()
                                     .focusRequester(focusRequester),
 
                                 value = state.data.url,
@@ -250,16 +242,11 @@ fun RecipeImportUrlDialog(
                                 onValueChange = { state.data.url = it }
                             )
 
-                            IconButton(
-                                modifier = Modifier.padding(start = 8.dp, top = 4.dp),
-                                colors = IconButtonDefaults.filledIconButtonColors(),
+                            RecipeImportContinueButton(
+                                modifier = Modifier.padding(top = 8.dp),
+                                enabled = fetchRequestState.state != TandoorRequestStateState.LOADING,
                                 onClick = { fetch() }
-                            ) {
-                                Icon(
-                                    Icons.Rounded.Download,
-                                    stringResource(Res.string.action_download)
-                                )
-                            }
+                            )
 
                             LaunchedEffect(Unit) {
                                 delay(500)

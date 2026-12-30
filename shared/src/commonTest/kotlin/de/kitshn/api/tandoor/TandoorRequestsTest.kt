@@ -259,6 +259,16 @@ class TandoorRequestsTest {
     }
 
     @Test
+    fun unreadableAiImportResponseIsParseError() = runTest {
+        // used to throw a SerializationException past TandoorRequestState and crash the app
+        val client = client(handler = { respond("""{"unexpected": true}""", HttpStatusCode.OK, jsonHeaders) })
+
+        assertFailsWith<TandoorApiException.Parse> {
+            client.aiImport.fetch(aiProviderId = 1, file = null, text = "Pasta alla vodka")
+        }
+    }
+
+    @Test
     fun transportFailureIsNetworkFailure() = runTest {
         var fail = true
         val client = client(handler = {

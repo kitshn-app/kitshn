@@ -22,7 +22,7 @@ hero:
 features:
   - icon: 🔗
     title: Social Media Import
-    details: Imports posts from TikTok and Instagram 
+    details: Imports posts from Instagram, TikTok, YouTube and more
     link: /docs/features/social-media-import
   - icon: ✨
     title: Dynamic Home Screen

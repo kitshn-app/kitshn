@@ -19,7 +19,7 @@ import kotlinx.serialization.json.JsonArray
 import kotlinx.serialization.json.JsonObject
 
 /** Unreadable responses become [TandoorApiException.Parse] instead of crashing the caller. */
-private inline fun <reified T> decodeOrThrowParse(text: String): T = try {
+internal inline fun <reified T> decodeOrThrowParse(text: String): T = try {
     json.decodeFromString(text)
 } catch(e: SerializationException) {
     throw TandoorApiException.Parse(e)

@@ -13,45 +13,55 @@ import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.lazy.LazyColumn
+import androidx.compose.foundation.lazy.LazyListScope
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.text.KeyboardActions
 import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.rounded.Add
-import androidx.compose.material.icons.rounded.Download
+import androidx.compose.material.icons.rounded.AutoAwesome
+import androidx.compose.material.icons.rounded.Edit
+import androidx.compose.material.icons.rounded.ErrorOutline
 import androidx.compose.material.icons.rounded.Flare
+import androidx.compose.material.icons.rounded.Info
 import androidx.compose.material.icons.rounded.Receipt
 import androidx.compose.material3.BottomAppBar
+import androidx.compose.material3.Button
+import androidx.compose.material3.ButtonDefaults
+import androidx.compose.material3.Card
+import androidx.compose.material3.CardDefaults
 import androidx.compose.material3.ExperimentalMaterial3ExpressiveApi
 import androidx.compose.material3.FilledIconButton
 import androidx.compose.material3.Icon
-import androidx.compose.material3.IconButton
-import androidx.compose.material3.IconButtonDefaults
+import androidx.compose.material3.LoadingIndicator
 import androidx.compose.material3.LocalContentColor
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
+import androidx.compose.material3.TextButton
 import androidx.compose.material3.TextField
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
-import androidx.compose.runtime.MutableState
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.setValue
+import androidx.compose.runtime.MutableState
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
-import androidx.compose.runtime.rememberCoroutineScope
-import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.focus.FocusRequester
 import androidx.compose.ui.focus.focusRequester
+import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.hapticfeedback.HapticFeedbackType
+import androidx.compose.ui.input.nestedscroll.NestedScrollConnection
 import androidx.compose.ui.input.nestedscroll.nestedScroll
 import androidx.compose.ui.platform.LocalHapticFeedback
 import androidx.compose.ui.text.input.ImeAction
 import androidx.compose.ui.unit.coerceAtLeast
 import androidx.compose.ui.unit.dp
-import co.touchlab.kermit.Logger
 import com.eygraber.compose.placeholder.PlaceholderHighlight
 import com.eygraber.compose.placeholder.placeholder
 import com.eygraber.compose.placeholder.shimmer
@@ -61,131 +71,69 @@ import com.multiplatform.webview.web.rememberWebViewNavigator
 import com.multiplatform.webview.web.rememberWebViewState
 import de.kitshn.KitshnViewModel
 import de.kitshn.Platforms
-import de.kitshn.api.import.SocialMediaImportScriptResponse
-import de.kitshn.api.import.runSocialMediaImportScript
-import de.kitshn.api.tandoor.TandoorRequestState
+import de.kitshn.api.tandoor.TandoorApiException
 import de.kitshn.api.tandoor.TandoorRequestStateState
-import de.kitshn.api.tandoor.UserMessageException
 import de.kitshn.api.tandoor.model.recipe.TandoorRecipe
-import de.kitshn.api.tandoor.rememberTandoorRequestState
-import de.kitshn.api.tandoor.route.TandoorAIProvider
 import de.kitshn.platformDetails
+import de.kitshn.socialimport.captureSocialMediaPageSnapshot
 import de.kitshn.ui.component.icons.IconWithState
 import de.kitshn.ui.component.loading.AnimatedContainedLoadingIndicator
 import de.kitshn.ui.dialog.AdaptiveFullscreenDialog
 import de.kitshn.ui.dialog.select.SelectAIProviderDialog
 import de.kitshn.ui.dialog.select.rememberSelectAIProviderDialogState
 import de.kitshn.ui.handleTandoorRequestState
-import io.ktor.client.HttpClient
-import io.ktor.client.request.get
-import io.ktor.client.statement.bodyAsBytes
+import de.kitshn.ui.message.dialogContent
+import de.kitshn.viewmodel.SocialMediaImportError
+import de.kitshn.viewmodel.SocialMediaImportEvent
+import de.kitshn.viewmodel.SocialMediaImportHint
+import de.kitshn.viewmodel.SocialMediaImportStep
+import de.kitshn.viewmodel.SocialMediaImportViewModel
 import kitshn.shared.generated.resources.Res
-import kitshn.shared.generated.resources.action_download
+import kitshn.shared.generated.resources.action_abort
 import kitshn.shared.generated.resources.action_import
 import kitshn.shared.generated.resources.common_ai_provider
 import kitshn.shared.generated.resources.common_recipe_url
-import kitshn.shared.generated.resources.error_recipe_could_not_be_loaded
-import kitshn.shared.generated.resources.error_social_media_post_unavailable
+import kitshn.shared.generated.resources.error_social_media_no_ai_provider
+import kitshn.shared.generated.resources.message_tandoor_timeout
+import kitshn.shared.generated.resources.message_tandoor_unreachable
 import kitshn.shared.generated.resources.recipe_creation_type_import_social_media_disclaimer
 import kitshn.shared.generated.resources.recipe_creation_type_import_social_media_label
+import kitshn.shared.generated.resources.social_media_import_create_recipe
+import kitshn.shared.generated.resources.social_media_import_edit_prompt
+import kitshn.shared.generated.resources.social_media_import_hint_author_comment
+import kitshn.shared.generated.resources.social_media_import_hint_little_text
+import kitshn.shared.generated.resources.social_media_import_hint_no_recipe_found
+import kitshn.shared.generated.resources.social_media_import_hint_only_preview
+import kitshn.shared.generated.resources.social_media_import_needs_interaction
+import kitshn.shared.generated.resources.social_media_import_reading
+import kitshn.shared.generated.resources.social_media_import_prompt_description
+import kitshn.shared.generated.resources.social_media_import_prompt_label
 import kotlinx.coroutines.delay
-import kotlinx.coroutines.job
-import kotlinx.coroutines.launch
-import kotlinx.coroutines.withTimeoutOrNull
-import org.jetbrains.compose.resources.getString
 import org.jetbrains.compose.resources.stringResource
-import kotlin.io.encoding.Base64
-
-val SOCIAL_MEDIA_IMPORT_DOMAINS = listOf(
-    "instagram.com",
-    "www.instagram.com",
-    "tiktok.com",
-    "vm.tiktok.com",
-    "www.tiktok.com"
-)
-
-private const val MAX_DATA_URL_CHARS = 15_000_000
-private const val MAX_THUMBNAIL_BYTES = 10 * 1024 * 1024
-private const val SOCIAL_MEDIA_IMPORT_TIMEOUT_MS = 20_000L
+import org.koin.compose.viewmodel.koinViewModel
 
 @Composable
-fun rememberRecipeImportSocialMediaDialogState(): RecipeImportSocialMediaDialogState {
-    return remember {
-        RecipeImportSocialMediaDialogState()
+fun rememberRecipeImportSocialMediaDialogState(
+    viewModel: SocialMediaImportViewModel = koinViewModel()
+): RecipeImportSocialMediaDialogState {
+    return remember(viewModel) {
+        RecipeImportSocialMediaDialogState(viewModel)
     }
 }
 
 class RecipeImportSocialMediaDialogState(
+    internal val viewModel: SocialMediaImportViewModel,
     val shown: MutableState<Boolean> = mutableStateOf(false)
 ) {
-    var data = RecipeImportCommonStateData()
-    var recipeDescription by mutableStateOf("")
-
-    var autoFetch = false
-
+    /** @param autoFetch read the post right away (shared links) */
     fun open(url: String = "", autoFetch: Boolean = false) {
-        this.data = RecipeImportCommonStateData()
-
-        this.autoFetch = autoFetch
-        this.shown.value = true
-
-        this.data.url = url
-    }
-
-    fun open() {
-        this.data = RecipeImportCommonStateData()
-        this.shown.value = true
+        viewModel.open(url, autoFetch)
+        shown.value = true
     }
 
     fun dismiss() {
-        this.shown.value = false
-    }
-}
-
-/** Resolve a social-media thumbnail URL to bytes. Data URLs are decoded locally, anything non-http(s) is skipped. Returns null when unusable. */
-private suspend fun fetchSocialMediaImageBytes(imageUrl: String?): ByteArray? {
-    if(imageUrl.isNullOrBlank()) return null
-
-    if(imageUrl.startsWith("data:", ignoreCase = true)) {
-        return try {
-            val base64Payload = imageUrl.substringAfter(",", missingDelimiterValue = "")
-            if(base64Payload.isBlank()) return null
-            if(base64Payload.length > MAX_DATA_URL_CHARS) {
-                Logger.e("RecipeImportSocialMediaDialog.kt") {
-                    "Skipping oversized data: URL thumbnail (${base64Payload.length} chars)"
-                }
-                return null
-            }
-            Base64.decode(base64Payload.trim())
-        } catch(e: Exception) {
-            Logger.e("RecipeImportSocialMediaDialog.kt", e)
-            null
-        }
-    }
-
-    if(!(imageUrl.startsWith("http://", ignoreCase = true) ||
-            imageUrl.startsWith("https://", ignoreCase = true))
-    ) {
-        Logger.e("RecipeImportSocialMediaDialog.kt") {
-            "Skipping social-media thumbnail with unsupported scheme: ${imageUrl.take(64)}"
-        }
-        return null
-    }
-
-    val httpClient = HttpClient {
-        followRedirects = true
-    }
-    try {
-        val bytes = httpClient.get(imageUrl).bodyAsBytes()
-        if(bytes.size > MAX_THUMBNAIL_BYTES) {
-            Logger.e("RecipeImportSocialMediaDialog.kt") {
-                "Skipping oversized social-media thumbnail (${bytes.size} bytes)"
-            }
-            return null
-        }
-        return bytes
-    } finally {
-        httpClient.close()
+        viewModel.close()
+        shown.value = false
     }
 }
 
@@ -194,15 +142,109 @@ private suspend fun fetchSocialMediaImageBytes(imageUrl: String?): ByteArray? {
 fun RecipeImportSocialMediaDialog(
     vm: KitshnViewModel,
     state: RecipeImportSocialMediaDialogState,
-    onViewRecipe: (recipe: TandoorRecipe) -> Unit = { }
+    onViewRecipe: (recipe: TandoorRecipe) -> Unit = { },
+    /** the post links to a recipe website (Pinterest), import that with the URL import */
+    onImportWebsite: (url: String) -> Unit = { }
 ) {
+    // only for SelectAIProviderDialog, which still takes the client (legacy)
     val client = vm.tandoorClient ?: return
 
     if(!state.shown.value) return
 
-    val coroutineScope = rememberCoroutineScope()
-    val focusRequester = remember { FocusRequester() }
+    val viewModel = state.viewModel
     val hapticFeedback = LocalHapticFeedback.current
+
+    LaunchedEffect(viewModel) {
+        viewModel.events.collect { event ->
+            when(event) {
+                is SocialMediaImportEvent.OpenRecipe -> {
+                    state.dismiss()
+                    vm.viewRecipe(event.id)
+                }
+
+                is SocialMediaImportEvent.ImportWebsite -> {
+                    state.dismiss()
+                    onImportWebsite(event.url)
+                }
+
+                is SocialMediaImportEvent.Imported -> {
+                    state.dismiss()
+                    onViewRecipe(event.recipe)
+                }
+            }
+        }
+    }
+
+    LaunchedEffect(viewModel.generateRequest.state) {
+        if(viewModel.generateRequest.state == TandoorRequestStateState.SUCCESS ||
+            viewModel.generateRequest.state == TandoorRequestStateState.ERROR
+        ) hapticFeedback.handleTandoorRequestState(viewModel.generateRequest)
+    }
+
+    LaunchedEffect(viewModel.importRequest.state) {
+        if(viewModel.importRequest.state == TandoorRequestStateState.ERROR)
+            hapticFeedback.handleTandoorRequestState(viewModel.importRequest)
+    }
+
+    val selectAIProviderDialogState = rememberSelectAIProviderDialogState()
+    val step = viewModel.step
+
+    AdaptiveFullscreenDialog(
+        onDismiss = { state.dismiss() },
+        title = { Text(text = stringResource(Res.string.recipe_creation_type_import_social_media_label)) },
+        topAppBarActions = {
+            if(step == SocialMediaImportStep.Preview) FilledIconButton(
+                onClick = { viewModel.importRecipe() }
+            ) {
+                IconWithState(
+                    progressIndicatorTint = LocalContentColor.current,
+                    imageVector = Icons.Rounded.Add,
+                    contentDescription = stringResource(Res.string.action_import),
+                    state = viewModel.importRequest.state.toIconWithState()
+                )
+            }
+        },
+        bottomBar = {
+            if(step == SocialMediaImportStep.Input || step == SocialMediaImportStep.Review) AIProviderBar(
+                name = viewModel.aiProvider?.name,
+                isError = (viewModel.error as? SocialMediaImportError.Message)?.text ==
+                        Res.string.error_social_media_no_ai_provider,
+                onClick = { selectAIProviderDialogState.open(viewModel.aiProvider) }
+            )
+        },
+        maxWidth = 600.dp
+    ) { nsc, _, _ ->
+        when(step) {
+            SocialMediaImportStep.Input -> InputStep(viewModel, nsc)
+            is SocialMediaImportStep.Reading -> ReadingStep(viewModel, step)
+            SocialMediaImportStep.Review -> ReviewStep(viewModel)
+            SocialMediaImportStep.Generating -> Box(
+                Modifier.fillMaxSize(),
+                contentAlignment = Alignment.Center
+            ) {
+                AnimatedContainedLoadingIndicator(visible = true)
+            }
+
+            SocialMediaImportStep.Preview -> PreviewStep(viewModel, nsc)
+        }
+    }
+
+    SelectAIProviderDialog(
+        client = client,
+        state = selectAIProviderDialogState
+    ) {
+        if(it == null) return@SelectAIProviderDialog
+        viewModel.selectAiProvider(it)
+        hapticFeedback.performHapticFeedback(HapticFeedbackType.Confirm)
+    }
+}
+
+@Composable
+private fun InputStep(
+    viewModel: SocialMediaImportViewModel,
+    nsc: NestedScrollConnection
+) {
+    val focusRequester = remember { FocusRequester() }
 
     // used as a workaround because keyboardController.hide doesn't work on iOS
     // https://github.com/aimok04/kitshn/issues/312
@@ -212,54 +254,71 @@ fun RecipeImportSocialMediaDialog(
         disableTextField = false
     }
 
-    val selectAIProviderDialogState = rememberSelectAIProviderDialogState()
-    var aiProvider by remember { mutableStateOf<TandoorAIProvider?>(null) }
+    fun start() {
+        disableTextField = true
+        viewModel.start()
+    }
+
+    LazyColumn(Modifier.nestedScroll(nsc)) {
+        item {
+            Column(
+                Modifier
+                    .fillMaxWidth()
+                    .padding(16.dp)
+            ) {
+                TextField(
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .focusRequester(focusRequester),
+                    value = viewModel.url,
+                    label = { Text(text = stringResource(Res.string.common_recipe_url)) },
+                    enabled = !disableTextField,
+                    leadingIcon = {
+                        Icon(Icons.Rounded.Receipt, stringResource(Res.string.common_recipe_url))
+                    },
+                    singleLine = true,
+                    keyboardActions = KeyboardActions(onGo = { start() }),
+                    keyboardOptions = KeyboardOptions(imeAction = ImeAction.Go),
+                    isError = viewModel.error != null,
+                    supportingText = {
+                        Text(stringResource(Res.string.recipe_creation_type_import_social_media_disclaimer))
+                    },
+                    onValueChange = { viewModel.onUrlChange(it) }
+                )
+
+                RecipeImportContinueButton(
+                    modifier = Modifier.padding(top = 8.dp),
+                    onClick = { start() }
+                )
+            }
+        }
+
+        errorItem(viewModel.error)
+    }
 
     LaunchedEffect(Unit) {
-        TandoorRequestState(reportErrors = false).wrapRequest {
-            val space = vm.tandoorClient!!.space.current()
-            aiProvider = space.ai_default_provider
+        if(viewModel.url.isNotBlank()) return@LaunchedEffect
+        delay(500)
+        try {
+            focusRequester.requestFocus()
+        } catch(e: IllegalStateException) {
+            // not attached (anymore)
         }
     }
+}
 
-    val fetchAiRequestState = rememberTandoorRequestState()
-    fun fetchAi() = coroutineScope.launch {
-        fetchAiRequestState.wrapRequest {
-            if(state.recipeDescription.length <= 3)
-                throw UserMessageException("Recipe description has to be longer than three characters.")
-
-            val response = client.aiImport.fetch(
-                file = null,
-                text = state.recipeDescription,
-                aiProviderId = aiProvider?.id ?: -1
-            )
-            if(response.recipe == null && response.recipeId != null) {
-                state.dismiss()
-                vm.viewRecipe(response.recipeId)
-                return@wrapRequest
-            }
-
-            if(response.error) {
-                throw UserMessageException(response.msg.orEmpty())
-            }
-
-            response.recipe?.sourceUrl = state.data.url
-
-            state.data.recipeFromSource = response
-            state.data.populate()
-        }
-
-        hapticFeedback.handleTandoorRequestState(fetchAiRequestState)
-        // hide dialog to prevent crash on iOS; the error is shown by the central message host
-        if(fetchAiRequestState.state == TandoorRequestStateState.ERROR) state.dismiss()
-    }
-
-    var displayWebView by remember { mutableStateOf(false) }
-    val webViewNavigator = rememberWebViewNavigator()
-    val webViewState = rememberWebViewState(url = state.data.url).apply {
+@OptIn(ExperimentalMaterial3ExpressiveApi::class)
+@Composable
+private fun ReadingStep(
+    viewModel: SocialMediaImportViewModel,
+    step: SocialMediaImportStep.Reading
+) {
+    val navigator = rememberWebViewNavigator()
+    val webViewState = rememberWebViewState(url = step.url).apply {
         val userAgentBuilder = StringBuilder()
             .append("Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/140.0.0.0 Safari/537.36")
 
+        // the snapshot script returns a string instead of an object for WKWebView
         if(platformDetails.platform == Platforms.IOS) {
             userAgentBuilder.append(" ")
             userAgentBuilder.append("kitshnWebKit")
@@ -270,269 +329,249 @@ fun RecipeImportSocialMediaDialog(
         webSettings.androidWebSettings.domStorageEnabled = true
     }
 
-    val fetchWebsiteRequestState = rememberTandoorRequestState(reportErrors = false) // shown inline
-    LaunchedEffect(webViewState.loadingState) {
-        if(webViewState.loadingState != LoadingState.Finished) return@LaunchedEffect
-
-        delay(2000)
-
-        fetchWebsiteRequestState.wrapRequest {
-            val response = withTimeoutOrNull(SOCIAL_MEDIA_IMPORT_TIMEOUT_MS) {
-                var scriptResponse: SocialMediaImportScriptResponse? = null
-                while(scriptResponse == null) {
-                    delay(1000)
-                    scriptResponse = webViewNavigator.runSocialMediaImportScript()
-                }
-                scriptResponse
-            } ?: throw UserMessageException(getString(Res.string.error_social_media_post_unavailable))
-
-            if(response.imageURL != null) {
-                val imageUrl = response.imageURL
-                try {
-                    state.data.uploadImage = fetchSocialMediaImageBytes(imageUrl)
-                } catch(e: Exception) {
-                    Logger.e("RecipeImportSocialMediaDialog.kt", e)
-                    state.data.uploadImage = null
-                }
-            }
-
-            state.recipeDescription = response.description ?: ""
-            fetchAi()
+    // keyed on the URL only: the step is copied when the page needs interaction, reading goes on
+    LaunchedEffect(step.url) {
+        viewModel.readPage {
+            if(webViewState.loadingState == LoadingState.Finished) navigator.captureSocialMediaPageSnapshot() else null
         }
-
-        displayWebView = false
-        hapticFeedback.handleTandoorRequestState(fetchWebsiteRequestState)
     }
 
-    fun fetchWebsite() {
-        disableTextField = true
-        displayWebView = true
-    }
-
-    LaunchedEffect(state.autoFetch) {
-        if(!state.autoFetch) return@LaunchedEffect
-        state.autoFetch = false
-
-        if (aiProvider == null) {
-            // refetch space to gain default AI provider
-            TandoorRequestState(reportErrors = false).wrapRequest {
-                val space = vm.tandoorClient!!.space.current()
-                aiProvider = space.ai_default_provider
-            }
-
-            // don't proceed when there is no AI provider
-            if (aiProvider == null) return@LaunchedEffect
-        }
-
-        fetchWebsite()
-    }
-
-    val recipeImportRequestState = rememberTandoorRequestState()
-
-    AdaptiveFullscreenDialog(
-        onDismiss = { state.dismiss() },
-        title = { Text(text = stringResource(Res.string.recipe_creation_type_import_social_media_label)) },
-        topAppBarActions = {
-            if(state.data.recipeFromSource != null) FilledIconButton(
-                onClick = {
-                    coroutineScope.launch {
-                        if(recipeImportRequestState.state == TandoorRequestStateState.LOADING) return@launch
-                        recipeImportRequestState.wrapRequest {
-                            state.data.import(
-                                onViewRecipe = onViewRecipe,
-                                onDismiss = {
-                                    state.dismiss()
-                                }
-                            )
-                        }
-
-                        hapticFeedback.handleTandoorRequestState(recipeImportRequestState)
-                    }
-                }
-            ) {
-                IconWithState(
-                    progressIndicatorTint = LocalContentColor.current,
-                    imageVector = Icons.Rounded.Add,
-                    contentDescription = stringResource(Res.string.action_import),
-                    state = recipeImportRequestState.state.toIconWithState()
-                )
-            }
-        },
-        bottomBar = {
-            BottomAppBar(
-                contentPadding = PaddingValues(8.dp)
-            ) {
-                TextField(
-                    modifier = Modifier.fillMaxWidth(),
-
-                    readOnly = true,
-
-                    leadingIcon = {
-                        Icon(
-                            Icons.Rounded.Flare,
-                            stringResource(Res.string.common_ai_provider)
-                        )
-                    },
-                    label = { Text(text = stringResource(Res.string.common_ai_provider)) },
-                    value = aiProvider?.name ?: "",
-
-                    interactionSource = remember { MutableInteractionSource() }
-                        .also { interactionSource ->
-                            LaunchedEffect(interactionSource) {
-                                interactionSource.interactions.collect {
-                                    if(it !is FocusInteraction.Focus && it !is PressInteraction.Release) return@collect
-                                    selectAIProviderDialogState.open(
-                                        aiProvider
-                                    )
-                                }
-                            }
-                        },
-
-                    onValueChange = { }
-                )
-            }
-        },
-        maxWidth = 600.dp
-    ) { nsc, _, _ ->
-        if(!displayWebView && fetchAiRequestState.state != TandoorRequestStateState.LOADING) {
-            Column {
-                BoxWithConstraints {
-                    val containerSize = ((maxHeight - 350.dp) / 2).coerceAtLeast(205.dp)
-
-                    LazyColumn(
-                        Modifier.nestedScroll(nsc)
-                    ) {
-                        if(state.data.recipeFromSource == null) {
-                            item {
-                                Row(
-                                    Modifier
-                                        .fillMaxWidth()
-                                        .padding(16.dp),
-                                    horizontalArrangement = Arrangement.SpaceBetween
-                                ) {
-                                    TextField(
-                                        modifier = Modifier
-                                            .weight(1f, true)
-                                            .focusRequester(focusRequester),
-
-                                        value = state.data.url,
-                                        label = { Text(text = stringResource(Res.string.common_recipe_url)) },
-
-                                        enabled = !disableTextField,
-
-                                        leadingIcon = {
-                                            Icon(
-                                                Icons.Rounded.Receipt,
-                                                stringResource(Res.string.common_recipe_url)
-                                            )
-                                        },
-
-                                        singleLine = true,
-
-                                        keyboardActions = KeyboardActions(onGo = { fetchWebsite() }),
-                                        keyboardOptions = KeyboardOptions(imeAction = ImeAction.Go),
-
-                                        isError = fetchWebsiteRequestState.state == TandoorRequestStateState.ERROR,
-                                        supportingText = {
-                                            Text(
-                                                text = when(fetchWebsiteRequestState.state) {
-                                                    TandoorRequestStateState.ERROR -> "${
-                                                        stringResource(
-                                                            Res.string.error_recipe_could_not_be_loaded
-                                                        )
-                                                    }: ${fetchWebsiteRequestState.error?.message}"
-
-                                                    else -> stringResource(Res.string.recipe_creation_type_import_social_media_disclaimer)
-                                                }
-                                            )
-                                        },
-
-                                        onValueChange = { state.data.url = it }
-                                    )
-
-                                    IconButton(
-                                        modifier = Modifier.padding(start = 8.dp, top = 4.dp),
-                                        colors = IconButtonDefaults.filledIconButtonColors(),
-                                        onClick = { fetchWebsite() }
-                                    ) {
-                                        Icon(
-                                            Icons.Rounded.Download,
-                                            stringResource(Res.string.action_download)
-                                        )
-                                    }
-
-                                    LaunchedEffect(Unit) {
-                                        delay(500)
-
-                                        try {
-                                            this.coroutineContext.job.invokeOnCompletion {
-                                                focusRequester.requestFocus()
-                                            }
-                                        } catch(e: Exception) {
-                                            Logger.e("RecipeImportSocialMediaDialog.kt", e)
-                                        }
-                                    }
-                                }
-                            }
-                        }
-
-                        RecipeImportCommon(
-                            fetchRequestState = fetchAiRequestState,
-                            data = state.data,
-                            containerSize = containerSize,
-                            displayDivider = false
-                        )
-                    }
-                }
-            }
-        }else if(displayWebView){
-            Box {
-                WebView(
-                    modifier = Modifier
-                        .padding(16.dp)
-                        .fillMaxSize()
-                        .clip(RoundedCornerShape(16.dp)),
-                    state = webViewState,
-                    navigator = webViewNavigator
-                )
-
-                var hideWebViewOverlay by remember { mutableStateOf(false) }
-                if(!hideWebViewOverlay) Box(
-                    Modifier
-                        .padding(16.dp)
-                        .fillMaxSize()
-                        .clip(RoundedCornerShape(16.dp))
-                        .clickable {
-                            hideWebViewOverlay = true
-                        }
-                        .placeholder(
-                            visible = true,
-                            color = MaterialTheme.colorScheme.background.copy(alpha = 0.6f),
-                            highlight = PlaceholderHighlight.shimmer(
-                                highlightColor = MaterialTheme.colorScheme.primaryContainer.copy(
-                                    alpha = 0.9f
-                                )
-                            )
-                        )
-                )
-            }
-        }
-
-        Box(
-            Modifier.fillMaxSize(),
-            contentAlignment = Alignment.Center
+    Column(Modifier.fillMaxSize()) {
+        Row(
+            Modifier
+                .fillMaxWidth()
+                .padding(start = 16.dp, end = 8.dp, top = 8.dp),
+            verticalAlignment = Alignment.CenterVertically,
+            horizontalArrangement = Arrangement.spacedBy(12.dp)
         ) {
-            AnimatedContainedLoadingIndicator(
-                visible = fetchAiRequestState.state == TandoorRequestStateState.LOADING
+            if(!step.needsInteraction) LoadingIndicator(Modifier.size(32.dp))
+
+            Text(
+                modifier = Modifier.weight(1f),
+                text = stringResource(
+                    if(step.needsInteraction) Res.string.social_media_import_needs_interaction
+                    else Res.string.social_media_import_reading
+                ),
+                style = MaterialTheme.typography.bodyMedium
+            )
+
+            TextButton(onClick = { viewModel.cancelReading() }) {
+                Text(stringResource(Res.string.action_abort))
+            }
+        }
+
+        Box(Modifier.weight(1f)) {
+            WebView(
+                modifier = Modifier
+                    .padding(16.dp)
+                    .fillMaxSize()
+                    .clip(RoundedCornerShape(16.dp)),
+                state = webViewState,
+                navigator = navigator
+            )
+
+            // tapping reveals the page, e.g. to answer a cookie notice
+            var hideWebViewOverlay by remember { mutableStateOf(false) }
+            if(!hideWebViewOverlay && !step.needsInteraction) Box(
+                Modifier
+                    .padding(16.dp)
+                    .fillMaxSize()
+                    .clip(RoundedCornerShape(16.dp))
+                    .clickable { hideWebViewOverlay = true }
+                    .placeholder(
+                        visible = true,
+                        color = MaterialTheme.colorScheme.background.copy(alpha = 0.6f),
+                        highlight = PlaceholderHighlight.shimmer(
+                            highlightColor = MaterialTheme.colorScheme.primaryContainer.copy(alpha = 0.9f)
+                        )
+                    )
             )
         }
     }
+}
 
-    SelectAIProviderDialog(
-        client = client,
-        state = selectAIProviderDialogState
+@Composable
+private fun ReviewStep(viewModel: SocialMediaImportViewModel) {
+    // field + button fill the screen: the prompt scrolls inside the field, the button never
+    // scrolls out of reach (the dialog keeps everything above the keyboard)
+    Column(Modifier.fillMaxSize()) {
+        viewModel.error?.let { ErrorCard(it) }
+        viewModel.hint?.let { HintCard(it) }
+
+        TextField(
+            modifier = Modifier
+                .weight(1f)
+                .fillMaxWidth()
+                .padding(start = 16.dp, end = 16.dp, top = 16.dp),
+            value = viewModel.text,
+            onValueChange = { viewModel.text = it },
+            label = { Text(stringResource(Res.string.social_media_import_prompt_label)) },
+            supportingText = { Text(stringResource(Res.string.social_media_import_prompt_description)) }
+        )
+
+        Button(
+            modifier = Modifier
+                .fillMaxWidth()
+                .padding(start = 16.dp, end = 16.dp, top = 8.dp, bottom = 16.dp),
+            onClick = { viewModel.generate() }
+        ) {
+            Icon(
+                Icons.Rounded.AutoAwesome,
+                contentDescription = null,
+                modifier = Modifier.size(ButtonDefaults.IconSize)
+            )
+            Text(
+                modifier = Modifier.padding(start = ButtonDefaults.IconSpacing),
+                text = stringResource(Res.string.social_media_import_create_recipe)
+            )
+        }
+    }
+}
+
+@Composable
+private fun PreviewStep(
+    viewModel: SocialMediaImportViewModel,
+    nsc: NestedScrollConnection
+) {
+    BoxWithConstraints {
+        val containerSize = ((maxHeight - 350.dp) / 2).coerceAtLeast(205.dp)
+
+        LazyColumn(Modifier.nestedScroll(nsc)) {
+            errorItem(viewModel.error)
+
+            item {
+                TextButton(
+                    modifier = Modifier.padding(horizontal = 8.dp),
+                    onClick = { viewModel.editText() }
+                ) {
+                    Icon(
+                        Icons.Rounded.Edit,
+                        contentDescription = null,
+                        modifier = Modifier.size(ButtonDefaults.IconSize)
+                    )
+                    Text(
+                        modifier = Modifier.padding(start = ButtonDefaults.IconSpacing),
+                        text = stringResource(Res.string.social_media_import_edit_prompt)
+                    )
+                }
+            }
+
+            RecipeImportCommon(
+                fetchRequestState = viewModel.generateRequest,
+                data = viewModel.data,
+                containerSize = containerSize,
+                displayDivider = false
+            )
+        }
+    }
+}
+
+@Composable
+private fun AIProviderBar(
+    name: String?,
+    isError: Boolean,
+    onClick: () -> Unit
+) {
+    BottomAppBar(contentPadding = PaddingValues(8.dp)) {
+        TextField(
+            modifier = Modifier.fillMaxWidth(),
+            readOnly = true,
+            isError = isError,
+            leadingIcon = {
+                Icon(Icons.Rounded.Flare, stringResource(Res.string.common_ai_provider))
+            },
+            label = { Text(text = stringResource(Res.string.common_ai_provider)) },
+            value = name ?: "",
+            interactionSource = remember { MutableInteractionSource() }
+                .also { interactionSource ->
+                    LaunchedEffect(interactionSource) {
+                        interactionSource.interactions.collect {
+                            if(it !is FocusInteraction.Focus && it !is PressInteraction.Release) return@collect
+                            onClick()
+                        }
+                    }
+                },
+            onValueChange = { }
+        )
+    }
+}
+
+private fun LazyListScope.errorItem(error: SocialMediaImportError?) {
+    if(error == null) return
+    item(key = "error") { ErrorCard(error) }
+}
+
+@Composable
+private fun ErrorCard(error: SocialMediaImportError) {
+    val (title, text) = error.titleAndText()
+    MessageCard(
+        icon = Icons.Rounded.ErrorOutline,
+        title = title,
+        text = text,
+        containerColor = MaterialTheme.colorScheme.errorContainer,
+        contentColor = MaterialTheme.colorScheme.onErrorContainer
+    )
+}
+
+@Composable
+private fun HintCard(hint: SocialMediaImportHint) {
+    MessageCard(
+        icon = Icons.Rounded.Info,
+        title = null,
+        text = stringResource(
+            when(hint) {
+                SocialMediaImportHint.AUTHOR_COMMENT_ADDED -> Res.string.social_media_import_hint_author_comment
+                SocialMediaImportHint.ONLY_PREVIEW -> Res.string.social_media_import_hint_only_preview
+                SocialMediaImportHint.LITTLE_TEXT -> Res.string.social_media_import_hint_little_text
+                SocialMediaImportHint.NO_RECIPE_FOUND -> Res.string.social_media_import_hint_no_recipe_found
+            }
+        ),
+        containerColor = MaterialTheme.colorScheme.secondaryContainer,
+        contentColor = MaterialTheme.colorScheme.onSecondaryContainer
+    )
+}
+
+/** same wording as the app-wide message host, which this dialog covers */
+@Composable
+private fun SocialMediaImportError.titleAndText(): Pair<String?, String> = when(this) {
+    is SocialMediaImportError.Message -> null to stringResource(text)
+    is SocialMediaImportError.Text -> null to text
+    is SocialMediaImportError.Api -> when((error as? TandoorApiException.Network)?.kind) {
+        TandoorApiException.Network.Kind.TIMEOUT -> null to stringResource(Res.string.message_tandoor_timeout)
+        TandoorApiException.Network.Kind.UNREACHABLE -> null to stringResource(Res.string.message_tandoor_unreachable)
+        else -> {
+            val content = error.dialogContent()
+            stringResource(content.title) to listOfNotNull(
+                stringResource(content.text),
+                content.detail?.ifBlank { null }
+            ).joinToString("\n\n")
+        }
+    }
+}
+
+@Composable
+private fun MessageCard(
+    icon: ImageVector,
+    title: String?,
+    text: String,
+    containerColor: Color,
+    contentColor: Color
+) {
+    Card(
+        modifier = Modifier
+            .fillMaxWidth()
+            .padding(start = 16.dp, end = 16.dp, top = 8.dp),
+        colors = CardDefaults.cardColors(containerColor = containerColor, contentColor = contentColor)
     ) {
-        aiProvider = it
-        hapticFeedback.performHapticFeedback(HapticFeedbackType.Confirm)
+        Row(
+            Modifier.padding(16.dp),
+            horizontalArrangement = Arrangement.spacedBy(12.dp)
+        ) {
+            Icon(icon, contentDescription = null)
+            Column(verticalArrangement = Arrangement.spacedBy(4.dp)) {
+                if(title != null) Text(title, style = MaterialTheme.typography.titleSmall)
+                Text(text, style = MaterialTheme.typography.bodyMedium)
+            }
+        }
     }
 }

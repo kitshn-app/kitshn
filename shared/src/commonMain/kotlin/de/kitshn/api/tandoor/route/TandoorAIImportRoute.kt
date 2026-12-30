@@ -1,9 +1,9 @@
 package de.kitshn.api.tandoor.route
 
 import de.kitshn.api.tandoor.TandoorClient
+import de.kitshn.api.tandoor.decodeOrThrowParse
 import de.kitshn.api.tandoor.model.recipe.TandoorRecipeFromSource
 import de.kitshn.api.tandoor.postMultipart
-import de.kitshn.util.json
 import io.ktor.client.statement.bodyAsText
 import io.ktor.http.Headers
 import io.ktor.http.HttpHeaders
@@ -41,7 +41,7 @@ class TandoorAIImportRoute(client: TandoorClient) : TandoorBaseRoute(client) {
             append("ai_provider_id", aiProviderId)
         }
 
-        val recipeFromSource = json.decodeFromString<TandoorRecipeFromSource>(response.bodyAsText())
+        val recipeFromSource = decodeOrThrowParse<TandoorRecipeFromSource>(response.bodyAsText())
         recipeFromSource.client = client
         return recipeFromSource
     }

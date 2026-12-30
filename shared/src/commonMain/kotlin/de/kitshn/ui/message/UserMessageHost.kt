@@ -122,7 +122,7 @@ private suspend fun UserMessage.snackbarVisuals(): SnackbarVisuals = when(this) 
     }
 }
 
-private class ErrorDialogContent(
+internal class ErrorDialogContent(
     val icon: ImageVector,
     val title: StringResource,
     val text: StringResource,
@@ -132,7 +132,7 @@ private class ErrorDialogContent(
     val reportable: Boolean = false
 )
 
-private fun TandoorApiException.dialogContent(): ErrorDialogContent = when(this) {
+internal fun TandoorApiException.dialogContent(): ErrorDialogContent = when(this) {
     is TandoorApiException.Network -> ErrorDialogContent(
         icon = Icons.Rounded.Lock,
         title = Res.string.error_dialog_tls_title,

@@ -4,6 +4,8 @@ import de.kitshn.KitshnViewModel
 import de.kitshn.KitshnViewModelArgs
 import de.kitshn.settings.SettingsRepo
 import de.kitshn.repo.FoodRepo
+import de.kitshn.repo.RecipeImportRepo
+import de.kitshn.repo.TandoorRecipeImportRepo
 import de.kitshn.repo.ShoppingListRepo
 import de.kitshn.repo.ShoppingRepo
 import de.kitshn.repo.SupermarketCategoryRepo
@@ -11,6 +13,7 @@ import de.kitshn.repo.SupermarketRepo
 import de.kitshn.repo.UnitRepo
 import de.kitshn.session.TandoorSession
 import de.kitshn.ui.message.UserMessageCenter
+import de.kitshn.viewmodel.SocialMediaImportViewModel
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.IO
@@ -93,6 +96,7 @@ private val repositoryModule = module {
             scope = get(APPLICATION_SCOPE_QUALIFIER),
         )
     }
+    single<RecipeImportRepo> { TandoorRecipeImportRepo(session = get()) }
 }
 
 private val viewModelModule = module {
@@ -113,6 +117,7 @@ private val viewModelModule = module {
             onLaunched = args.onLaunched,
         )
     }
+    viewModel { SocialMediaImportViewModel(repo = get()) }
 }
 
 fun sharedKoinModules(): List<Module> = listOf(

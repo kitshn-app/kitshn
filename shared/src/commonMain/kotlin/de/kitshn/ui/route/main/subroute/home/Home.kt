@@ -312,7 +312,8 @@ fun RouteMainSubrouteHome(
     RecipeImportSocialMediaDialog(
         vm = p.vm,
         state = recipeImportSocialMediaDialogState,
-        onViewRecipe = { p.vm.viewRecipe(it.id) }
+        onViewRecipe = { p.vm.viewRecipe(it.id) },
+        onImportWebsite = { recipeImportUrlDialogState.open(url = it, autoFetch = true) }
     )
 
     if(p.vm.tandoorClient != null) {
