@@ -51,3 +51,21 @@ body:
       description: Add crash logs, images or videos if you'd like!
     validations:
       required: false
+  - type: dropdown
+    id: ai-usage
+    attributes:
+      label: AI usage
+      description: Did you use AI for this issue? See "Use of AI" in [CONTRIBUTING.md](https://github.com/kitshn-app/kitshn/blob/main/CONTRIBUTING.md).
+      options:
+        - No AI was used
+        - Only for translating or correcting my own text
+        - "AI helped me find or analyze the problem"
+    validations:
+      required: true
+  - type: checkboxes
+    id: human-written
+    attributes:
+      label: Confirmation
+      options:
+        - label: This issue is written in my own words (translation and spelling help are fine), and I have checked everything in it.
+          required: true

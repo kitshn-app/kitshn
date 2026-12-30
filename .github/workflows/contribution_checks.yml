@@ -1,0 +1,134 @@
+name: Contribution checks
+
+# Checks that pull requests and issues follow CONTRIBUTING.md (template filled out, AI disclosure)
+# and leaves one self-updating comment if something is missing. It never fails a build.
+#
+# pull_request_target runs with a token that can comment on pull requests from forks.
+# It only reads the pull request's text and commit messages via the API.
+# NEVER check out or run code from the pull request in this workflow.
+
+on:
+  pull_request_target:
+    types: [ opened, edited, reopened, synchronize ]
+  issues:
+    types: [ opened ]
+
+permissions:
+  contents: read
+  issues: write
+  pull-requests: write
+
+concurrency:
+  group: contribution-checks-${{ github.event.pull_request.number || github.event.issue.number }}
+  cancel-in-progress: true
+
+jobs:
+  pull-request:
+    name: "Pull request template"
+    if: github.event_name == 'pull_request_target' && github.event.pull_request.user.type != 'Bot'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/github-script@v8
+        with:
+          script: |
+            const MARKER = '<!-- contribution-check -->';
+            const { owner, repo } = context.repo;
+            const pr = context.payload.pull_request;
+            const contributing = `${context.serverUrl}/${owner}/${repo}/blob/main/CONTRIBUTING.md`;
+            const body = (pr.body || '').replace(/\r\n/g, '\n');
+
+            // content of a "## Heading" section without HTML comments, null if the heading is missing
+            const section = (heading) => {
+              const match = body.match(new RegExp(`^## ${heading}[ \\t]*$([\\s\\S]*?)(?=^## |(?![\\s\\S]))`, 'm'));
+              return match ? match[1].replace(/<!--[\s\S]*?-->/g, '').trim() : null;
+            };
+
+            const problems = [];
+            const ownWords = section('In your own words');
+            const aiUsage = section('AI usage');
+
+            if (ownWords === null || aiUsage === null) {
+              problems.push('The pull request template is missing or incomplete. Please fill out the template completely.');
+            } else {
+              if (!ownWords) {
+                problems.push('The section **In your own words** is empty. Please explain your change in your own words, without AI.');
+              }
+
+              const noAi = /^- \[x\] No AI was used/im.test(aiUsage);
+              const usedAi = /^- \[x\] AI generated parts of the code/im.test(aiUsage);
+              if (noAi === usedAi) {
+                problems.push('Please check **exactly one** box in the section **AI usage**.');
+              }
+
+              if (usedAi) {
+                const commits = await github.paginate(github.rest.pulls.listCommits, {
+                  owner, repo, pull_number: pr.number, per_page: 100
+                });
+                const hasTrailer = commits.some((c) => /^(assisted-by|co-authored-by):/im.test(c.commit.message));
+                if (!hasTrailer) {
+                  problems.push('AI generated parts of the code, but none of the commits has an `Assisted-by:` or `Co-authored-by:` trailer.');
+                }
+              }
+            }
+
+            const comments = await github.paginate(github.rest.issues.listComments, {
+              owner, repo, issue_number: pr.number, per_page: 100
+            });
+            const existing = comments.find((c) => c.user.type === 'Bot' && c.body.includes(MARKER));
+
+            if (problems.length === 0) {
+              if (existing) {
+                await github.rest.issues.updateComment({
+                  owner, repo, comment_id: existing.id,
+                  body: `${MARKER}\n✅ Thanks, the pull request template looks complete now.`
+                });
+              }
+              return;
+            }
+
+            const text = [
+              MARKER,
+              'Thanks for your pull request! An automatic check found some things to fix:',
+              '',
+              ...problems.map((p) => `- ${p}`),
+              '',
+              `See [CONTRIBUTING.md](${contributing}) for details. This comment updates itself when you edit the pull request.`
+            ].join('\n');
+
+            if (existing) {
+              await github.rest.issues.updateComment({ owner, repo, comment_id: existing.id, body: text });
+            } else {
+              await github.rest.issues.createComment({ owner, repo, issue_number: pr.number, body: text });
+            }
+
+  issue:
+    name: "Issue form"
+    if: >-
+      github.event_name == 'issues' &&
+      github.event.issue.user.type != 'Bot' &&
+      !contains(fromJSON('["OWNER", "MEMBER", "COLLABORATOR"]'), github.event.issue.author_association)
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/github-script@v8
+        with:
+          script: |
+            const { owner, repo } = context.repo;
+            const issue = context.payload.issue;
+            const body = issue.body || '';
+
+            // issue forms render every field as a "### Label" heading
+            if (/^### AI usage\s*$/m.test(body)) return;
+
+            const forms = `${context.serverUrl}/${owner}/${repo}/issues/new/choose`;
+            const contributing = `${context.serverUrl}/${owner}/${repo}/blob/main/CONTRIBUTING.md`;
+            await github.rest.issues.createComment({
+              owner, repo, issue_number: issue.number,
+              body: [
+                `Thanks for your issue! It looks like it wasn't created with one of the [issue forms](${forms}), so some required information is missing (e.g. app version, platform and AI usage).`,
+                '',
+                'Please open a new issue using the forms, or add the missing information here. Issues without it may be closed.',
+                `See [CONTRIBUTING.md](${contributing}) for details.`
+              ].join('\n')
+            });

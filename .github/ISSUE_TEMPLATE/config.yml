@@ -1,0 +1,11 @@
+blank_issues_enabled: false
+contact_links:
+  - name: 🔒 Security vulnerability
+    url: https://github.com/kitshn-app/kitshn/security/advisories/new
+    about: Please report security issues privately, not as a public issue.
+  - name: 🌍 Translations
+    url: https://hosted.weblate.org/projects/kitshn/
+    about: Translations are managed on Weblate.
+  - name: 🍲 Tandoor server problems
+    url: https://github.com/TandoorRecipes/recipes/issues
+    about: Problems with the Tandoor server itself belong in the Tandoor repository.

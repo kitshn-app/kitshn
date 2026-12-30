@@ -35,6 +35,11 @@ Contributions are very welcome 😊
 
 [![Translation status](https://hosted.weblate.org/widget/kitshn/app/multi-auto.svg)](https://hosted.weblate.org/engage/kitshn/)
 
+## 🤝 Contributing
+
+Bug reports, ideas and pull requests are also welcome! Please read [CONTRIBUTING.md](CONTRIBUTING.md)
+first, including the rules for using AI tools.
+
 ## 💪 Notable Features
 
 - [x] Dynamic *home screen*
