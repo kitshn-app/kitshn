@@ -36,7 +36,7 @@
         <item quantity="many">Ви справді хочете видалити ці книги?</item>
         <item quantity="other">Ви справді хочете видалити ці книги?</item>
     </plurals>
-    <string name="home_search_tandoor">Пошук Тандир</string>
+    <string name="home_search_tandoor">Пошук у Tandoor</string>
     <plurals name="action_delete_recipe_books">
         <item quantity="one">Видалити книгу</item>
         <item quantity="few">Видалити книги</item>
@@ -223,7 +223,7 @@
     <string name="action_import">Імпорт</string>
     <string name="action_mark_as_done">Позначити як виконане</string>
     <string name="action_plus_one_week">+ один тиждень</string>
-    <string name="home_search_empty">Обстежили весь Тандур - відповідного рецепту знайти не вдалося.</string>
+    <string name="home_search_empty">Обстежили весь Tandoor - відповідного рецепту знайти не вдалося.</string>
     <string name="action_remove_from_favorites">Видалити з вибраного</string>
     <string name="error">Помилка</string>
     <string name="form_error_field_empty">Це поле необхідно заповнити.</string>
@@ -247,7 +247,7 @@
     <string name="internal_favorites_recipe_book_description">Автоматично створено kitshn</string>
     <string name="common_okay">Гаразд</string>
     <string name="greeting_christmas">З Різдвом 🎅🎄🦌</string>
-    <string name="onboarding_introduction">Ласкаво просимо на кітшн (для тандиру). Щоб продовжити, увійдіть у свій екземпляр Tandoor.</string>
+    <string name="onboarding_introduction">Ласкаво просимо до kitshn (для Tandoor). Щоб продовжити, увійдіть у свій екземпляр Tandoor.</string>
     <string name="settings_section_behavior_hide_ingredient_allocation_action_chip_label">Ігноруйте нерозподілені інгредієнти</string>
     <string name="common_unsaved_changes">Незбережені зміни</string>
     <string name="home_section_five_stars">'⭐⭐⭐⭐⭐</string>
@@ -266,7 +266,7 @@
     <string name="settings_section_about_item_freepik">Походження значка програми</string>
     <string name="navigation_books">Книги</string>
     <string name="home_section_vegan">Веганські ідеї</string>
-    <string name="internal_favorites_recipe_book_name">Улюбленці з кітшн</string>
+    <string name="internal_favorites_recipe_book_name">Улюблене з kitshn</string>
     <string name="home_section_vegetarian">Вегетаріанські страви</string>
     <string name="search_rating_filter">Фільтрувати за рейтингом</string>
     <string name="meal_plan_no_recipes_for_this_day">На цей день не додано рецептів</string>
@@ -286,7 +286,7 @@
     <string name="search_food_including_all_label">Всі інгредієнти включені</string>
     <string name="settings_section_behavior_label">Поведінка</string>
     <string name="onboarding_sign_in_title">Увійдіть в Tandoor</string>
-    <string name="onboarding_welcome">Отримуйте задоволення від приготування їжі з кухнею. Для отримання інформації про помилки, відгуки та ідеї щодо функцій, будь ласка, перегляньте сторінку » Про « в налаштуваннях для контактних варіантів.</string>
+    <string name="onboarding_welcome">Отримуйте задоволення від приготування їжі з kitshn. Для отримання інформації про помилки, відгуки та ідеї щодо функцій, будь ласка, перегляньте сторінку » Про « в налаштуваннях для контактних варіантів.</string>
     <string name="recipe_book_empty">До цієї кулінарної книги ще не додано жодного рецепта.</string>
     <string name="settings_section_appearance_dark_mode_label">Темний режим</string>
     <string name="recipe_books_empty">Кулінарних книг ще не створено — створіть свою першу кулінарну книгу!</string>
