@@ -20,11 +20,13 @@ import androidx.compose.ui.text.font.FontStyle
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextDecoration
 import androidx.compose.ui.unit.TextUnit
+import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.isSpecified
 import androidx.compose.ui.unit.sp
 import com.mikepenz.markdown.coil3.Coil3ImageTransformerImpl
 import com.mikepenz.markdown.m3.Markdown
 import com.mikepenz.markdown.m3.markdownTypography
+import com.mikepenz.markdown.model.markdownPadding
 import de.kitshn.time.TimerDetectionDefs
 import de.kitshn.time.detectTimers
 import de.kitshn.util.isLaunchTimerHandlerImplemented
@@ -144,6 +146,7 @@ fun MarkdownRichTextWithTimerDetection(
                 modifier = modifier,
                 content = md,
                 imageTransformer = Coil3ImageTransformerImpl,
+                padding = markdownPadding(block = 8.dp),
                 typography = markdownTypography(
                     h1 = scaledHeading(1.5f),
                     h2 = scaledHeading(1.35f),
