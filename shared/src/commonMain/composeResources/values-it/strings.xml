@@ -1,7 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="common_search">Cerca</string>
-    <string name="common_unknown_recipe">Ricetta sconosciuta</string>
     <string name="error">Errore</string>
     <string name="common_yesterday">Ieri</string>
     <string name="form_error_field_empty">Questo campo deve essere riempito.</string>
@@ -55,7 +53,6 @@
     <string name="bugsnag_dialog_button_positive">Sì, consenti</string>
     <string name="common_allocate_ingredients">Assegna ingredienti</string>
     <string name="common_description">Descrizione</string>
-    <string name="common_email_address">Indirizzo e-mail</string>
     <string name="common_end_date">Data di fine</string>
     <string name="common_favorites">Preferiti</string>
     <string name="common_field">Campo</string>
@@ -65,8 +62,6 @@
     <string name="common_details">Dettagli</string>
     <string name="common_ingredients">Ingredienti</string>
     <string name="common_keywords">Parole chiave</string>
-    <string name="common_menu">Menù</string>
-    <string name="common_import_recipe">Importa ricetta</string>
     <string name="common_okay">Ok</string>
     <string name="common_properties">Proprietà</string>
     <string name="common_prepairing">Preparazione</string>
@@ -76,17 +71,14 @@
     <string name="action_reorder">Riordina</string>
     <string name="form_error_title_max_64">Il titolo può contenere un massimo di 64 caratteri.</string>
     <string name="action_open_source">Vedi fonte</string>
-    <string name="shortcuts_new_instance_label_long">Crea nuova istanza</string>
     <string name="settings_section_server_delete_and_manage_data_label">Elimina e gestisci i dati</string>
     <string name="common_time_wait">Tempo di attesa</string>
     <string name="home_section_dinner">Idee per la tua cena</string>
     <string name="form_error_source_max_1024">La fonte può contenere un massimo di 1024 caratteri.</string>
-    <string name="shortcuts_new_instance_label_short">Nuova istanza</string>
     <string name="settings_section_server_description">Informazioni sulla tua istanza</string>
     <string name="common_total">totale</string>
     <string name="home_section_austrian">🇦🇹📷🏰</string>
     <string name="error_instance_inaccessible">L\'istanza a cui stai cercando di connetterti non è configurata in questa applicazione.</string>
-    <string name="error_video_playback_not_supported">La riproduzione di video non è supportata su questa piattaforma.</string>
     <string name="recipe_book_favorites_description">Collezione delle tue ricette preferite</string>
     <string name="form_error_description_max_512">La descrizione può contenere un massimo di 512 caratteri.</string>
     <string name="meal_plan_form_add_to_shopping_list_description">Aggiungi automaticamente gli ingredienti necessari alla lista della spesa.</string>
@@ -101,7 +93,6 @@
     <string name="tandoor_compatibility_mixed_compatibility_label">Parzialmente compatibile</string>
     <string name="tandoor_compatibility_incompatible_label">Incompatibile</string>
     <string name="settings_section_server_label">Server</string>
-    <string name="acra_dialog_button_negative">Non inviare</string>
     <string name="action_remove">Rimuovi</string>
     <string name="common_sorting">Ordinamento</string>
     <string name="action_no">No</string>
@@ -121,7 +112,6 @@
     <string name="settings_section_behavior_hide_ingredient_allocation_action_chip_label">Ignora ingredienti non assegnati</string>
     <string name="action_mark_as_done">Segna come già fatto</string>
     <string name="action_plus_one_week">+ una settimana</string>
-    <string name="common_loading_short">Caricamento …</string>
     <string name="common_start_date">Data di inizio</string>
     <string name="common_category">Categoria</string>
     <string name="app_name">kitshn</string>
@@ -162,10 +152,7 @@
     <string name="navigation_list">Tutte le ricette</string>
     <string name="common_name">Nome</string>
     <string name="common_title">Titolo</string>
-    <string name="common_not_supported">Non supportato</string>
     <string name="lorem_ipsum_medium">Lorem ipsum dolor sit amet, consetetur sadipscing elitr, sed diam nonumy eirmod tempor invidunt ut labore et dolore magna aliquyam erat, sed diam voluptua. At vero eos et accusam et justo duo dolores et ea rebum.</string>
-    <string name="acra_dialog_button_positive">Invia</string>
-    <string name="common_minutes">minuti</string>
     <string name="common_source">Fonte</string>
     <string name="navigation_settings">Impostazioni</string>
     <string name="action_apply">Applica</string>

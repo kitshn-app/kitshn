@@ -2,13 +2,6 @@
 <resources>
     <string name="action_add">Přidat</string>
     <string name="action_abort">Zrušit</string>
-    <string name="acra_comment_helper">Pokud chcete, můžete okomentovat, co jste dělali, když nastala tato chyba.</string>
-    <string name="acra_dialog_button_negative">Neposílat</string>
-    <string name="acra_dialog_button_neutral">Zobrazit hlášení</string>
-    <string name="acra_dialog_button_positive">Odeslat</string>
-    <string name="acra_dialog_message">V aplikaci nastala neočekávaná chyba. Prosím zašlete chybové hlášení, abychom ji mohli opravit.\n\nCelé hlášení si můžete před odesláním prohlédnout.</string>
-    <string name="acra_dialog_title">Jejda!</string>
-    <string name="acra_email_address_helper">Můžete zadat svůj e-mail, na který vám pošleme případné aktualizace týkající se vašeho hlášení.</string>
     <string name="action_add_to_favorites">Přidat do oblíbených</string>
     <string name="action_add_to_recipe_books">Přidat do kuchařky</string>
     <string name="action_add_to_meal_plan">Přidat do rozvrhu pokrmů</string>
@@ -61,29 +54,24 @@
     <string name="common_delete_permanently">Navždy smazat</string>
     <string name="common_delete_permanently_text">Tento proces nejde vrátit zpět. Opravdu chcete pokračovat?</string>
     <string name="common_done">Hotovo</string>
-    <string name="common_email_address">E-mailová adresa</string>
     <string name="common_end_date">Datum do</string>
     <string name="common_error_report">Chybové hlášení</string>
     <string name="common_favorites">Oblíbené</string>
     <string name="common_field">Pole</string>
     <string name="common_food">Jídlo</string>
     <string name="common_group_by">Seskupit podle</string>
-    <string name="common_import_recipe">Importovat recept</string>
     <string name="common_info">Informace</string>
     <string name="common_ingredients">Ingredience</string>
     <string name="common_instance_url">URL serveru</string>
     <string name="common_keywords">Klíčová slova</string>
     <string name="common_learn_more">Zjistit více</string>
     <string name="common_loading">Načítání</string>
-    <string name="common_loading_short">Načítání…</string>
     <string name="common_manage_space">Spravovat prostory</string>
     <string name="common_meal_type">Druh pokrmu</string>
     <string name="common_minute_min">min</string>
-    <string name="common_minutes">minut</string>
     <string name="common_name">Název</string>
     <string name="common_new">Nové</string>
     <string name="common_none">Žádné</string>
-    <string name="common_not_supported">Nepodporováno</string>
     <string name="common_note">Poznámka</string>
     <string name="common_portions">Porce</string>
     <string name="common_portions_text">Porce-Text</string>
@@ -93,7 +81,6 @@
     <string name="common_recipe">Recept</string>
     <string name="common_unknown">Neznámé</string>
     <string name="common_unknown_meal_type">Neznámý druh pokrmu</string>
-    <string name="common_unknown_recipe">Neznámý recept</string>
     <string name="common_unsaved_changes">Neuložené změny</string>
     <string name="common_unsaved_changes_description">Pokud budete pokračovat, ztratíte vaše změny. Opravdu chcete pokračovat?</string>
     <string name="common_username">Uživatelské jméno</string>
@@ -101,8 +88,6 @@
     <string name="common_version">Verze</string>
     <string name="common_website">Webová stránka</string>
     <string name="common_welcome">Vítejte</string>
-    <string name="error_request">Neplatný požadavek</string>
-    <string name="error_request_description">Nepodařilo se spojit se serverem / Server nebyl schopný zpracovat váš požadavek.</string>
     <string name="home_section_asian">🏮🧧🐉🧨🎇⛩️🎎</string>
     <string name="home_section_austrian">🇦🇹📷🏰</string>
     <string name="home_section_baking">Pečení</string>
@@ -157,7 +142,6 @@
     <string name="action_delete">Smazat</string>
     <string name="action_apply">Aplikovat</string>
     <string name="action_continue">Pokračovat</string>
-    <string name="action_cook">Začít vařit</string>
     <string name="action_create_entry">Nový záznam</string>
     <string name="action_download">Stáhnout</string>
     <string name="action_edit_recipe">Upravit recept</string>
@@ -184,7 +168,6 @@
     <string name="action_create_recipe_book">Nová kuchařka</string>
     <string name="common_category">Kategorie</string>
     <string name="form_error_name_max_128">Maximální délka názvu je 128 znaků.</string>
-    <string name="common_menu">Menu</string>
     <string name="action_edit_recipe_book">Upravit kuchařku</string>
     <string name="common_shared_recipe">Sdílený recept</string>
     <string name="onboarding_sign_in_error_sign_in_failed">Přihlášení se nezdařilo. Zkontrolujte zadané údaje!</string>
@@ -199,7 +182,6 @@
     <string name="home_section_five_stars">⭐⭐⭐⭐⭐</string>
     <string name="action_allocate_ingredients">Přiřadit ingredience</string>
     <string name="action_back">Zpět</string>
-    <string name="common_search">Vyhledat</string>
     <string name="error_recipe_could_not_be_loaded">Recept se nepodařilo načíst.</string>
     <string name="action_close">Zavřít</string>
     <string name="error_unallocated_ingredients_description">Pokud chcete pokračovat, přidělte zbývající ingredience ke kroku receptu.</string>
@@ -233,7 +215,6 @@
     <string name="common_per_serving">na jednu porci</string>
     <string name="common_or_upper">NEBO</string>
     <string name="common_shopping">Nákupní seznam</string>
-    <string name="error_video_playback_not_supported">Přehrávání videa není na této platformě podporováno.</string>
     <string name="form_error_field_empty">Toto pole je povinné.</string>
     <string name="greeting_christmas">Veselé Vánoce 🎄🎁</string>
     <string name="common_selected">Vybráno</string>
@@ -265,7 +246,6 @@
     <string name="common_by">podle</string>
     <string name="common_count">Počet</string>
     <string name="common_hour_short">h</string>
-    <string name="common_image">Obrázek</string>
     <string name="common_select_users_for_sharing">Vyberte uživatele ke sdílení</string>
     <string name="common_select_users_for_sharing_empty">Vyberte uživateli, se kterými chcete toto sdílet.</string>
     <string name="error_outdated_v1_instance_title">Nepodporovaný server</string>
@@ -281,7 +261,6 @@
     <string name="kofi_support_label">Podpořit skrz Ko-Fi</string>
     <string name="lorem_ipsum_short">Lorem ipsum</string>
     <string name="lorem_ipsum_title">Lorem ipsum dolor sit amet</string>
-    <string name="permissions_camera_alert">K používání této funkce musíte kitshn povolit přístup k fotoaparátu.</string>
     <string name="recipe_import_auto_sort_ingredients">Automaticky seřadit ingredience</string>
     <string name="recipe_import_auto_sort_ingredients_description">Přiřadit ingredience, pokud se jejich název objeví v textu kroku</string>
     <string name="recipe_creation_type_import_social_media_label">Importovat ze sociálních sítí</string>

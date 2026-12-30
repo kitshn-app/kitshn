@@ -1,12 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="acra_comment_helper">Якщо ви хочете, ви можете прокоментувати, як сталася ця помилка.</string>
-    <string name="acra_dialog_button_negative">Не відправляйте</string>
-    <string name="acra_dialog_button_neutral">Переглянути звіт</string>
-    <string name="acra_dialog_button_positive">Відправити</string>
-    <string name="acra_dialog_message">Додаток відчув несподівану помилку. Будь ласка, надсилайте повідомлення про помилку, щоб допомогти виправити проблему.\n\nВи можете переглянути весь звіт перед відправленням.</string>
-    <string name="acra_dialog_title">Упс!</string>
-    <string name="acra_email_address_helper">Якщо ви хочете, ви можете ввести свою адресу електронної пошти, щоб отримувати оновлення на вашому звіті.</string>
     <string name="action_add">Додати</string>
     <string name="action_add_to_favorites">Додати до обраного</string>
     <string name="action_add_to_meal_plan">Додати до плану харчування</string>
@@ -28,7 +21,6 @@
     <string name="action_delete_from_meal_plan">Видалити з плану харчування</string>
     <string name="common_create_argument">Створити » %1$s «</string>
     <string name="common_reachable">Доступний</string>
-    <string name="common_unknown_recipe">Невідомий рецепт</string>
     <string name="common_api_token">Маркер API</string>
     <plurals name="action_delete_recipe_books_description">
         <item quantity="one">Ви справді хочете видалити цю книгу?</item>
@@ -83,29 +75,18 @@
     <string name="common_description">Опис</string>
     <string name="common_details">Подробиці</string>
     <string name="common_done">Готово</string>
-    <string name="common_email_address">Поштова адреса</string>
     <string name="common_end_date">Кінцева дата</string>
     <string name="common_error_report">Звіт про помилку</string>
     <string name="common_favorites">Улюблене</string>
-    <string name="common_import_recipe">Імпортний рецепт</string>
     <string name="common_info">Інформація</string>
     <string name="common_keywords">Ключові слова</string>
-    <string name="common_loading_short">Завантаження …</string>
     <string name="common_meal_type">Тип їжі</string>
-    <string name="common_menu">Меню</string>
     <string name="common_minute_min">хв</string>
-    <string name="common_minutes">хвилин</string>
     <string name="common_name">Ім'я</string>
     <string name="common_not_reachable">Недосяжний</string>
     <string name="common_or_upper">OR</string>
     <string name="common_password">Пароль</string>
     <string name="common_per_serving">на порцію</string>
-    <plurals name="common_plural_minute">
-        <item quantity="one">%1$d хвилину</item>
-        <item quantity="few">%1$d хвилин</item>
-        <item quantity="many">%1$d хвилин</item>
-        <item quantity="other">%1$d хвилин</item>
-    </plurals>
     <plurals name="common_plural_portion">
         <item quantity="one">%1$d подача</item>
         <item quantity="few">%1$d порцій</item>
@@ -119,7 +100,6 @@
     <string name="common_recipe">Рецепт</string>
     <string name="common_recipe_url">URL рецепта</string>
     <string name="common_review">Огляд</string>
-    <string name="common_search">Пошук</string>
     <string name="common_select">Виберіть</string>
     <string name="common_selected">Вибране</string>
     <string name="common_shared_recipe">Поділилася рецептом</string>
@@ -191,7 +171,6 @@
     <string name="tandoor_compatibility_not_checkable_label">Неможливо перевірити сумісність</string>
     <string name="tandoor_compatibility_unknown_label">Сумісність невідома</string>
     <string name="home_section_austrian">🇦🇹📷🏰</string>
-    <string name="error_video_playback_not_supported">Відтворення відео не підтримується на цій платформі.</string>
     <string name="form_error_title_max_64">Заголовок може містити максимум 64 символи.</string>
     <string name="action_edit_recipe">Редагувати рецепт</string>
     <string name="common_source">Джерело</string>
@@ -211,7 +190,6 @@
     <string name="home_section_noodles">🍜 Локшина</string>
     <string name="action_edit_recipe_book">Редагувати книгу рецептів</string>
     <string name="common_ingredients">Інгредієнти</string>
-    <string name="error_request">Неправильний запит</string>
     <string name="home_section_new_recipes">Нові рецепти</string>
     <plurals name="action_delete_recipe_book_entries_description">
         <item quantity="one">Ви справді хочете видалити цей запис?</item>
@@ -254,7 +232,6 @@
     <string name="settings_section_appearance_follow_system_description">Використовуйте колірну схему операційної системи</string>
     <string name="common_unsaved_changes_description">Якщо ви продовжите, ваші зміни буде втрачено. Бажаєте скасувати зміни?</string>
     <string name="error_instance_inaccessible">Екземпляр, до якого ви намагаєтесь підключитися, не налаштований у цій програмі.</string>
-    <string name="error_request_description">Сервер не може бути досягнутий / Запит не може бути оброблений сервером.</string>
     <string name="lorem_ipsum_short">Дуже добре зроблено</string>
     <string name="navigation_home">додому</string>
     <string name="select_recipe">Виберіть рецепт</string>
@@ -309,8 +286,6 @@
     <string name="tandoor_compatibility_full_compatibility_label">Сумісний</string>
     <string name="tandoor_compatibility_mixed_compatibility_description">Деякі функції вашого сервера Tandoor можуть не підтримуватися цією програмою. Щоб використовувати всі функції програми, оновіть сервер до однієї з наведених нижче версій.</string>
     <string name="tandoor_compatibility_mixed_compatibility_label">Частково сумісний</string>
-    <string name="shortcuts_new_instance_label_long">Створити новий екземпляр</string>
-    <string name="shortcuts_new_instance_label_short">Новий екземпляр</string>
     <string name="onboarding_sign_in_using_web_browser">Увійдіть за допомогою веб-браузера</string>
     <string name="common_option_requires_restart">Для застосування цієї опції потрібен перезапуск</string>
     <string name="settings_section_behavior_enable_crash_reporting">Увімкнути звіт про збої</string>
@@ -320,7 +295,6 @@
     <string name="settings_section_server_delete_and_manage_data_description">Ви можете керувати своїми даними лише на веб-сторінці</string>
     <string name="settings_section_server_delete_and_manage_data_dialog_line_1">Ви можете видаляти дані простору та керувати ними на веб-сайті свого екземпляра. Будь ласка, зверніться до постачальника вашого екземпляра, щоб подати запит на видалення облікового запису.</string>
     <string name="settings_section_server_delete_and_manage_data_label">Видалення та керування даними</string>
-    <string name="action_cook">Кухар</string>
     <string name="common_manage_space">Керуйте простором</string>
     <string name="onboarding_sign_in_ios_social_login_unsupported">Ця програма не підтримує Social Login. Згенеруйте API-токен або скористайтеся автентифікацією за іменем користувача/паролем.</string>
     <string name="recipe_step_timer_error_no_app">Для цієї дії потрібно встановити підтримувану програму таймера!</string>
@@ -364,7 +338,6 @@
     <string name="settings_section_appearance_color_scheme_cupertino_label">Колірна схема «Купертіно»</string>
     <string name="settings_section_appearance_color_scheme_custom_from_image_error_message">Не вдалося витягти початковий колір із вибраного зображення. Будь ласка, спробуйте інше зображення або використовуйте попередньо визначену схему.</string>
     <string name="common_account">Обліковий запис</string>
-    <string name="common_not_supported">Не підтримується</string>
     <string name="settings_section_behavior_enable_meal_plan_promotion_description">Показати сьогоднішні або завтрашні записи</string>
     <string name="settings_section_behavior_enable_meal_plan_promotion_label">Увімкнути рекламу плану харчування вдома</string>
     <string name="settings_section_behavior_promote_tomorrows_meal_plan_description">Показувати записи завтра замість сьогоднішніх</string>
@@ -387,10 +360,7 @@
     <string name="shopping_list_dialog_clear_only_done">Видаляти лише записи, позначені як «Готово»</string>
     <string name="action_clear">Очистити</string>
     <string name="settings_section_appearance_enlarge_shopping_mode_label">Збільшити режим покупок</string>
-    <string name="action_switch_camera">Переключити камеру</string>
     <string name="action_take_photo">Зробіть фото</string>
-    <string name="common_image">Зображення</string>
-    <string name="permissions_camera_alert">Щоб скористатися цією функцією, надайте kitshn доступ до камери.</string>
     <string name="recipe_creation_type_import_url_label">Імпорт із веб-сайту</string>
     <string name="recipe_creation_type_import_url_description">Введіть URL-адресу та імпортуйте рецепт з Інтернету</string>
     <string name="action_edit_step">Редагувати крок</string>

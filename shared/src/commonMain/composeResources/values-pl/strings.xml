@@ -5,11 +5,6 @@
     <string name="action_import">Importuj</string>
     <string name="action_move">Przenieś</string>
     <string name="action_open_original">Otwórz oryginał</string>
-    <string name="acra_dialog_button_negative">Nie wysyłaj</string>
-    <string name="acra_dialog_button_neutral">Zobacz report błędu</string>
-    <string name="acra_comment_helper">Jeżeli chcesz, możesz opisać jak doszło do tego błędu.</string>
-    <string name="acra_dialog_title">O nie, błąd!</string>
-    <string name="acra_email_address_helper">Jeśli chcesz, możesz wpisać swój email aby odtrzymać ajtualizacje na twój report.</string>
     <string name="action_add">Dodaj</string>
     <string name="action_add_to_favorites">Dodaj do ulubionych</string>
     <string name="action_add_to_meal_plan">Dodaj do planu jedzenia</string>
@@ -60,8 +55,6 @@
     <string name="common_food">Jedzenie</string>
     <string name="common_group_by">Grupuj według</string>
     <string name="common_hour_short">godz.</string>
-    <string name="common_loading_short">Ładowanie …</string>
-    <string name="common_minutes">minut/y</string>
     <string name="common_new">Nowy</string>
     <string name="common_okay">Okej</string>
     <string name="common_or_upper">LUB</string>
@@ -69,7 +62,6 @@
     <string name="common_portions">Porcji/e</string>
     <string name="common_prepairing">Przygotowanie</string>
     <string name="common_recipe_url">URL do przepisu</string>
-    <string name="common_search">Szukaj</string>
     <string name="common_select">Zaznacz</string>
     <string name="common_selected">Zaznaczony</string>
     <string name="common_select_users_for_sharing">Wybierz użytkowników do udostępnienia</string>
@@ -99,7 +91,6 @@
     <string name="manage_recipe_books_empty">Ten przepis nie został dodany do żadnej książki.</string>
     <string name="navigation_settings">Ustawienia</string>
     <string name="onboarding_introduction">Witaj w kitshn (dla Tandoor). Proszę zaloguj się do swojej instancji Tandoor, aby kontynuować.</string>
-    <string name="permissions_camera_alert">Proszę zezwól kitshn na używanie aparatu aby użyć tej funkcji.</string>
     <string name="recipe_cook_done_title">Smacznego 🤌</string>
     <string name="recipe_edit_no_keywords_added">Słowa kluczowe nie zostały dodane do tego przepisu.</string>
     <string name="recipe_edit_no_steps_added">Kroki nie zostały dodane do tego przepisu.</string>
@@ -118,12 +109,9 @@
     <string name="shopping_list_dialog_clear_title">Wyczyść listę zakupów</string>
     <string name="shopping_list_empty">Aktualnie nie ma żadnych przedmiotów na liście zakupów.</string>
     <string name="shopping_list_items_done">Zrobione</string>
-    <string name="shortcuts_new_instance_label_long">Stwórz nową instancję Tandoor</string>
-    <string name="shortcuts_new_instance_label_short">Nowa instancja</string>
     <string name="tandoor_compatibility_incompatible_description">Twój serwer Tandoor nie jest kompatybilny z tą aplikacją. Proszę zaaktualizuj twój serwer do jednej z tych wersji.</string>
     <string name="tandoor_compatibility_mixed_compatibility_description">Niektóre funkcje twojego serwera Tandoor mogą być nie wspierane przez tą aplikację. Aby używać wszystkich funkcji tej aplikacji zaaktualizuj twój serwer do jednej z tych wersji.</string>
     <string name="tandoor_compatibility_mixed_compatibility_label">Częściowo kompatybilna</string>
-    <string name="acra_dialog_button_positive">Wyślij</string>
     <string name="app_name">kitshn</string>
     <string name="beta_dialog_description">Dziękuję za testowanie kitshn Beta. Ta wersja może zawierać problemy z kompatybilnością. Możesz zgłaszać błędy i problemy za pomocą wymienionych opcji w » Ustawienia / O aplikacji «.\n\nBaw się dobrze gotując z kitshn! 😄</string>
     <string name="action_next">Dalej</string>
@@ -134,13 +122,10 @@
     <string name="action_manage_recipe_books">Zarządzaj książkami kucharskimi</string>
     <string name="action_remove_from_favorites">Usuń z ulubionych</string>
     <string name="action_remove">Usuń</string>
-    <string name="action_switch_camera">Zmień kamerę</string>
     <string name="bugsnag_dialog_title">Zezwolić na zgłaszanie niespodziewanych wyłączeń?</string>
     <string name="common_account">Konto</string>
-    <string name="common_not_supported">Niewspierany</string>
     <string name="common_instance_url">URL instancji</string>
     <string name="common_amount">Ilość</string>
-    <string name="common_import_recipe">Importuj przepis</string>
     <string name="common_name">Nazwa</string>
     <string name="error_unallocated_ingredients">Nieprzypisane składniki</string>
     <string name="common_learn_more">Dowiedz się więcej</string>
@@ -169,11 +154,9 @@
     <string name="common_recipe">Przepis</string>
     <string name="home_section_american">🇺🇸 🦅 🗽</string>
     <string name="onboarding_sign_in_using_web_browser">Zaloguj się za pomocą przeglądarki</string>
-    <string name="common_image">Zdjęcie</string>
     <string name="home_section_burger">🍔</string>
     <string name="common_api_token">Token API</string>
     <string name="common_details">Szczegóły</string>
-    <string name="common_email_address">Adres email</string>
     <string name="common_info">Informacja</string>
     <string name="common_ingredients">Składniki</string>
     <string name="common_keywords">Słowa kluczowe</string>
@@ -187,7 +170,6 @@
     <string name="home_section_dinner">Pomysły na kolację</string>
     <string name="common_today">Dzisiaj</string>
     <string name="common_total">razem</string>
-    <string name="common_unknown_recipe">Nieznany przepis</string>
     <string name="common_version">Wersja</string>
     <string name="error">Błąd</string>
     <string name="error_unallocated_ingredients_description">Wciąż są składniki, które muszą zostać przypisane do kroków, zanim będziesz w stanie zapisać zmiany.</string>
@@ -221,13 +203,10 @@
     <string name="settings_section_behavior_ingredients_show_fractional_values_description">Może być lepszy w odczytywaniu, lecz mniej dokładny</string>
     <string name="settings_section_behavior_label">Zachowanie</string>
     <string name="tandoor_compatibility_incompatible_label">Niekompatybilna</string>
-    <string name="acra_dialog_message">Aplikacja kitshn napotkała niespodziewany błąd. Proszę wyślij zgłoszenie aby pomóc naprawić błąd.\n\nMożesz wyświetlić cały report przed wysłaniem.</string>
-    <string name="action_cook">Gotuj</string>
     <string name="common_creator">Twórca</string>
     <string name="common_contact">Kontakt</string>
     <string name="common_custom_headers">Zmień nagłówki</string>
     <string name="common_end_date">Data końcowa</string>
-    <string name="common_menu">Menu</string>
     <string name="common_note">Notatka</string>
     <string name="common_random">Losuj</string>
     <string name="common_review">Oceń</string>
@@ -238,9 +217,6 @@
     <string name="common_unsaved_changes">Niezapisane zmiany</string>
     <string name="common_value">Wartość</string>
     <string name="error_recipe_could_not_be_loaded">Przepisu nie udało się załadować.</string>
-    <string name="error_request">Nieprawidłowe żądanie</string>
-    <string name="error_request_description">Serwer jest niedostępny / Żądanie nie mogło być przetworzone przez serwer.</string>
-    <string name="error_video_playback_not_supported">Odtwarzanie filmów nie jest wspierany na tej platformie.</string>
     <string name="form_error_portions_text_max_32">Tekst porcji może zawierać maksymalnie 32 znaki.</string>
     <string name="form_error_source_max_1024">Źródło może zawierać maksymalnie 1024 znaki.</string>
     <string name="form_error_title_max_64">Tytuł może zawierać maksymalnie 64 znaki.</string>

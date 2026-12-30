@@ -1,12 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="action_minus_one_week">- uma semana</string>
-    <string name="acra_comment_helper">Se você quiser, você pode comentar como este erro aconteceu.</string>
-    <string name="acra_dialog_button_negative">Não enviar</string>
-    <string name="acra_dialog_button_positive">Enviar</string>
-    <string name="acra_dialog_message">O aplicativo encontrou um erro inesperado. Por favor, envie um relatório de erro para ajudar a corrigir o problema.\n\nVocê pode visualizar o relatório completo antes de enviar.</string>
-    <string name="acra_dialog_button_neutral">Visualizar relatório</string>
-    <string name="acra_dialog_title">Ops!</string>
     <string name="action_abort">Abortar</string>
     <string name="action_add">Adicionar</string>
     <string name="action_add_to_favorites">Adicionar aos favoritos</string>
@@ -20,7 +14,6 @@
     <string name="action_combine">Combinar</string>
     <string name="action_confirm">Confirmar</string>
     <string name="action_continue">Continuar</string>
-    <string name="action_cook">Cozinhar</string>
     <string name="action_create_entry">Nova entrada</string>
     <string name="action_create_recipe">Nova receita</string>
     <string name="action_create_recipe_book">Novo livro de receitas</string>
@@ -47,15 +40,12 @@
     <string name="action_saving">Salvando…</string>
     <string name="action_create">Criar</string>
     <string name="action_plus">Superior</string>
-    <string name="acra_email_address_helper">Se quiser, você pode inserir o seu endereço de e-mail para receber atualizações sobre o seu relatório.</string>
     <string name="action_add_ingredient">Adicionar ingrediente</string>
     <string name="action_clear">Limpar</string>
     <string name="action_create_step">Nova etapa</string>
     <string name="app_name">kitshn</string>
     <string name="common_comment">Comentário</string>
-    <string name="common_email_address">E-mail</string>
     <string name="common_error_report">Relatório de erros</string>
-    <string name="common_import_recipe">Importar receita</string>
     <string name="action_choose_existing_photo">Escolha uma foto já existente</string>
     <string name="action_edit_step">Editar etapa</string>
     <string name="action_expand_less">Mostrar menos</string>
@@ -79,14 +69,11 @@
     <string name="bugsnag_dialog_title">Permitir relatórios de falhas?</string>
     <string name="common_account">Conta</string>
     <string name="common_activity">Atividade</string>
-    <string name="shortcuts_new_instance_label_long">Criar nova instância</string>
-    <string name="shortcuts_new_instance_label_short">Nova instância</string>
     <string name="action_ignore">Ignorar</string>
     <string name="action_minus">Mais baixo</string>
     <string name="action_sign_out_description">Esquecer as credenciais</string>
     <string name="action_start_cooking">Iniciar modo de cozinhar</string>
     <string name="action_start_shopping_mode">Iniciar modo de compras</string>
-    <string name="action_switch_camera">Trocar câmera</string>
     <string name="action_switch_space">Trocar espaço</string>
     <string name="action_upload">Upload</string>
     <string name="common_add_to_shopping_list">Adicionar à lista de compras</string>
@@ -114,24 +101,19 @@
     <string name="common_food">Comida</string>
     <string name="common_group_by">Agrupar por</string>
     <string name="common_hour_short">h</string>
-    <string name="common_image">Imagem</string>
     <string name="common_info">Informação</string>
     <string name="common_ingredients">Ingredientes</string>
     <string name="common_instance_url">URL da instância</string>
     <string name="common_keywords">Palavras-chave</string>
     <string name="common_learn_more">Saiba mais</string>
     <string name="common_loading">Carregando</string>
-    <string name="common_loading_short">Carregando …</string>
     <string name="common_manage_space">Gerenciar Espaço</string>
     <string name="common_meal_type">Tipo de refeição</string>
-    <string name="common_menu">Menu</string>
     <string name="common_minute_min">min</string>
-    <string name="common_minutes">minutos</string>
     <string name="common_name">Nome</string>
     <string name="common_new">Novo</string>
     <string name="common_none">Nenhum</string>
     <string name="common_not_reachable">Não acessível</string>
-    <string name="common_not_supported">Não suportado</string>
     <string name="common_note">Nota</string>
     <string name="common_okay">Ok</string>
     <string name="common_option_requires_restart">Esta opção requer a reinicialização do aplicativo para ser aplicada</string>
@@ -147,7 +129,6 @@
     <string name="common_recipe">Receita</string>
     <string name="common_recipe_url">URL da receita</string>
     <string name="common_review">Avaliar</string>
-    <string name="common_search">Pesquisar</string>
     <string name="common_select">Selecione</string>
     <string name="common_selected">Selecionado</string>
     <string name="common_select_users_for_sharing">Selecione usuários para compartilhar</string>
@@ -173,7 +154,6 @@
     <string name="common_unit">Unidade</string>
     <string name="common_unknown">Desconhecido</string>
     <string name="common_unknown_meal_type">Tipo de refeição desconhecido</string>
-    <string name="common_unknown_recipe">Receita desconhecida</string>
     <string name="common_unsaved_changes">Alterações não salvas</string>
     <string name="common_unsaved_changes_description">Se você continuar, suas alterações serão perdidas. Deseja descartar suas alterações?</string>
     <string name="common_username">Nome de usuário</string>
@@ -188,11 +168,8 @@
     <string name="error_outdated_v1_instance_title">Instância não suportada</string>
     <string name="error_outdated_v1_instance">Esta versão do kitshn não suporta Tandoor v1. Atualize para o Tandoor v2 ou instale uma versão mais antiga do kitshn.</string>
     <string name="error_recipe_could_not_be_loaded">Não foi possível carregar a receita.</string>
-    <string name="error_request">Solicitação incorreta</string>
-    <string name="error_request_description">O servidor não pôde ser acessado / A solicitação não pôde ser processada pelo servidor.</string>
     <string name="error_unallocated_ingredients">Ingredientes não distribuídos</string>
     <string name="error_unallocated_ingredients_description">Ainda existem ingredientes que precisam ser atribuídos a uma etapa antes que você possa salvar suas alterações.</string>
-    <string name="error_video_playback_not_supported">A reprodução de vídeo não é suportada nesta plataforma.</string>
     <string name="expand_more">Expanda mais</string>
     <string name="form_error_description_max_512">A descrição pode conter no máximo 512 caracteres.</string>
     <string name="form_error_field_empty">Este campo deve ser preenchido.</string>
@@ -269,7 +246,6 @@
     <string name="onboarding_sign_in_title">Faça login no Tandoor</string>
     <string name="onboarding_sign_in_using_web_browser">Faça login via navegador</string>
     <string name="onboarding_welcome">Divirta-se cozinhando com kitshn. Para bugs, comentários e ideias de recursos, verifique a página » Sobre « nas configurações para ver as de opções de contato.</string>
-    <string name="permissions_camera_alert">Por favor, permita que o kitshn acesse sua câmera para usar este recurso.</string>
     <string name="recipe_book_empty">Nenhuma receita foi adicionada a este livro de culinária ainda.</string>
     <string name="recipe_book_favorites_description">Coleção de suas receitas favoritas</string>
     <string name="recipe_books_empty">Nenhum livro de receitas foi criado ainda – crie seu primeiro livro de receitas!</string>

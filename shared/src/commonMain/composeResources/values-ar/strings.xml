@@ -1,20 +1,9 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="acra_comment_helper">إذا رغبت، يمكنك التعليق على كيفية حدوث هذا الخطأ.</string>
-    <string name="acra_dialog_button_negative">عدم الإرسال</string>
-    <string name="acra_dialog_button_neutral">عرض التقرير</string>
-    <string name="acra_dialog_button_positive">إرسال</string>
-    <string name="acra_dialog_message">واجه التطبيق خطأً غير متوقع. يُرجى إرسال تقرير عن الخطأ للمساعدة في حل المشكلة.\n\nيمكنك الاطلاع على التقرير كاملًا قبل إرساله.</string>
-    <string name="acra_dialog_title">عفوًا!</string>
-    <string name="acra_email_address_helper">إذا رغبت، يمكنك إدخال عنوان بريدك الإلكتروني لتلقي تحديثات بشأن تقريرك.</string>
     <string name="action_download">تنزيل</string>
     <string name="app_name">kitshn</string>
     <string name="common_comment">تعليق</string>
-    <string name="common_email_address">عنوان البريد الإلكتروني</string>
     <string name="common_error_report">تقرير الأخطاء</string>
-    <string name="common_import_recipe">قم باستيراد الوصفة</string>
-    <string name="shortcuts_new_instance_label_long">إنشاء نسخة جديدة</string>
-    <string name="shortcuts_new_instance_label_short">نسخة جديدة</string>
     <string name="action_abort">إلغاء</string>
     <string name="action_add">إضافة</string>
     <string name="action_add_ingredient">إضافة مكون</string>
@@ -32,7 +21,6 @@
     <string name="action_combine">دمج</string>
     <string name="action_confirm">تأكيد</string>
     <string name="action_continue">متابعة</string>
-    <string name="action_cook">طبخ</string>
     <string name="action_create">إنشاء</string>
     <string name="action_create_entry">مدخل جديد</string>
     <string name="action_create_recipe">وصفة جديدة</string>
@@ -75,7 +63,6 @@
     <string name="action_start_cooking">بدء وضع الطهي</string>
     <string name="action_start_shopping_mode">بدء وضع التسوق</string>
     <string name="action_support">دعم</string>
-    <string name="action_switch_camera">تبديل الكاميرا</string>
     <string name="action_switch_space">تبديل المساحة</string>
     <string name="action_take_photo">التقاط صورة</string>
     <string name="action_take_new_photo">التقاط صورة جديدة</string>

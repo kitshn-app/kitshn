@@ -1,7 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="acra_dialog_button_neutral">Voir le rapport</string>
-    <string name="acra_comment_helper">Si vous le souhaitez, vous pouvez commenter la manière dont cette erreur s'est produite.</string>
     <string name="action_close">Fermer</string>
     <string name="action_edit_entry">Modifier l'entrée</string>
     <string name="action_remove">Retirer</string>
@@ -32,7 +30,6 @@
     <string name="common_favorites">Favoris</string>
     <string name="common_option_requires_restart">Cette option nécessite un redémarrage</string>
     <string name="common_done">Terminé</string>
-    <string name="common_import_recipe">Importer une recette</string>
     <string name="common_loading">Chargement</string>
     <string name="common_minute_min">min</string>
     <string name="common_time_work">Temps de préparation</string>
@@ -47,7 +44,6 @@
     <string name="error_recipe_could_not_be_loaded">La recette n'a pas pu être chargée.</string>
     <string name="home_section_austrian">🇦🇹📷🏰</string>
     <string name="home_section_go_tos">Incontournables</string>
-    <string name="error_request_description">Le serveur n'a pas pu être atteint / La demande n'a pas pu être traitée par le serveur.</string>
     <string name="common_unknown">Inconnu</string>
     <string name="recipe_import_divide_steps">Diviser les étapes</string>
     <string name="form_error_description_max_512">La description peut contenir un maximum de 512 caractères.</string>
@@ -69,14 +65,10 @@
     <string name="settings_section_server_delete_and_manage_data_dialog_line_1">Vous pouvez supprimer et gérer vos données d'espace sur le site web de votre instance. Veuillez contacter le fournisseur de votre instance pour demander la suppression de votre compte.</string>
     <string name="share_wrapper_dialog_message">L'ajout de %1$s devant l'URL de partage permet aux autres utilisateurs de kitshn d'ouvrir le lien directement dans l'application.</string>
     <string name="tandoor_compatibility_not_checkable_description">La version de votre serveur Tandoor ne peut pas être demandée. Veuillez vous assurer que le numéro de version de votre serveur est disponible dans la liste suivante afin que toutes les fonctions puissent être utilisées.</string>
-    <string name="acra_dialog_title">Oups !</string>
     <string name="action_add_to_recipe_books">Ajouter aux livres de recettes</string>
     <string name="action_download">Télécharger</string>
     <string name="action_create_entry">Nouvelle entrée</string>
-    <string name="acra_dialog_button_negative">Ne pas envoyer</string>
-    <string name="acra_dialog_message">L'application a rencontré une erreur inattendue. Veuillez envoyer un rapport d'erreur pour nous aider à résoudre le problème.\n\nVous pouvez consulter l'intégralité du rapport avant de l'envoyer.</string>
     <string name="action_add_to_favorites">Ajouter aux favoris</string>
-    <string name="acra_email_address_helper">Si vous le souhaitez, vous pouvez indiquer votre adresse électronique pour recevoir des mises à jour de votre rapport.</string>
     <string name="action_abort">Annuler</string>
     <string name="action_add">Ajouter</string>
     <string name="action_add_to_meal_plan">Ajouter au planning des repas</string>
@@ -119,17 +111,14 @@
     <string name="common_day_after_tomorrow">après-demain</string>
     <string name="common_delete_permanently">Supprimer définitivement</string>
     <string name="common_description">Description</string>
-    <string name="common_email_address">Adresse courriel</string>
     <string name="common_end_date">Date de fin</string>
     <string name="common_error_report">Rapport d'erreur</string>
     <string name="common_info">Informations</string>
     <string name="common_ingredients">Ingrédients</string>
     <string name="common_instance_url">URL de l'instance</string>
     <string name="common_keywords">Mots-clés</string>
-    <string name="common_loading_short">Chargement …</string>
     <string name="common_manage_space">Gérer l'espace</string>
     <string name="common_meal_type">Type de repas</string>
-    <string name="common_menu">Menu</string>
     <string name="common_new">Nouveau</string>
     <string name="common_not_reachable">Inaccessible</string>
     <string name="common_note">Note</string>
@@ -157,7 +146,6 @@
     <string name="common_today">Aujourd'hui</string>
     <string name="common_tomorrow">Demain</string>
     <string name="common_total">total</string>
-    <string name="common_unknown_recipe">Recette inconnue</string>
     <string name="common_unsaved_changes">Modifications non enregistrées</string>
     <string name="common_unsaved_changes_description">Si vous continuez, vos modifications seront perdues. Voulez-vous annuler vos modifications ?</string>
     <string name="common_username">Nom d'utilisateur</string>
@@ -165,9 +153,7 @@
     <string name="common_welcome">Bienvenue</string>
     <string name="common_default">Défaut</string>
     <string name="error_couldnt_connect_to_tandoor">Aucune connexion n'a pu être établie avec votre serveur Tandoor.</string>
-    <string name="error_request">Demande erronée</string>
     <string name="error_unallocated_ingredients">Ingrédients non attribués</string>
-    <string name="error_video_playback_not_supported">La lecture vidéo n'est pas prise en charge sur cette plateforme.</string>
     <string name="expand_more">Développer</string>
     <string name="form_error_field_empty">Ce champ doit être rempli.</string>
     <string name="form_error_name_max_128">La nom peut contenir un maximum de 128 caractères.</string>
@@ -247,23 +233,18 @@
     <string name="share_title">Partager cette recette sur Tandoor</string>
     <string name="share_wrapper_dialog_title">Utiliser le wrapper partagé ?</string>
     <string name="shopping_list_empty">Il n'y a actuellement aucun article sur la liste de courses.</string>
-    <string name="shortcuts_new_instance_label_long">Créer une nouvelle instance</string>
-    <string name="shortcuts_new_instance_label_short">Nouvelle instance</string>
     <string name="tandoor_compatibility_full_compatibility_label">Compatible</string>
     <string name="tandoor_compatibility_incompatible_description">Votre serveur Tandoor n'est pas compatible avec cette application. Veuillez mettre à jour votre serveur avec l'une des versions suivantes.</string>
     <string name="tandoor_compatibility_incompatible_label">Incompatible</string>
     <string name="tandoor_compatibility_mixed_compatibility_label">Partiellement compatible</string>
     <string name="tandoor_compatibility_not_checkable_label">La compatibilité ne peut pas être vérifiée</string>
     <string name="tandoor_compatibility_unknown_label">Compatibilité inconnue</string>
-    <string name="acra_dialog_button_positive">Envoyer</string>
     <string name="action_add_to_shopping">Ajouter à la liste de courses</string>
     <string name="action_create">Créer</string>
     <string name="action_apply">Appliquer</string>
-    <string name="action_cook">Cuisiner</string>
     <string name="action_back">Retour</string>
     <string name="action_click_to_upload_image">Cliquez pour ajouter une image.</string>
     <string name="action_delete">Supprimer</string>
-    <string name="common_minutes">minutes</string>
     <string name="action_edit_recipe">Modifier la recette</string>
     <string name="action_no">Non</string>
     <string name="action_manage_recipe_books">Gérer les livres de recettes</string>
@@ -294,13 +275,7 @@
     <string name="common_details">Détails</string>
     <string name="common_source">Source</string>
     <string name="error_instance_inaccessible">L'instance à laquelle vous essayez de vous connecter n'est pas configurée dans cette application.</string>
-    <plurals name="common_plural_minute">
-        <item quantity="one">une minute</item>
-        <item quantity="many">%1$d minutes</item>
-        <item quantity="other">%1$d minutes</item>
-    </plurals>
     <string name="common_name">Nom</string>
-    <string name="common_search">Recherche</string>
     <string name="common_recipe">Recette</string>
     <string name="settings_section_behavior_ingredients_show_fractional_values_label">Afficher les valeurs des ingrédients sous forme de fractions</string>
     <string name="home_section_fast_food">Express</string>
@@ -352,7 +327,6 @@
     <string name="shopping_list_items_done">Fait</string>
     <string name="beta_dialog_title">kitshn Beta</string>
     <string name="beta_dialog_description">Merci d\'avoir testé la version bêta de kitshn. Cette version peut encore présenter des problèmes de compatibilité. Vous pouvez signaler les bugs et les erreurs via les options de contact disponibles dans « Paramètres / À propos ».\n\nAmusez-vous bien en cuisinant avec kitshn ! 😄</string>
-    <string name="common_not_supported">Pas supporté</string>
     <string name="common_unit">Unité</string>
     <string name="error_outdated_v1_instance_title">Instance non supporté</string>
     <string name="common_account">Compte</string>
@@ -381,10 +355,7 @@
     <string name="action_edit_step">Modifier l’étape</string>
     <string name="recipe_creation_type_import_url_label">Importer depuis un site</string>
     <string name="common_hour_short">h</string>
-    <string name="permissions_camera_alert">Autoriser kitshn d’accéder à la caméra pour utiliser cette fonctionnalité.</string>
-    <string name="action_switch_camera">changer de caméra</string>
     <string name="action_take_photo">prendre une photo</string>
-    <string name="common_image">Photo</string>
     <string name="action_clear">Effacer</string>
     <string name="recipe_creation_type_import_url_description">Entrer une URL ou importer une recette depuis le web</string>
     <string name="settings_section_appearance_enlarge_shopping_mode_description">Fournit une meilleure lisibilité en mode courses</string>
@@ -428,5 +399,4 @@
     <string name="settings_section_server_advanced_long_timeout_description">Utilisé pour les opérations longues comme l'importation IA (%1$d secondes)</string>
     <string name="settings_section_server_advanced_reset_label">Réinitialiser par défaut</string>
     <string name="settings_section_server_advanced_reset_description">Rétablir toutes les valeurs par défaut des paramètres réseau</string>
-    <string name="settings_section_server_advanced_timeout_selection_title">Sélectionner le délai</string>
 </resources>

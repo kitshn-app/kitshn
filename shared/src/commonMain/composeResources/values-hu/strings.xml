@@ -1,12 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="acra_comment_helper">Ha szeretnéd leírhatod hogyan történt ez a hiba.</string>
-    <string name="acra_dialog_button_negative">Ne küld</string>
-    <string name="acra_dialog_button_neutral">Jelentés megtekintése</string>
-    <string name="acra_dialog_button_positive">Küldés</string>
-    <string name="acra_dialog_message">Az alkalmazás nem várt eseményt érzékelt és leállt. Kérjük küldje el nekünk a hiba jelentést.\n\nKüldés előtt at nézheted a teljes jelentést.</string>
-    <string name="acra_dialog_title">Upsz!</string>
-    <string name="acra_email_address_helper">Megadhatod az e-mail címedet, hogy értesítéseket kapj a jelentésedről.</string>
     <string name="action_abort">Megszakítás</string>
     <string name="action_add">Hozzáadás</string>
     <string name="action_add_ingredient">Hozzávaló hozzáadása</string>
@@ -24,7 +17,6 @@
     <string name="action_combine">Egyesítés</string>
     <string name="action_confirm">Jóváhagy</string>
     <string name="action_continue">Folytatás</string>
-    <string name="action_cook">Főzés</string>
     <string name="action_create">Létrehozás</string>
     <string name="action_create_entry">Új bejegyzés</string>
     <string name="action_create_recipe">Új recept</string>
@@ -68,7 +60,6 @@
     <string name="action_start_cooking">Főzési mód indítása</string>
     <string name="action_start_shopping_mode">Bevásárlási mód indítása</string>
     <string name="action_support">Támogatás</string>
-    <string name="action_switch_camera">Fényképező váltás</string>
     <string name="action_switch_space">Tárhely csere</string>
     <string name="action_take_photo">Fényképezés</string>
     <string name="action_take_new_photo">Új fénykép készítése</string>
@@ -104,7 +95,6 @@
     <string name="common_description">Leírás</string>
     <string name="common_details">Részletek</string>
     <string name="common_done">Kész</string>
-    <string name="common_email_address">Levelezési cím</string>
     <string name="common_end_date">Befejezési dátum</string>
     <string name="common_error_report">Hibajelentés</string>
     <string name="common_favorites">Kedvencek</string>
@@ -112,28 +102,20 @@
     <string name="common_food">Étel</string>
     <string name="common_group_by">Rendezés alapja</string>
     <string name="common_hour_short">óra</string>
-    <string name="common_image">Kép</string>
-    <string name="common_import_recipe">Recept importálása</string>
     <string name="common_info">Információ</string>
     <string name="common_ingredients">Összetevők</string>
     <string name="common_instance_url">Példány webcíme</string>
     <string name="common_keywords">Kulcsszavak</string>
     <string name="common_learn_more">Tudj meg többet</string>
     <string name="common_loading">Betöltés</string>
-    <string name="common_loading_short">Betöltés …</string>
     <string name="common_manage_space">Tárhely kezelése</string>
     <string name="common_meal_type">Étel típusa</string>
-    <string name="common_menu">Menü</string>
     <string name="common_minute_min">minimum</string>
-    <string name="common_minutes">perc</string>
     <string name="common_new">Új</string>
     <string name="common_name">Név</string>
     <string name="common_none">Semmi</string>
     <string name="common_not_reachable">Nem elérhető</string>
-    <string name="common_not_supported">Nem támogatott</string>
     <string name="common_note">Megjegyzés</string>
-    <string name="shortcuts_new_instance_label_long">Új példány létrehozása</string>
-    <string name="shortcuts_new_instance_label_short">Új példány</string>
     <string name="tandoor_compatibility_unknown_label">Kompatibilitás ismeretlen</string>
     <string name="settings_section_behavior_properties_show_fractional_values_description">Lehet könnyebb olvasni, de kevésbé pontos</string>
     <string name="common_okay">Okés</string>
@@ -150,7 +132,6 @@
     <string name="common_recipe">Recept</string>
     <string name="common_recipe_url">Recept címe</string>
     <string name="common_review">Áttekintés</string>
-    <string name="common_search">Keresés</string>
     <string name="common_select">Kiválaszt</string>
     <string name="common_selected">Kiválasztott</string>
     <string name="common_select_users_for_sharing">Megosztás vele</string>
@@ -176,7 +157,6 @@
     <string name="common_unit">Egység</string>
     <string name="common_unknown">Ismeretlen</string>
     <string name="common_unknown_meal_type">Ismeretlen étel típus</string>
-    <string name="common_unknown_recipe">Ismeretlen recept</string>
     <string name="common_unsaved_changes">Nem mentett változások</string>
     <string name="common_unsaved_changes_description">Ha folytatod, a módosítások elvesznek. Biztos folytatni szeretnéd?</string>
     <string name="common_username">Felhasználónév</string>
@@ -191,8 +171,6 @@
     <string name="error_outdated_v1_instance_title">Nem támogatott példány</string>
     <string name="error_outdated_v1_instance">Ez a kitshn nem támogatja a Tandoor első verzióját. Kérlek frissítse második kiadásra, vagy töltsd le az alkalmazás egy régebbi kiadását.</string>
     <string name="error_recipe_could_not_be_loaded">Recept nem tölthető be.</string>
-    <string name="error_request">Hibás lekérdezés</string>
-    <string name="error_request_description">Szerver nem elérhető / Szerver nem tudta feldolgozni a kérést.</string>
     <string name="error_unallocated_ingredients">Nem kiosztott összetevők</string>
     <string name="error_unallocated_ingredients_description">Még vannak összetevők amiket hozza kell rendelni lépéshez, hogy el tudd menteni a változtatásokat.</string>
     <string name="meal_plan_form_add_to_shopping_list_description">Automatikusan add a bevásárlólistához az összetevőket.</string>
@@ -208,7 +186,6 @@
     <string name="settings_section_behavior_hide_ingredient_allocation_action_chip_label">Nem kiosztott összetevők figyelmen kívül hagyása</string>
     <string name="settings_section_behavior_ingredients_show_fractional_values_description">Könnyebben olvasható, de kevésbé pontos</string>
     <string name="settings_section_behavior_ingredients_show_fractional_values_label">Tört értékek az összetevőknek</string>
-    <string name="error_video_playback_not_supported">Videó lejátszás nem támogatott ezen a platformon.</string>
     <string name="expand_more">Kiterjesztés</string>
     <string name="form_error_description_max_512">A leírás maximum 512 karakter hosszú lehet.</string>
     <string name="form_error_field_empty">Ezt a mezőt kötelező kitölteni.</string>
@@ -278,7 +255,6 @@
     <string name="onboarding_sign_in_title">Bejelentkezés Tandoor-ba</string>
     <string name="onboarding_sign_in_using_web_browser">Bejelentkezés böngészővel</string>
     <string name="onboarding_welcome">Jó főzést a kitshn-nel! Hibákért, visszajelzésekért és funkcióötletekért kérjük, tekintse meg a » Névjegy « oldalt a beállításokban a kapcsolatfelvételi lehetőségekért.</string>
-    <string name="permissions_camera_alert">Kérjük, engedélyezze a kitshn számára a kamerához való hozzáférést a funkció használatához.</string>
     <string name="recipe_book_empty">Még nem lett recept hozzáadva ehhez a szakácskönyvhöz.</string>
     <string name="recipe_book_favorites_description">Kedvencek gyűjteménye</string>
     <string name="recipe_books_empty">Még nincsenek szakácskönyvek – készítsd el az első szakácskönyvedet!</string>

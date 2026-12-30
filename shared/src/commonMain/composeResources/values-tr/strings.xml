@@ -1,12 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="acra_comment_helper">İsterseniz, bu hatanın nasıl oluştuğuna dair yorum yapabilirsiniz.</string>
-    <string name="acra_dialog_button_negative">Gönderme</string>
-    <string name="acra_dialog_button_neutral">Raporu Görüntüle</string>
-    <string name="acra_dialog_button_positive">Gönder</string>
-    <string name="acra_dialog_message">Uygulama beklenmeyen bir hatayla karşılaştı. Sorunun çözülmesine yardımcı olmak için lütfen bir hata raporu gönderin.\n\nGöndermeden önce tüm raporu görüntüleyebilirsiniz.</string>
-    <string name="acra_dialog_title">Hata!</string>
-    <string name="acra_email_address_helper">İsterseniz, raporunuzla ilgili güncellemeleri almak için e-posta adresinizi girebilirsiniz.</string>
     <string name="action_abort">İptal Et</string>
     <string name="action_add">Ekle</string>
     <string name="action_add_to_favorites">Favorilere Ekle</string>
@@ -21,7 +14,6 @@
     <string name="action_combine">Birleştir</string>
     <string name="action_confirm">Onayla</string>
     <string name="action_continue">Devam Et</string>
-    <string name="action_cook">Pişir</string>
     <string name="action_create">Oluştur</string>
     <string name="action_create_entry">Yeni Giriş</string>
     <string name="action_create_recipe">Yeni Tarif</string>
@@ -107,42 +99,31 @@
     <string name="common_description">Açıklama</string>
     <string name="common_details">Detaylar</string>
     <string name="common_done">Tamamlandı</string>
-    <string name="common_email_address">E-posta Adresi</string>
     <string name="common_end_date">Bitiş Tarihi</string>
     <string name="common_error_report">Hata Raporu</string>
     <string name="common_favorites">Favoriler</string>
     <string name="common_field">Alan</string>
     <string name="common_food">Yemek</string>
     <string name="common_group_by">Grupla</string>
-    <string name="common_import_recipe">Tarifi İçe Aktar</string>
     <string name="common_info">Bilgi</string>
     <string name="common_ingredients">Malzemeler</string>
     <string name="common_instance_url">Örnek URL</string>
     <string name="common_keywords">Anahtar Kelimeler</string>
     <string name="common_learn_more">Daha Fazla Bilgi</string>
     <string name="common_loading">Yükleniyor</string>
-    <string name="common_loading_short">Yükleniyor …</string>
     <string name="common_manage_space">Alanı Yönet</string>
     <string name="common_meal_type">Yemek Türü</string>
-    <string name="common_menu">Menü</string>
     <string name="common_minute_min">dk</string>
-    <string name="common_minutes">dakika</string>
     <string name="common_name">İsim</string>
     <string name="common_new">Yeni</string>
     <string name="common_none">Hiçbiri</string>
     <string name="common_not_reachable">Ulaşılamıyor</string>
-    <string name="common_not_supported">Desteklenmiyor</string>
     <string name="common_note">Not</string>
     <string name="common_okay">Tamam</string>
     <string name="common_option_requires_restart">Bu seçenek, uygulanması için yeniden başlatma gerektirir</string>
     <string name="common_or_upper">VEYA</string>
     <string name="common_password">Şifre</string>
     <string name="common_per_serving">porsiyon başına</string>
-    <plurals name="common_plural_minute">
-        <item quantity="zero">sıfır dakika</item>
-        <item quantity="one">bir dakika</item>
-        <item quantity="other">%1$d dakika</item>
-    </plurals>
     <plurals name="common_plural_portion">
         <item quantity="zero">porsiyon yok</item>
         <item quantity="one">bir porsiyon</item>
@@ -157,7 +138,6 @@
     <string name="common_recipe">Tarif</string>
     <string name="common_recipe_url">Tarif URL'si</string>
     <string name="common_review">İnceleme</string>
-    <string name="common_search">Ara</string>
     <string name="common_select">Seç</string>
     <string name="common_selected">Seçildi</string>
     <string name="common_shared_recipe">Paylaşılan Tarif</string>
@@ -181,7 +161,6 @@
     <string name="common_unit">Birim</string>
     <string name="common_unknown">Bilinmeyen</string>
     <string name="common_unknown_meal_type">Bilinmeyen Yemek Türü</string>
-    <string name="common_unknown_recipe">Bilinmeyen Tarif</string>
     <string name="common_unsaved_changes">Kaydedilmemiş Değişiklikler</string>
     <string name="common_unsaved_changes_description">Devam ederseniz değişiklikleriniz kaybolacak. Değişikliklerinizi iptal etmek istiyor musunuz?</string>
     <string name="common_username">Kullanıcı Adı</string>
@@ -194,11 +173,8 @@
     <string name="error_couldnt_connect_to_tandoor">Tandoor sunucunuza bağlantı kurulamadı.</string>
     <string name="error_instance_inaccessible">Bağlanmaya çalıştığınız örnek bu uygulamada yapılandırılmamış.</string>
     <string name="error_recipe_could_not_be_loaded">Tarif yüklenemedi.</string>
-    <string name="error_request">Hatalı İstek</string>
-    <string name="error_request_description">Sunucuya ulaşılamadı / İstek sunucu tarafından işlenemedi.</string>
     <string name="error_unallocated_ingredients">Atanmamış Malzemeler</string>
     <string name="error_unallocated_ingredients_description">Değişiklikleri kaydedebilmeniz için hâlâ bir adıma atanması gereken malzemeler var.</string>
-    <string name="error_video_playback_not_supported">Bu platformda video oynatma desteklenmiyor.</string>
     <string name="expand_more">Daha Fazla Genişlet</string>
     <string name="form_error_description_max_512">Açıklama en fazla 512 karakter içerebilir.</string>
     <string name="form_error_field_empty">Bu alan doldurulmalıdır.</string>
@@ -350,8 +326,6 @@
     <string name="share_wrapper_dialog_title">Paylaşım sarmalayıcı kullanılsın mı?</string>
     <string name="shopping_list_empty">Şu anda alışveriş listesinde öğe yok.</string>
     <string name="shopping_list_items_done">Tamamlandı</string>
-    <string name="shortcuts_new_instance_label_long">Yeni örnek oluştur</string>
-    <string name="shortcuts_new_instance_label_short">Yeni örnek</string>
     <string name="tandoor_compatibility_full_compatibility_description">Uygulama, Tandoor sunucunuzla tamamen uyumlu!</string>
     <string name="tandoor_compatibility_full_compatibility_label">Uyumlu</string>
     <string name="tandoor_compatibility_incompatible_description">Tandoor sunucunuz bu uygulamayla uyumlu değil. Lütfen sunucunuzu aşağıdaki sürümlerden birine güncelleyin.</string>

@@ -1,12 +1,5 @@
 <?xml version="1.0" encoding="UTF-8" standalone="no"?>
 <resources>
-    <string name="acra_comment_helper">If you'd like, you can comment on how this error occurred.</string>
-    <string name="acra_dialog_button_negative">Don't send</string>
-    <string name="acra_dialog_button_neutral">View report</string>
-    <string name="acra_dialog_button_positive">Send</string>
-    <string name="acra_dialog_message">The app has experienced an unexpected error. Please send an error report to help fix the problem.\n\nYou can view the entire report before sending.</string>
-    <string name="acra_dialog_title">Oops!</string>
-    <string name="acra_email_address_helper">If you'd like, you can enter your mail address to receive updates on your report.</string>
 
     <string name="action_abort">Abort</string>
     <string name="action_add">Add</string>
@@ -29,7 +22,6 @@
     <string name="action_combine">Combine</string>
     <string name="action_confirm">Confirm</string>
     <string name="action_continue">Continue</string>
-    <string name="action_cook">Cook</string>
     <string name="action_create">Create</string>
     <string name="action_create_entry">New entry</string>
     <string name="action_create_recipe">New recipe</string>
@@ -91,7 +83,6 @@
     <string name="action_start_cooking">Start cooking mode</string>
     <string name="action_start_shopping_mode">Start shopping mode</string>
     <string name="action_support">Support</string>
-    <string name="action_switch_camera">Switch camera</string>
     <string name="action_switch_space">Switch space</string>
     <string name="action_take_photo">Take photo</string>
     <string name="action_take_new_photo">Take new photo</string>
@@ -137,7 +128,6 @@
     <string name="common_description">Description</string>
     <string name="common_details">Details</string>
     <string name="common_done">Done</string>
-    <string name="common_email_address">Mail address</string>
     <string name="common_end_date">End date</string>
     <string name="common_error_report">Error report</string>
     <string name="common_favorites">Favorites</string>
@@ -145,36 +135,25 @@
     <string name="common_food">Food</string>
     <string name="common_group_by">Group by</string>
     <string name="common_hour_short">h</string>
-    <string name="common_image">Image</string>
-    <string name="common_import_recipe">Import recipe</string>
     <string name="common_info">Information</string>
     <string name="common_ingredients">Ingredients</string>
     <string name="common_instance_url">Instance URL</string>
     <string name="common_keywords">Keywords</string>
     <string name="common_learn_more">Learn more</string>
     <string name="common_loading">Loading</string>
-    <string name="common_loading_short">Loading …</string>
     <string name="common_manage_space">Manage Space</string>
     <string name="common_meal_type">Meal type</string>
-    <string name="common_menu">Menu</string>
     <string name="common_minute_min">min</string>
-    <string name="common_minutes">minutes</string>
     <string name="common_name">Name</string>
     <string name="common_new">New</string>
     <string name="common_none">None</string>
     <string name="common_not_reachable">Not reachable</string>
-    <string name="common_not_supported">Not supported</string>
     <string name="common_note">Note</string>
     <string name="common_okay">Okay</string>
     <string name="common_option_requires_restart">This option requires a restart to apply</string>
     <string name="common_or_upper">OR</string>
     <string name="common_password">Password</string>
     <string name="common_per_serving">per serving</string>
-    <plurals name="common_plural_minute">
-        <item quantity="zero">no minutes</item>
-        <item quantity="one">one minute</item>
-        <item quantity="other">%1$d minutes</item>
-    </plurals>
     <plurals name="common_plural_seconds">
         <item quantity="zero">no seconds</item>
         <item quantity="one">one second</item>
@@ -194,7 +173,6 @@
     <string name="common_recipe">Recipe</string>
     <string name="common_recipe_url">Recipe URL</string>
     <string name="common_review">Review</string>
-    <string name="common_search">Search</string>
     <string name="common_select">Select</string>
     <string name="common_selected">Selected</string>
     <string name="common_select_users_for_sharing">Select users for sharing</string>
@@ -223,7 +201,6 @@
     <string name="common_unit">Unit</string>
     <string name="common_unknown">Unknown</string>
     <string name="common_unknown_meal_type">Unknown meal type</string>
-    <string name="common_unknown_recipe">Unknown recipe</string>
     <string name="common_unsaved_changes">Unsaved changes</string>
     <string name="common_unsaved_changes_description">If you continue, your changes will be lost. Do you want to discard your changes?</string>
     <string name="common_username">Username</string>
@@ -256,8 +233,6 @@
     <string name="social_media_import_hint_only_preview">kitshn could only read a preview of the post, it may be shortened. Add anything that's missing.</string>
     <string name="social_media_import_hint_little_text">The post contains hardly any text. Add the recipe if you can.</string>
     <string name="social_media_import_hint_no_recipe_found">The AI couldn't find a recipe in this prompt. Add the recipe and try again.</string>
-    <string name="error_request">Faulty request</string>
-    <string name="error_request_description">The server could not be reached / The request could not be processed by the server.</string>
     <string name="message_tandoor_unreachable">Tandoor isn't reachable right now.</string>
     <string name="message_tandoor_timeout">Tandoor didn't respond in time.</string>
     <string name="error_dialog_while_syncing">While syncing in the background</string>
@@ -277,7 +252,6 @@
     <string name="error_dialog_send_report">Send report</string>
     <string name="error_unallocated_ingredients">Unallocated ingredients</string>
     <string name="error_unallocated_ingredients_description">There are still ingredients that need to be assigned to a step before you can save the changes.</string>
-    <string name="error_video_playback_not_supported">Video playback is not supported on this platform.</string>
 
     <string name="expand_more">Expand more</string>
 
@@ -370,7 +344,6 @@
     <string name="onboarding_sign_in_using_web_browser">Log in using web browser</string>
     <string name="onboarding_welcome">Have fun cooking with kitshn. For bugs, feedback, and feature ideas, please check the » About « page in the settings for contact options.</string>
 
-    <string name="permissions_camera_alert">Please allow kitshn to access your camera to use this feature.</string>
 
     <string name="recipe_book_empty">No recipes have been added to this cookery book yet.</string>
     <string name="recipe_book_favorites_description">Collection of your favourite recipes</string>
@@ -500,7 +473,6 @@
     <string name="settings_section_server_advanced_long_timeout_description">Used for long-running operations like AI imports (%1$d seconds)</string>
     <string name="settings_section_server_advanced_reset_label">Restore default settings</string>
     <string name="settings_section_server_advanced_reset_description">Set all network settings back to their default values</string>
-    <string name="settings_section_server_advanced_timeout_selection_title">Select timeout</string>
 
     <string name="share_incentive">Hey! Check out this recipe I've found on Tandoor:</string>
     <string name="share_title">Share this recipe on Tandoor</string>
@@ -514,8 +486,6 @@
     <string name="shopping_list_items_later">Later</string>
     <string name="shopping_list_delayed_until">until %1$s</string>
 
-    <string name="shortcuts_new_instance_label_long">Create new instance</string>
-    <string name="shortcuts_new_instance_label_short">New instance</string>
 
     <string name="tandoor_compatibility_full_compatibility_description">The app is fully compatible with your Tandoor server!</string>
     <string name="tandoor_compatibility_full_compatibility_label">Compatible</string>

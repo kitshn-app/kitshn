@@ -1,12 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="acra_dialog_message">Er is een onverwachte fout opgetreden in de app. Stuur alsjeblieft een foutrapport om te helpen het probleem op te lossen.\n\nJe kan het volledige rapport inzien voordat je het verstuurd.</string>
-    <string name="acra_comment_helper">Als je wilt, kun je een bericht achterlaten over hoe deze fout is ontstaan.</string>
-    <string name="acra_dialog_button_negative">Niet versturen</string>
-    <string name="acra_dialog_button_neutral">Rapport weergeven</string>
-    <string name="acra_dialog_button_positive">Versturen</string>
-    <string name="acra_dialog_title">Oeps!</string>
-    <string name="acra_email_address_helper">Als je wilt, kun je jouw e-mailadres invoeren om updates over je melding te ontvangen.</string>
     <string name="action_abort">Afbreken</string>
     <string name="action_add">Toevoegen</string>
     <string name="action_add_to_favorites">Toevoegen aan favorieten</string>
@@ -94,21 +87,16 @@
     <string name="action_show_all_recipes">Geef alle recepten weer</string>
     <string name="common_comment">Bericht</string>
     <string name="common_done">Klaar</string>
-    <string name="common_email_address">E-mailadres</string>
     <string name="common_end_date">Einddatum</string>
     <string name="common_error_report">Foutrapport</string>
     <string name="common_favorites">Favorieten</string>
-    <string name="common_import_recipe">Importeer recept</string>
     <string name="common_info">Informatie</string>
     <string name="common_ingredients">Ingrediënten</string>
     <string name="common_instance_url">URL van de instantie</string>
     <string name="common_keywords">Trefwoorden</string>
     <string name="common_loading">Laden</string>
-    <string name="common_loading_short">Laden …</string>
     <string name="common_meal_type">Maaltijdtype</string>
-    <string name="common_menu">Menu</string>
     <string name="common_minute_min">min</string>
-    <string name="common_minutes">minuten</string>
     <string name="common_name">Naam</string>
     <string name="common_new">Nieuw</string>
     <string name="common_not_reachable">Niet bereikbaar</string>
@@ -125,7 +113,6 @@
     <string name="common_recipe">Recept</string>
     <string name="common_recipe_url">Receptlink</string>
     <string name="common_review">Review</string>
-    <string name="common_search">Zoeken</string>
     <string name="common_select">Selecteren</string>
     <string name="common_selected">Geselecteerd</string>
     <string name="common_shared_recipe">Gedeelde recepten</string>
@@ -143,7 +130,6 @@
     <string name="common_tomorrow">Morgen</string>
     <string name="common_unknown">Onbekend</string>
     <string name="common_unknown_meal_type">Onbekend maaltijd type</string>
-    <string name="common_unknown_recipe">Onbekend recept</string>
     <string name="common_unsaved_changes">Onopgeslagen wijzigingen</string>
     <string name="common_username">Gebruikersnaam</string>
     <string name="common_version">Versie</string>
@@ -154,7 +140,6 @@
     <string name="error_couldnt_connect_to_tandoor">Er kon geen verbinding gemaakt worden met je Tandoori server.</string>
     <string name="error_instance_inaccessible">De installatie die je probeert te bereiken is niet opgezet in de app.</string>
     <string name="error_recipe_could_not_be_loaded">Recept kon niet geladen worden.</string>
-    <string name="error_request">Incorrect verzoek</string>
     <string name="expand_more">Meer weergeven</string>
     <string name="form_error_field_empty">Dit veld is verplicht.</string>
     <string name="form_error_name_max_128">De naam kan niet meer dan 128 karakters bevatten.</string>
@@ -177,10 +162,6 @@
     <string name="home_section_fast_food">Snel bereid</string>
     <string name="home_section_five_stars">⭐⭐⭐⭐⭐</string>
     <string name="home_section_german">🇩🇪🍺🥨✨🏰</string>
-    <plurals name="common_plural_minute">
-        <item quantity="one">een minuut</item>
-        <item quantity="other">%1$d minuten</item>
-    </plurals>
     <plurals name="common_plural_portion">
         <item quantity="one">een portie</item>
         <item quantity="other">%1$d porties</item>
@@ -228,8 +209,6 @@
     <string name="search_food_including_all_description">De recepten moeten alle ingrediënten bevatten</string>
     <string name="recipe_step_timer_created">Timer is aangemaakt.</string>
     <string name="search_food_including_all_label">Alle ingrediënten zijn toegevoegd</string>
-    <string name="error_request_description">De server kan niet bereikt worden of het verzoek kan niet verwerkt worden door de server.</string>
-    <string name="error_video_playback_not_supported">Het is niet mogelijk om video's af te spelen op dit platform.</string>
     <string name="form_error_portions_text_max_32">De tekst voor porties mag maximaal bestaan uit 32 karakters.</string>
     <string name="home_section_go_tos">Go To's</string>
     <string name="home_section_seasonal_christmas">Feestelijke Favorieten ☃️🎄</string>
@@ -290,14 +269,11 @@
     <string name="settings_section_server_description">Informatie over je instantie</string>
     <string name="share_incentive">Hey! Bekijk dit recept dat ik heb gevonden op Tandoor:</string>
     <string name="shopping_list_empty">Er zijn momenteel geen artikelen in je boodschappenlijst.</string>
-    <string name="shortcuts_new_instance_label_long">Maak een nieuwe instantie</string>
-    <string name="shortcuts_new_instance_label_short">Nieuwe instantie</string>
     <string name="tandoor_compatibility_full_compatibility_description">De app is volledig compatibel met je Tandoor server!</string>
     <string name="tandoor_compatibility_full_compatibility_label">Compatibel</string>
     <string name="tandoor_compatibility_mixed_compatibility_description">Sommige functionaliteiten van je Tandoor server worden niet ondersteund door deze app. Om alle functionaliteiten van deze app te kunnen gebruiken, update je server naar een van de volgende versies.</string>
     <string name="common_option_requires_restart">Deze optie vereist een herstart om toegepast te worden</string>
     <string name="action_start_shopping_mode">Start boodschappenmodus</string>
-    <string name="action_cook">Koken</string>
     <string name="meal_plan_form_review_add_to_shopping_list_description">Controleer welke ingrediënten daadwerkelijk aan de boodschappenlijst moeten worden toegevoegd.</string>
     <string name="meal_plan_form_review_add_to_shopping_list_label">Bekijk items voordat je ze aan de boodschappen toevoegt</string>
     <string name="settings_section_appearance_color_scheme_cupertino_label">» Cupertino « kleurenschema</string>
@@ -329,7 +305,6 @@
     <string name="common_manage_space">Ruimte Beheren</string>
     <string name="ios_support_thanks">Bedankt voor je steun aan kitshn! Dankzij jouw bijdrage kunnen we dit project blijven voortzetten.</string>
     <string name="search_users">Zoek gebruikers</string>
-    <string name="common_not_supported">Niet ondersteund</string>
     <string name="bugsnag_dialog_button_negative">Nee, niet toestaan</string>
     <string name="common_amount">Hoeveelheid</string>
     <string name="common_category">Categorie</string>
@@ -374,17 +349,14 @@
     <string name="action_edit_step">Bewerk stap</string>
     <string name="action_take_photo">Maak foto</string>
     <string name="common_activity">Activiteit</string>
-    <string name="common_image">Afbeelding</string>
     <string name="recipe_import_auto_sort_ingredients">Sorteer ingrediënten automatisch</string>
     <string name="action_clear">Wissen</string>
     <string name="funding_banner_text_year">**%1$d €** nodig om kosten te dekken voor**%2$s**.</string>
     <string name="funding_banner_text_current_year">**%1$d €** nodig om kosten te dekken voor **this year**.</string>
-    <string name="permissions_camera_alert">Geef kitshn toegang tot je camera om deze functie te gebruiken.</string>
     <string name="recipe_creation_type_import_url_label">Importeer van Website</string>
     <string name="recipe_creation_type_import_url_description">Voer een URL in en importeer een recept van het web</string>
     <string name="settings_section_appearance_enlarge_shopping_mode_description">Zorgt voor betere leesbaarheid in boodschappenmodus</string>
     <string name="shopping_list_dialog_clear_title">Wis boodschappenlijst</string>
-    <string name="action_switch_camera">Wissel camera</string>
     <string name="recipe_import_auto_sort_ingredients_description">Wijs ingrediënt toe als staptekst ingrediëntnaam bevat</string>
     <string name="shopping_list_dialog_clear_only_done">Wis alleen items die gemarkeerd zijn met » Gedaan «</string>
     <string name="common_hour_short">u</string>

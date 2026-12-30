@@ -1,12 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="acra_comment_helper">如果您愿意，可以描述此错误是如何发生的。</string>
-    <string name="acra_dialog_button_negative">不发送</string>
-    <string name="acra_dialog_button_neutral">查看报告</string>
-    <string name="acra_dialog_button_positive">发送</string>
-    <string name="acra_dialog_title">哎呀！</string>
-    <string name="acra_dialog_message">应用遇到了意外错误。请发送错误报告以帮助修复此问题。\n\n您可以在发送前查看完整的报告。</string>
-    <string name="acra_email_address_helper">如果您愿意，可以输入邮箱地址以接收有关错误报告的最新状态。</string>
     <string name="action_abort">中止</string>
     <string name="action_add">添加</string>
     <string name="action_add_to_favorites">添加到收藏</string>
@@ -21,7 +14,6 @@
     <string name="action_combine">合并</string>
     <string name="action_confirm">确认</string>
     <string name="action_continue">继续</string>
-    <string name="action_cook">烹饪</string>
     <string name="action_create">创建</string>
     <string name="action_create_entry">新建条目</string>
     <string name="action_create_recipe">新建食谱</string>
@@ -84,23 +76,18 @@
     <string name="common_description">描述</string>
     <string name="common_details">详情</string>
     <string name="common_done">完成</string>
-    <string name="common_email_address">邮箱地址</string>
     <string name="common_end_date">结束日期</string>
     <string name="common_error_report">错误报告</string>
     <string name="common_favorites">收藏</string>
-    <string name="common_import_recipe">导入食谱</string>
     <string name="common_info">信息</string>
     <string name="common_ingredients">食材</string>
     <string name="common_instance_url">实例 URL</string>
     <string name="common_keywords">关键词</string>
     <string name="common_learn_more">了解更多</string>
     <string name="common_loading">加载中</string>
-    <string name="common_loading_short">加载中…</string>
     <string name="common_manage_space">管理空间</string>
     <string name="common_meal_type">膳食类型</string>
-    <string name="common_menu">菜单</string>
     <string name="common_minute_min">分钟</string>
-    <string name="common_minutes">分钟</string>
     <string name="common_name">名称</string>
     <string name="common_new">新建</string>
     <string name="common_not_reachable">无法访问</string>
@@ -119,7 +106,6 @@
     <string name="common_recipe">食谱</string>
     <string name="common_recipe_url">食谱 URL</string>
     <string name="common_review">评价</string>
-    <string name="common_search">搜索</string>
     <string name="common_select">选择</string>
     <string name="common_selected">已选择</string>
     <string name="common_shared_recipe">共享食谱</string>
@@ -139,7 +125,6 @@
     <string name="common_total">合计</string>
     <string name="common_unknown">未知</string>
     <string name="common_unknown_meal_type">未知膳食类型</string>
-    <string name="common_unknown_recipe">未知食谱</string>
     <string name="common_unsaved_changes">未保存的更改</string>
     <string name="common_unsaved_changes_description">如果继续，您的更改将会丢失。您要放弃更改吗？</string>
     <string name="common_username">用户名</string>
@@ -151,11 +136,8 @@
     <string name="error_couldnt_connect_to_tandoor">无法建立与 Tandoor 服务器的连接。</string>
     <string name="error_instance_inaccessible">您尝试连接的实例未在此应用中配置。</string>
     <string name="error_recipe_could_not_be_loaded">无法加载食谱。</string>
-    <string name="error_request">请求错误</string>
-    <string name="error_request_description">无法连接到服务器 / 服务器无法处理该请求。</string>
     <string name="error_unallocated_ingredients">未分配的食材</string>
     <string name="error_unallocated_ingredients_description">仍有食材需要分配到步骤后才能保存更改。</string>
-    <string name="error_video_playback_not_supported">此平台不支持视频播放。</string>
     <string name="expand_more">展开更多</string>
     <string name="form_error_description_max_512">描述最多可包含 512 个字符。</string>
     <string name="form_error_field_empty">此字段必须填写。</string>
@@ -288,8 +270,6 @@
     <string name="share_wrapper_dialog_message">在分享 URL 前添加 %1$s 可让其他 kitshn 用户直接在应用内打开链接。</string>
     <string name="share_wrapper_dialog_title">使用分享包装器？</string>
     <string name="shopping_list_empty">购物清单当前为空。</string>
-    <string name="shortcuts_new_instance_label_long">创建新实例</string>
-    <string name="shortcuts_new_instance_label_short">新建实例</string>
     <string name="tandoor_compatibility_full_compatibility_description">此应用与您的 Tandoor 服务器完全兼容！</string>
     <string name="tandoor_compatibility_full_compatibility_label">兼容</string>
     <string name="tandoor_compatibility_incompatible_description">您的 Tandoor 服务器与此应用不兼容。请将服务器更新到以下版本之一。</string>
@@ -327,7 +307,6 @@
     <string name="settings_section_appearance_color_scheme_dynamic_label">动态配色方案</string>
     <string name="settings_section_appearance_color_scheme_label">配色方案</string>
     <string name="common_account">账户</string>
-    <string name="common_not_supported">不支持</string>
     <string name="home_meal_plan_promotion_today_title">今日接下来</string>
     <string name="home_meal_plan_promotion_tomorrow_title">明日菜单</string>
     <string name="settings_section_behavior_enable_meal_plan_promotion_description">显示今天或明天的条目</string>
@@ -351,10 +330,7 @@
     <string name="settings_section_appearance_enlarge_shopping_mode_label">放大购物模式</string>
     <string name="shopping_list_dialog_clear_title">清空购物清单</string>
     <string name="shopping_list_dialog_clear_only_done">仅删除标记为「已完成」的条目</string>
-    <string name="action_switch_camera">切换摄像头</string>
     <string name="action_take_photo">拍照</string>
-    <string name="common_image">图片</string>
-    <string name="permissions_camera_alert">请允许 kitshn 访问您的摄像头以使用此功能。</string>
     <string name="action_add_ingredient">添加食材</string>
     <string name="action_create_step">新建步骤</string>
     <string name="action_edit_step">编辑步骤</string>

@@ -1,12 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="acra_comment_helper">Hvis du har lyst, kan du kommentere på, hvordan denne fejl opstod.</string>
-    <string name="acra_dialog_button_negative">Send ikke</string>
-    <string name="acra_dialog_button_neutral">Se rapport</string>
-    <string name="acra_dialog_button_positive">Send</string>
-    <string name="acra_dialog_message">Appen har oplevet en uventet fejl. Indsend venligst en fejlrapport for at hjælpe med at løse problemet.\n\nDu kan se hele rapporten, før du sender.</string>
-    <string name="acra_dialog_title">Ups!</string>
-    <string name="acra_email_address_helper">Hvis du vil, kan du indtaste din e-mail adresse og modtage opdateringer om din rapport.</string>
     <string name="action_back">Tilbage</string>
     <string name="action_abort">Annuller</string>
     <string name="action_download">Download</string>
@@ -15,15 +8,11 @@
     <string name="action_add_ingredient">Tilføj ingrediens</string>
     <string name="common_comment">Kommentar</string>
     <string name="action_add_to_favorites">Tilføj til favoritter</string>
-    <string name="common_email_address">E-mail adresse</string>
     <string name="action_add_to_meal_plan">Tilføj til madplan</string>
     <string name="common_error_report">Fejlrapport</string>
     <string name="action_add_to_recipe_books">Tilføj til kogebøger</string>
-    <string name="common_import_recipe">Importer opskrift</string>
     <string name="action_add_to_shopping">Tilføj til indkøb</string>
-    <string name="shortcuts_new_instance_label_long">Opret ny forekomst</string>
     <string name="action_allocate_ingredients">Fordel ingredienser</string>
-    <string name="shortcuts_new_instance_label_short">Ny installation</string>
     <string name="action_apply">Anvend</string>
     <string name="action_choose_existing_photo">Vælg et eksisterende billede</string>
     <string name="action_clear">Ryd</string>
@@ -32,7 +21,6 @@
     <string name="action_combine">Kombiner</string>
     <string name="action_confirm">Bekræft</string>
     <string name="action_continue">Fortsæt</string>
-    <string name="action_cook">Lav mad</string>
     <string name="action_create">Opret</string>
     <string name="action_create_entry">Ny indtastning</string>
     <string name="action_create_recipe">Ny opskrift</string>
@@ -75,7 +63,6 @@
     <string name="action_start_cooking">Start madlavnings mode</string>
     <string name="action_start_shopping_mode">Start indkøbs mode</string>
     <string name="action_support">Støt</string>
-    <string name="action_switch_camera">Skift kamera</string>
     <string name="action_switch_space">Skift rum</string>
     <string name="action_take_photo">Tag billede</string>
     <string name="action_take_new_photo">Tag nyt billede</string>
@@ -108,7 +95,6 @@
     <string name="common_recipe">Opskrift</string>
     <string name="common_recipe_url">Opskrift URL</string>
     <string name="common_review">Anmeld</string>
-    <string name="common_search">Søg</string>
     <string name="common_select">Vælg</string>
     <string name="common_selected">Valgt</string>
     <string name="common_select_users_for_sharing">Vælg brugere du vil dele med</string>
@@ -134,7 +120,6 @@
     <string name="common_unit">Enhed</string>
     <string name="common_unknown">Ukendt</string>
     <string name="common_unknown_meal_type">Ukendt madtype</string>
-    <string name="common_unknown_recipe">Ukendt opskrift</string>
     <string name="common_unsaved_changes">Ugemte ændringer</string>
     <string name="common_unsaved_changes_description">Hvis du fortsætter, vil dine ændringer gå tabt. Vil du kassere dine ændringer?</string>
     <string name="common_username">Brugernavn</string>
@@ -149,11 +134,8 @@
     <string name="error_outdated_v1_instance_title">Installation ikke understøttet</string>
     <string name="error_outdated_v1_instance">Denne version af kitshn understøtter ikke Tandoor v1. Du skal enten opdatere til Tandoor v2 eller installer en ældre version af kitshn.</string>
     <string name="error_recipe_could_not_be_loaded">Opskriften kunne ikke indlæses.</string>
-    <string name="error_request">Fejl i anmodningen</string>
-    <string name="error_request_description">Serveren kunne ikke nås / anmoden kunne ikke behandles af serveren.</string>
     <string name="error_unallocated_ingredients">Ikke fordelte ingredienser</string>
     <string name="error_unallocated_ingredients_description">Der er stadig ingredienser, der skal tildeles et trin, før du kan gemme ændringerne.</string>
-    <string name="error_video_playback_not_supported">Videoafspilning er ikke understøttet på denne platform.</string>
     <string name="expand_more">Udvid mere</string>
     <string name="form_error_description_max_512">Beskrivelsen må maksimalt indeholde 512 tegn.</string>
     <string name="form_error_field_empty">Dette felt skal udfyldes.</string>
@@ -230,7 +212,6 @@
     <string name="onboarding_sign_in_title">Log på Tandoor</string>
     <string name="onboarding_sign_in_using_web_browser">Log ind med webbrowser</string>
     <string name="onboarding_welcome">Gør det sjovt at lave mad med kitshn. For fejl, feedback og funktioner ideer, bedes du tjekke » Om « siden i indstillingerne for kontaktmuligheder.</string>
-    <string name="permissions_camera_alert">Giv kitshn adgang til dit kamera for at bruge denne funktion.</string>
     <string name="recipe_book_empty">Ingen opskrifter er blevet tilføjet til denne kogebog endnu.</string>
     <string name="recipe_book_favorites_description">Alle dine yndlingsopskrifter samlet</string>
     <string name="recipe_books_empty">Ingen kogeboger er blevet oprettet endnu — oprette din første kogebog!</string>
@@ -356,24 +337,19 @@
     <string name="common_food">Mad</string>
     <string name="common_group_by">Grupper efter</string>
     <string name="common_hour_short">h</string>
-    <string name="common_image">Billede</string>
     <string name="common_info">Information</string>
     <string name="common_ingredients">Ingredienser</string>
     <string name="common_instance_url">Installations URL</string>
     <string name="common_keywords">Nøgleord</string>
     <string name="common_learn_more">Mere information</string>
     <string name="common_loading">Loader</string>
-    <string name="common_loading_short">Loader…</string>
     <string name="common_manage_space">Administrer rum</string>
     <string name="common_meal_type">Måltidstype</string>
-    <string name="common_menu">Menu</string>
     <string name="common_minute_min">min</string>
-    <string name="common_minutes">minutter</string>
     <string name="common_name">Navn</string>
     <string name="common_new">Ny</string>
     <string name="common_none">Ingen</string>
     <string name="common_not_reachable">Ikke tilgængelig</string>
-    <string name="common_not_supported">Ikke understøttet</string>
     <string name="common_note">Bemærkning</string>
     <string name="common_okay">Ok</string>
     <string name="common_option_requires_restart">Denne indstilling kræver en genstart for at kunne anvendes</string>

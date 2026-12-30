@@ -1,12 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="acra_comment_helper">Če želite, lahko komentirate, kako je prišlo do te napake.</string>
-    <string name="acra_dialog_button_negative">Ne pošiljaj</string>
-    <string name="acra_dialog_button_neutral">Ogled poročila</string>
-    <string name="acra_dialog_button_positive">Pošlji</string>
-    <string name="acra_dialog_message">V aplikaciji je prišlo do nepričakovane napake. Pošljite poročilo o napaki, da boste lažje odpravili težavo.\n\nPred pošiljanjem si lahko ogledate celotno poročilo.</string>
-    <string name="acra_dialog_title">Ups!</string>
-    <string name="acra_email_address_helper">Če želite, lahko vnesete svoj e-poštni naslov za prejemanje posodobitev o vašem poročilu.</string>
     <string name="action_abort">Prekini</string>
     <string name="action_add">Dodaj</string>
     <string name="action_add_to_favorites">Dodaj med priljubljene</string>
@@ -20,7 +13,6 @@
     <string name="action_combine">Združi</string>
     <string name="action_confirm">Potrdi</string>
     <string name="action_continue">Nadaljuj</string>
-    <string name="action_cook">Kuhaj</string>
     <string name="action_create">Ustvari</string>
     <string name="action_create_entry">Nov vnos</string>
     <string name="action_create_recipe">Nov recept</string>
@@ -58,28 +50,18 @@
     <string name="common_cook_book">Kuharska knjiga</string>
     <string name="common_copied_to_clipboard">Kopirano v odložišče!</string>
     <string name="common_count">Štetje</string>
-    <string name="common_email_address">e-poštni naslov</string>
     <string name="common_error_report">Poročilo o napaki</string>
     <string name="common_info">Informacije</string>
     <string name="common_ingredients">Sestavine</string>
     <string name="common_instance_url">URL primerka</string>
     <string name="common_keywords">Ključne besede</string>
     <string name="common_loading">Nalaganje</string>
-    <string name="common_loading_short">Nalaganje …</string>
-    <string name="common_menu">Meni</string>
     <string name="common_minute_min">min</string>
-    <string name="common_minutes">minute</string>
     <string name="common_not_reachable">Ni dosegljivo</string>
     <string name="common_note">Opomba</string>
     <string name="common_okay">v redu</string>
     <string name="common_option_requires_restart">Za uporabo te možnosti je potreben ponovni zagon</string>
     <string name="common_or_upper">ali</string>
-    <plurals name="common_plural_minute">
-        <item quantity="one">Ena minuta</item>
-        <item quantity="two">%1$d minuti</item>
-        <item quantity="few">%1$d minute</item>
-        <item quantity="other">%1$d minute</item>
-    </plurals>
     <plurals name="common_plural_portion">
         <item quantity="one">Ena porcija</item>
         <item quantity="two">%1$d porciji</item>
@@ -101,17 +83,13 @@
     <string name="common_today">Danes</string>
     <string name="common_tomorrow">Jutri</string>
     <string name="common_unknown_meal_type">Neznana vrsta obroka</string>
-    <string name="common_unknown_recipe">Neznan recept</string>
     <string name="common_unsaved_changes">Neshranjene spremembe</string>
     <string name="common_unsaved_changes_description">Če nadaljujete, bodo vaše spremembe izgubljene. Ali želite zavreči svoje spremembe?</string>
     <string name="common_username">Uporabniško ime</string>
     <string name="common_version">Verzija</string>
     <string name="common_website">Spletna stran</string>
     <string name="common_welcome">Dobrodošli</string>
-    <string name="error_request">Napačna zahteva</string>
-    <string name="error_request_description">Strežnika ni bilo mogoče doseči / Strežnik ni mogel obdelati zahteve.</string>
     <string name="error_unallocated_ingredients">Nerazporejene sestavine</string>
-    <string name="error_video_playback_not_supported">Predvajanje videa ni podprto na tej platformi.</string>
     <string name="expand_more">Razširite</string>
     <string name="form_error_portions_text_max_32">Besedilo serviranja lahko vsebuje največ 32 znakov.</string>
     <string name="form_error_source_max_1024">Vir lahko vsebuje največ 1024 znakov.</string>
@@ -163,7 +141,6 @@
     <string name="share_incentive">hej Oglejte si ta recept, ki sem ga našel na Tandoorju:</string>
     <string name="share_wrapper_dialog_title">Uporabiti ovoj za skupno rabo?</string>
     <string name="shopping_list_empty">Na nakupovalnem seznamu trenutno ni artiklov.</string>
-    <string name="shortcuts_new_instance_label_short">Nov primerek</string>
     <string name="tandoor_compatibility_incompatible_label">Nezdružljivo</string>
     <string name="tandoor_compatibility_mixed_compatibility_label">Delno združljiv</string>
     <string name="action_sign_out">Odjavite se</string>
@@ -184,7 +161,6 @@
         <item quantity="other">Ali res želite izbrisati druge vnose?</item>
     </plurals>
     <string name="action_move">Premakni</string>
-    <string name="common_import_recipe">Uvozni recept</string>
     <string name="common_day_after_tomorrow">Pojutrišnjem</string>
     <string name="common_reachable">Dosegljiv</string>
     <string name="error_recipe_could_not_be_loaded">Recepta ni bilo mogoče naložiti.</string>
@@ -260,7 +236,6 @@
     <string name="common_recipe_url">URL recepta</string>
     <string name="home_section_five_stars">⭐⭐⭐⭐⭐</string>
     <string name="settings_section_server_label">Strežnik</string>
-    <string name="common_search">Išči</string>
     <string name="select_recipe">Izberite recept</string>
     <string name="common_total">skupaj</string>
     <string name="onboarding_sign_in_error_instance_not_reachable_sso_hint">Lahko poskusite » Prijavite se s spletnim brskalnikom «, če uporabljate SSO.</string>
@@ -324,7 +299,6 @@
     <string name="action_upload">Naloži</string>
     <string name="recipe_sorting_last_cooked">Zadnjič kuhano</string>
     <string name="share_wrapper_dialog_message">Če dodate %1$s pred URL za skupno rabo, lahko drugi uporabniki kitshn odprejo povezavo neposredno v aplikaciji.</string>
-    <string name="shortcuts_new_instance_label_long">Ustvari nov primerek</string>
     <string name="common_sorting">Razvrščanje</string>
     <string name="navigation_meal_plan">Načrt obrokov</string>
     <string name="settings_section_behavior_enable_crash_reporting">Omogoči poročanje o zrušitvah</string>

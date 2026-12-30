@@ -1,12 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="acra_comment_helper">Wenn du möchtest, kannst du beschreiben, wie der Fehler aufgetreten ist.</string>
-    <string name="acra_dialog_button_negative">Nicht senden</string>
-    <string name="acra_dialog_button_neutral">Bericht ansehen</string>
-    <string name="acra_dialog_button_positive">Senden</string>
-    <string name="acra_dialog_message">Es gab einen unerwarteten Fehler in der App. Bitte sende einen Fehlerbericht, um mitzuhelfen das Problem zu beheben.\n\nDu kannst den Bericht natürlich vorher ansehen.</string>
-    <string name="acra_dialog_title">Ups!</string>
-    <string name="acra_email_address_helper">Wenn du möchtest, kannst du deine E-Mail-Adresse hinterlassen, um Neuigkeiten zu deinem Bericht zu erhalten.</string>
     <string name="action_abort">Abbrechen</string>
     <string name="action_add">Hinzufügen</string>
     <string name="action_add_to_favorites">zu Favoriten hinzufügen</string>
@@ -21,7 +14,6 @@
     <string name="action_combine">Zusammenfassen</string>
     <string name="action_confirm">Bestätigen</string>
     <string name="action_continue">Fortfahren</string>
-    <string name="action_cook">Kochen</string>
     <string name="action_create">Erstellen</string>
     <string name="action_create_entry">Neuer Eintrag</string>
     <string name="action_create_recipe">Neues Rezept</string>
@@ -111,26 +103,21 @@
     <string name="common_description">Beschreibung</string>
     <string name="common_details">Details</string>
     <string name="common_done">Fertig</string>
-    <string name="common_email_address">E-Mail-Adresse</string>
     <string name="common_end_date">End-Datum</string>
     <string name="common_error_report">Fehlerbericht</string>
     <string name="common_favorites">Favoriten</string>
     <string name="common_field">Feld</string>
     <string name="common_food">Lebensmittel</string>
     <string name="common_group_by">Gruppieren nach</string>
-    <string name="common_import_recipe">Rezept importieren</string>
     <string name="common_info">Information</string>
     <string name="common_ingredients">Zutaten</string>
     <string name="common_instance_url">Instanz-URL</string>
     <string name="common_keywords">Schlagwörter</string>
     <string name="common_learn_more">Erfahre mehr</string>
     <string name="common_loading">Laden</string>
-    <string name="common_loading_short">Lädt …</string>
     <string name="common_manage_space">Space verwalten</string>
     <string name="common_meal_type">Mahlzeit</string>
-    <string name="common_menu">Menü</string>
     <string name="common_minute_min">min</string>
-    <string name="common_minutes">Minuten</string>
     <string name="common_name">Name</string>
     <string name="common_new">Neu</string>
     <string name="common_none">Nichts</string>
@@ -141,11 +128,6 @@
     <string name="common_or_upper">ODER</string>
     <string name="common_password">Passwort</string>
     <string name="common_per_serving">pro Portion</string>
-    <plurals name="common_plural_minute">
-        <item quantity="zero">keine Minuten</item>
-        <item quantity="one">eine Minute</item>
-        <item quantity="other">%1$d Minuten</item>
-    </plurals>
     <plurals name="common_plural_seconds">
         <item quantity="zero">no seconds</item>
         <item quantity="one">one second</item>
@@ -165,7 +147,6 @@
     <string name="common_recipe">Rezept</string>
     <string name="common_recipe_url">Rezept-URL</string>
     <string name="common_review">Bewertung</string>
-    <string name="common_search">Suche</string>
     <string name="common_select">Auswählen</string>
     <string name="common_selected">Ausgewählt</string>
     <string name="common_shared_recipe">Geteiltes Rezept</string>
@@ -191,7 +172,6 @@
     <string name="common_unit">Einheit</string>
     <string name="common_unknown">Unbekannt</string>
     <string name="common_unknown_meal_type">Unbekannte Mahlzeit</string>
-    <string name="common_unknown_recipe">Unbekanntes Rezept</string>
     <string name="common_unsaved_changes">Ungespeicherte Änderungen</string>
     <string name="common_unsaved_changes_description">Wenn du fortfährst, gehen deine Änderungen verloren. Möchtest deine Änderungen verwerfen?</string>
     <string name="common_username">Nutzername</string>
@@ -221,8 +201,6 @@
     <string name="social_media_import_hint_only_preview">kitshn konnte nur eine Vorschau des Beitrags lesen, sie ist eventuell gekürzt. Ergänze, was fehlt.</string>
     <string name="social_media_import_hint_little_text">Der Beitrag enthält kaum Text. Ergänze das Rezept, wenn möglich.</string>
     <string name="social_media_import_hint_no_recipe_found">Die KI konnte in diesem Prompt kein Rezept finden. Ergänze das Rezept und versuche es erneut.</string>
-    <string name="error_request">Fehlerhafte Anfrage</string>
-    <string name="error_request_description">Der Server konnte nicht erreicht werden / Die Anfrage konnte vom Server nicht verarbeitet werden.</string>
     <string name="message_tandoor_unreachable">Tandoor ist gerade nicht erreichbar.</string>
     <string name="message_tandoor_timeout">Tandoor hat nicht rechtzeitig geantwortet.</string>
     <string name="error_dialog_while_syncing">Beim Synchronisieren im Hintergrund</string>
@@ -242,7 +220,6 @@
     <string name="error_dialog_send_report">Bericht senden</string>
     <string name="error_unallocated_ingredients">Unsortierte Zutaten</string>
     <string name="error_unallocated_ingredients_description">Es gibt noch Zutaten, die einem Schritt zugeordnet werden müssen, bevor du die Änderungen speichern kannst.</string>
-    <string name="error_video_playback_not_supported">Das Abspielen von Videos wird auf dieser Platform nicht unterstützt.</string>
     <string name="expand_more">Vergrößern</string>
     <string name="form_error_description_max_512">Die Beschreibung darf maximal 512 Zeichen umfassen.</string>
     <string name="form_error_field_empty">Dieses Feld muss ausgefüllt werden.</string>
@@ -411,7 +388,6 @@
     <string name="settings_section_server_advanced_long_timeout_description">Für zeitintensive Vorgänge wie KI-Importe (%1$d Sekunden)</string>
     <string name="settings_section_server_advanced_reset_label">Auf Standard zurücksetzen</string>
     <string name="settings_section_server_advanced_reset_description">Alle Netzwerkeinstellungen auf die Standardwerte zurücksetzen</string>
-    <string name="settings_section_server_advanced_timeout_selection_title">Timeout auswählen</string>
     <string name="share_incentive">Hey! Schau dir dieses Rezept in Tandoor an:</string>
     <string name="share_title">Teile dieses Rezept von Tandoor</string>
     <string name="share_wrapper_dialog_message">Wenn %1$s vor der geteilten URL steht, können andere kitshn-Nutzer den Link direkt in der App öffnen.</string>
@@ -420,8 +396,6 @@
     <string name="shopping_list_items_done">Erledigt</string>
     <string name="shopping_list_items_later">Später</string>
     <string name="shopping_list_delayed_until">bis %1$s</string>
-    <string name="shortcuts_new_instance_label_long">Neue Instanz öffnen</string>
-    <string name="shortcuts_new_instance_label_short">Neue Instanz</string>
     <string name="tandoor_compatibility_full_compatibility_description">…Die App ist vollständig mit deinem Tandoor-Server kompatibel!</string>
     <string name="tandoor_compatibility_full_compatibility_label">Kompatibel</string>
     <string name="tandoor_compatibility_incompatible_description">Dein Tandoor-Server ist nicht mit dieser App kompatibel. Bitte aktualisiere deinen Server auf eine der folgenen Versionen.</string>
@@ -434,7 +408,6 @@
     <string name="tandoor_compatibility_unknown_label">Kompatibilität unbekannt</string>
     <string name="search_categories">Kategorien durchsuchen</string>
     <string name="common_account">Benutzer</string>
-    <string name="common_not_supported">Nicht unterstützt</string>
     <string name="settings_section_behavior_promote_tomorrows_meal_plan_description">Einträge von morgen anstelle der Einträge von heute anzeigen</string>
     <string name="settings_section_behavior_enable_meal_plan_promotion_description">Entweder die Einträge von heute oder von morgen anzeigen</string>
     <string name="home_meal_plan_promotion_tomorrow_title">Menü für morgen</string>
@@ -496,14 +469,11 @@
     <string name="settings_section_appearance_hide_activity_description">Versteckt den Aktivität-Bereich in der Rezept-Detail-Ansicht</string>
     <string name="shopping_list_dialog_clear_title">Einkaufsliste leeren</string>
     <string name="recipe_creation_type_import_url_description">Gebe eine URL ein und importiere ein Rezept aus dem Netz.</string>
-    <string name="common_image">Bild</string>
     <string name="action_take_photo">Foto aufnehmen</string>
-    <string name="permissions_camera_alert">Bitte erlaube kitshn den Zugriff auf deine Kamera um diese Funktion zu nutzen.</string>
     <string name="recipe_creation_type_import_social_media_label">Importieren aus Social Media</string>
     <string name="recipe_creation_type_import_social_media_description">Rezepte von Instagram, TikTok, YouTube und mehr mithilfe von KI hinzufügen.</string>
     <string name="recipe_creation_type_import_social_media_disclaimer">Unterstützt Instagram, TikTok, YouTube, Facebook, Threads und Pinterest. Andere Plattformen funktionieren eventuell auch.</string>
     <string name="recipe_creation_type_import_url_label">Importieren einer Webseite</string>
-    <string name="action_switch_camera">Kamera wechseln</string>
     <string name="action_create_step">Neuer Schritt</string>
     <string name="action_edit_step">Schritt bearbeiten</string>
     <string name="action_add_ingredient">Zutat hinzufügen</string>

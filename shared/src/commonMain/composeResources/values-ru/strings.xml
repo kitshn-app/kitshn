@@ -1,12 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="acra_dialog_button_positive">Отправить</string>
-    <string name="acra_dialog_button_neutral">Посмотреть отчет</string>
-    <string name="acra_comment_helper">Если хотите, можете прокомментировать, как возникла эта ошибка.</string>
-    <string name="acra_dialog_message">В приложении произошла непредвиденная ошибка. Пожалуйста, отправьте отчет об ошибке, чтобы помочь устранить проблему.\n\nПеред отправкой вы можете просмотреть весь отчёт.</string>
-    <string name="acra_dialog_button_negative">Не отправлять</string>
-    <string name="acra_dialog_title">Упс!</string>
-    <string name="acra_email_address_helper">Если хотите, вы можете ввести свой адрес электронной почты, чтобы получать обновления о вашем отчете.</string>
     <string name="action_abort">Прервать</string>
     <string name="action_add">Добавить</string>
     <string name="action_add_to_meal_plan">Добавить в план питания</string>
@@ -81,16 +74,11 @@
     <string name="action_add_ingredient">Добавить ингредиент</string>
     <string name="action_create_step">Новый шаг</string>
     <string name="action_clear">Очистить</string>
-    <string name="action_cook">Готовить</string>
     <string name="action_edit_step">Шаг редактирования</string>
     <string name="action_expand_less">Расширить меньше</string>
     <string name="action_plus">Вверху</string>
-    <string name="shortcuts_new_instance_label_long">Создать новый экземпляр</string>
     <string name="common_error_report">Отчет об ошибке</string>
-    <string name="common_import_recipe">Импортировать рецепт</string>
-    <string name="shortcuts_new_instance_label_short">Новый экземпляр</string>
     <string name="common_comment">Как</string>
-    <string name="common_email_address">Почтовый адрес</string>
     <string name="action_reorder">Повторный заказ</string>
     <string name="action_sign_out_description">Забудьте об удостоверениях</string>
     <string name="action_start_cooking">Запуск режима приготовления</string>
@@ -99,7 +87,6 @@
     <string name="action_take_photo">Сделать фото</string>
     <string name="action_start_shopping_mode">Начать режим покупок</string>
     <string name="action_switch_space">Сменить пространство</string>
-    <string name="action_switch_camera">Переключить камеру</string>
     <string name="common_amount">Количество</string>
     <string name="bugsnag_dialog_button_negative">Нет, не разрешать</string>
     <string name="bugsnag_dialog_button_positive">Да, разрешить</string>
@@ -137,13 +124,11 @@
     <string name="home_meal_plan_promotion_tomorrow_title">Завтрашнее меню</string>
     <string name="settings_section_behavior_enable_meal_plan_promotion_label">Включить продвижение плана питания на домашней странице</string>
     <string name="shopping_list_empty">В настоящее время в списке покупок нет товаров.</string>
-    <string name="common_image">Изображение</string>
     <string name="common_recipe_url">URL рецепта</string>
     <string name="common_supermarket">Супермаркет</string>
     <string name="error">Ошибка</string>
     <string name="error_instance_inaccessible">Сервер, к которому вы пытаетесь подключиться, не настроен внутри этого приложения.</string>
     <string name="error_unallocated_ingredients">Нераспределенные ингредиенты</string>
-    <string name="error_video_playback_not_supported">Воспроизведение видео не поддерживается на этой платформе.</string>
     <string name="ios_support_manage_subscription_description">Управление подпиской спонсора</string>
     <string name="home_section_burger">🍔</string>
     <string name="recipe_sorting_relevance">Релевантность</string>
@@ -155,8 +140,6 @@
     <string name="common_properties">Свойства</string>
     <string name="onboarding_introduction">Добро пожаловать в kitshn (для Tandoor). Пожалуйста, войдите в свой сервер Tandoor, чтобы продолжить.</string>
     <string name="recipe_sorting_cooking_frequency">Частота приготовления</string>
-    <string name="error_request">Неправильный запрос</string>
-    <string name="common_unknown_recipe">Неизвестный рецепт</string>
     <string name="common_unsaved_changes">Несохраненные изменения</string>
     <string name="common_username">Имя пользователя</string>
     <string name="common_value">Значение</string>
@@ -169,7 +152,6 @@
     <string name="meal_plan_form_add_to_shopping_list_description">Автоматически добавить требуемые ингредиенты в список покупок.</string>
     <string name="navigation_list">Все рецепты</string>
     <string name="onboarding_sign_in_error_instance_not_reachable_sso_hint">Вы можете попробовать » Войти с помощью веб-обозревателя «, если вы используете единую авторизацию (SSO).</string>
-    <string name="permissions_camera_alert">Пожалуйста, разрешите kitshn доступ к вашей камере, чтобы использовать эту функцию.</string>
     <string name="recipe_import_divide_steps_description">Разделение шагов переносами строк</string>
     <string name="recipe_creation_type_import_url_label">Импорт с веб-сайта</string>
     <string name="recipe_creation_type_import_url_description">Введите URL-адрес и импортируйте рецепт из Интернета</string>
@@ -229,9 +211,7 @@
     <string name="common_keywords">Ключевые слова</string>
     <string name="common_loading">Загрузка</string>
     <string name="common_meal_type">Тип еды</string>
-    <string name="common_menu">Меню</string>
     <string name="common_minute_min">мин</string>
-    <string name="common_minutes">минут</string>
     <string name="common_password">Пароль</string>
     <string name="common_per_serving">на порцию</string>
     <string name="common_recipe">Рецепт</string>
@@ -261,7 +241,6 @@
     <string name="search_food_including_all_label">Все ингредиенты включены</string>
     <string name="settings_section_behavior_promote_tomorrows_meal_plan_label">Продвигать план питания на завтра</string>
     <string name="share_incentive">Привет! Посмотрите этот рецепт, который я нашел на Tandoor:</string>
-    <string name="common_not_supported">Не поддерживается</string>
     <string name="common_note">Примечение</string>
     <string name="common_okay">Ладно</string>
     <string name="common_option_requires_restart">Эта настройка требует перезапуска для применения</string>
@@ -294,7 +273,6 @@
     <string name="common_food">Еда</string>
     <string name="common_ingredients">Ингредиенты</string>
     <string name="common_learn_more">Узнать больше</string>
-    <string name="common_loading_short">Загрузка…</string>
     <string name="common_manage_space">Управление пространством</string>
     <string name="common_none">Нету</string>
     <string name="common_not_reachable">Недоступно</string>
@@ -312,7 +290,6 @@
     <string name="common_unknown_meal_type">Неизвестный тип блюда</string>
     <string name="common_yesterday">Вчера</string>
     <string name="error_outdated_v1_instance">Эта версия kitshn не поддерживает Tandoor v1. Пожалуйста, обновите до Tandoor v2 или установите более старую версию kitshn.</string>
-    <string name="error_request_description">Сервер не может быть достигнут / Запрос не может быть обработан сервером.</string>
     <string name="form_error_source_max_1024">Источник может содержать не более 1024 символов.</string>
     <string name="home_search_tandoor">Поиск Tandoor</string>
     <string name="greeting_noon">Привет 🤠</string>
@@ -356,7 +333,6 @@
     <string name="common_shopping">Покупки</string>
     <string name="common_sorting">Сортировка</string>
     <string name="common_review">Обзор</string>
-    <string name="common_search">Искать</string>
     <string name="common_select">Выбрать</string>
     <string name="common_selected">Выбрано</string>
     <string name="common_source">Источник</string>
@@ -467,5 +443,4 @@
     <string name="settings_section_server_advanced_long_timeout_description">Используется для длительных операций, например импорта с помощью ИИ (%1$d секунд)</string>
     <string name="settings_section_server_advanced_reset_label">Восстановить настройки по умолчанию</string>
     <string name="settings_section_server_advanced_reset_description">Вернуть все сетевые настройки к значениям по умолчанию</string>
-    <string name="settings_section_server_advanced_timeout_selection_title">Выбрать тайм-аут</string>
 </resources>

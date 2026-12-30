@@ -33,11 +33,8 @@
     <string name="common_done">முடிந்தது</string>
     <string name="common_instance_url">நிகழ்வு முகவரி</string>
     <string name="common_keywords">முக்கிய வார்த்தைகள்</string>
-    <string name="common_loading_short">ஏற்றுகிறது…</string>
     <string name="common_meal_type">உணவு வகை</string>
-    <string name="common_menu">பட்டியல்</string>
     <string name="common_minute_min">மணித்துளி</string>
-    <string name="common_minutes">நிமிடங்கள்</string>
     <string name="common_name">பெயர்</string>
     <string name="common_new">புதிய</string>
     <string name="common_not_reachable">அடைய முடியாது</string>
@@ -47,10 +44,6 @@
     <string name="common_or_upper">அல்லது</string>
     <string name="common_password">கடவுச்சொல்</string>
     <string name="common_per_serving">ஒரு சேவைக்கு</string>
-    <plurals name="common_plural_minute">
-        <item quantity="one">ஒரு மணித்துளி</item>
-        <item quantity="other">%1$d நிமிடங்கள்</item>
-    </plurals>
     <plurals name="common_plural_portion">
         <item quantity="one">ஒரு பணி</item>
         <item quantity="other">%1$d பரிமாணங்கள்</item>
@@ -60,7 +53,6 @@
     <string name="common_prepairing">தயாரிப்பு</string>
     <string name="common_properties">பண்புகள்</string>
     <string name="common_review">சீராய்வு</string>
-    <string name="common_search">தேடல்</string>
     <string name="common_select">தேர்ந்தெடு</string>
     <string name="common_shared_recipe">பகிரப்பட்ட செய்முறை</string>
     <string name="common_random">சீரற்ற</string>
@@ -83,7 +75,6 @@
     <string name="common_total">மொத்தம்</string>
     <string name="common_unknown">தெரியவில்லை</string>
     <string name="common_unknown_meal_type">தெரியாத உணவு வகை</string>
-    <string name="common_unknown_recipe">தெரியாத செய்முறை</string>
     <string name="common_unsaved_changes">சேமிக்கப்படாத மாற்றங்கள்</string>
     <string name="internal_favorites_recipe_book_name">kitshn-இலிருந்து பிடித்தவை</string>
     <string name="home_section_vegan">சைவ சிந்தனைகள்</string>
@@ -122,7 +113,6 @@
     <string name="common_loading">ஏற்றுகிறது</string>
     <string name="common_selected">தேர்ந்தெடுக்கப்பட்டது</string>
     <string name="error_unallocated_ingredients_description">மாற்றங்களைச் சேமிப்பதற்கு முன்பு ஒரு படிக்கு ஒதுக்கப்பட வேண்டிய பொருட்கள் இன்னும் உள்ளன.</string>
-    <string name="error_video_playback_not_supported">இந்த மேடையில் வீடியோ பிளேபேக் ஆதரிக்கப்படவில்லை.</string>
     <string name="expand_more">மேலும் விரிவாக்குங்கள்</string>
     <string name="form_error_description_max_512">விளக்கத்தில் அதிகபட்சம் 512 எழுத்துக்கள் இருக்கலாம்.</string>
     <string name="form_error_field_empty">இந்த புலம் நிரப்பப்பட வேண்டும்.</string>
@@ -198,8 +188,6 @@
     <string name="error_couldnt_connect_to_tandoor">உங்கள் Tandoor சேவையகத்துடன் எந்த தொடர்பும் நிறுவ முடியாது.</string>
     <string name="error_instance_inaccessible">நீங்கள் இணைக்க முயற்சிக்கும் நிகழ்வு இந்த பயன்பாட்டின் உள்ளே கட்டமைக்கப்படவில்லை.</string>
     <string name="error_recipe_could_not_be_loaded">செய்முறையை ஏற்ற முடியவில்லை.</string>
-    <string name="error_request">தவறான கோரிக்கை</string>
-    <string name="error_request_description">சேவையகத்தை அடைய முடியவில்லை / கோரிக்கையை சேவையகத்தால் செயலாக்க முடியவில்லை.</string>
     <string name="error_unallocated_ingredients">ஒதுக்கப்படாத பொருட்கள்</string>
     <string name="form_error_source_max_1024">மூலத்தில் அதிகபட்சம் 1024 எழுத்துக்கள் இருக்கலாம்.</string>
     <string name="form_error_title_max_64">தலைப்பில் அதிகபட்சம் 64 எழுத்துக்கள் இருக்கலாம்.</string>
@@ -289,28 +277,15 @@
     <string name="app_name">kitshn</string>
     <string name="common_comment">கருத்து</string>
     <string name="common_error_report">பிழை அறிக்கை</string>
-    <string name="common_import_recipe">இறக்குமதி செய்முறை</string>
-    <string name="acra_comment_helper">நீங்கள் விரும்பினால், இந்த பிழை எவ்வாறு நிகழ்ந்தது என்பது குறித்து நீங்கள் கருத்து தெரிவிக்கலாம்.</string>
-    <string name="acra_dialog_button_negative">அனுப்ப வேண்டாம்</string>
-    <string name="acra_dialog_button_neutral">அறிக்கையைக் காண்க</string>
-    <string name="acra_dialog_button_positive">அனுப்பு</string>
-    <string name="acra_dialog_message">பயன்பாடு எதிர்பாராத பிழையை சந்தித்துள்ளது. சிக்கலை சரிசெய்ய உதவும் பிழை அறிக்கையை அனுப்பவும்.\n\n அனுப்புவதற்கு முன் முழு அறிக்கையையும் நீங்கள் காணலாம்.</string>
-    <string name="acra_dialog_title">அச்சச்சோ!</string>
-    <string name="acra_email_address_helper">நீங்கள் விரும்பினால், உங்கள் அறிக்கையில் புதுப்பிப்புகளைப் பெற உங்கள் அஞ்சல் முகவரியை உள்ளிடலாம்.</string>
     <string name="action_back">பின்</string>
     <string name="action_download">பதிவிறக்கம்</string>
-    <string name="common_email_address">அஞ்சல் முகவரி</string>
-    <string name="shortcuts_new_instance_label_long">புதிய நிகழ்வை உருவாக்கவும்</string>
-    <string name="shortcuts_new_instance_label_short">புதிய நிகழ்வு</string>
     <string name="onboarding_sign_in_error_instance_not_reachable_sso_hint">நீங்கள் ஒருகைஉள் ஐப் பயன்படுத்தினால், வலை உலாவியைப் பயன்படுத்தி உள்நுழைய முயற்சி செய்யலாம்.</string>
     <string name="action_add_ingredient">மூலப்பொருள் சேர்க்கவும்</string>
     <string name="action_clear">தெளிவான</string>
-    <string name="action_cook">சமையல்காரர்</string>
     <string name="action_create_step">புதிய படி</string>
     <string name="action_edit_step">படி திருத்து</string>
     <string name="action_start_shopping_mode">சாப்பிங் பயன்முறையைத் தொடங்கவும்</string>
     <string name="action_support">உதவி</string>
-    <string name="action_switch_camera">சுவிட்ச் கேமரா</string>
     <string name="action_switch_space">இடத்தை மாற்றவும்</string>
     <string name="action_take_photo">புகைப்படம் எடுக்கவும்</string>
     <string name="beta_dialog_title">kitshn பீட்டா</string>
@@ -328,11 +303,9 @@
     <string name="common_food">உணவு</string>
     <string name="common_group_by">குழு</string>
     <string name="common_hour_short">ம</string>
-    <string name="common_image">படம்</string>
     <string name="common_learn_more">மேலும் அறிக</string>
     <string name="common_manage_space">இடத்தை நிர்வகிக்கவும்</string>
     <string name="common_none">எதுவுமில்லை</string>
-    <string name="common_not_supported">ஆதரிக்கப்படவில்லை</string>
     <string name="common_select_users_for_sharing">பகிர்வுக்கு பயனர்களைத் தேர்ந்தெடுக்கவும்</string>
     <string name="common_select_users_for_sharing_empty">இதைப் பகிர விரும்பும் பயனர்களைத் தேர்ந்தெடுக்கவும்.</string>
     <string name="common_shopping_mode">சாப்பிங் பயன்முறை</string>
@@ -352,7 +325,6 @@
     <string name="meal_plan_form_review_add_to_shopping_list_description">சாப்பிங் பட்டியலில் உண்மையில் எந்தெந்த பொருட்கள் சேர்க்கப்பட வேண்டும் என்பதை சரிபார்க்கவும்.</string>
     <string name="meal_plan_form_review_add_to_shopping_list_label">சாப்பிங்கில் சேர்ப்பதற்கு முன் பொருட்களை மதிப்பாய்வு செய்யவும்</string>
     <string name="onboarding_sign_in_ios_social_login_unsupported">இந்த பயன்பாடு சமூக உள்நுழைவை ஆதரிக்காது. தயவுசெய்து ஒரு API- கிள்ளாக்கு உருவாக்கவும் அல்லது பயனர்பெயர்/கடவுச்சொல் அங்கீகாரத்தைப் பயன்படுத்தவும்.</string>
-    <string name="permissions_camera_alert">இந்த அம்சத்தைப் பயன்படுத்த உங்கள் கேமராவை அணுக kitshn-ஐ அனுமதிக்கவும்.</string>
     <string name="recipe_creation_type_import_url_label">வலைத்தளத்திலிருந்து இறக்குமதி</string>
     <string name="recipe_creation_type_import_url_description">ஒரு முகவரி ஐ உள்ளிட்டு வலையிலிருந்து ஒரு செய்முறையை இறக்குமதி செய்யுங்கள்</string>
     <string name="recipe_step_timer_error_no_app">இந்த செயலுக்கு நீங்கள் ஆதரிக்கப்பட்ட நேரங்குறிகருவி பயன்பாட்டை நிறுவ வேண்டும்!</string>

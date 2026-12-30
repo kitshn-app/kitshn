@@ -1,12 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="acra_comment_helper">Om du vill kan du kommentera hur denna error uppkom.</string>
-    <string name="acra_dialog_button_negative">Skicka inte</string>
-    <string name="acra_dialog_button_neutral">Visa rapport</string>
-    <string name="acra_dialog_button_positive">Skicka</string>
-    <string name="acra_dialog_message">Appen har upplevt ett oväntat fel. Skicka en felrapport för att lösa problemet.\n\nDu kan se hela rapporten innan du skickar.</string>
-    <string name="acra_dialog_title">Hoppsan!</string>
-    <string name="acra_email_address_helper">Om du vill kan du ange din e-postadress för att få uppdateringar om din rapport.</string>
     <string name="action_abort">Avbryt</string>
     <string name="action_back">Tillbaka</string>
     <string name="action_add">Lägg till</string>
@@ -16,15 +9,11 @@
     <string name="action_add_to_favorites">Lägg till i favoriter</string>
     <string name="common_comment">Kommentar</string>
     <string name="action_add_to_meal_plan">Lägg till i måltidsplanen</string>
-    <string name="common_email_address">E-post adress</string>
     <string name="action_add_to_recipe_books">Lägg till i receptböcker</string>
     <string name="common_error_report">Fel rapport</string>
     <string name="action_add_to_shopping">Lägg till i inköpslistan</string>
-    <string name="common_import_recipe">Importera recept</string>
     <string name="action_allocate_ingredients">Tilldela ingredienser</string>
-    <string name="shortcuts_new_instance_label_long">Skapa ny instans</string>
     <string name="action_apply">Tillämpa</string>
-    <string name="shortcuts_new_instance_label_short">Ny instans</string>
     <string name="action_choose_existing_photo">Välj ett existerande foto</string>
     <string name="action_clear">Rensa</string>
     <string name="action_click_to_upload_image">Tryck för att ladda upp en bild.</string>
@@ -32,7 +21,6 @@
     <string name="action_combine">Kombinera</string>
     <string name="action_confirm">Godkänn</string>
     <string name="action_continue">Fortsätt</string>
-    <string name="action_cook">Tillaga</string>
     <string name="action_create">Skapa</string>
     <string name="action_create_entry">Nytt inlägg</string>
     <string name="action_create_recipe">Nytt recept</string>
@@ -75,7 +63,6 @@
     <string name="action_start_cooking">Starta tillagningsläget</string>
     <string name="action_start_shopping_mode">Starta inköpsläget</string>
     <string name="action_support">Support</string>
-    <string name="action_switch_camera">Växla kamera</string>
     <string name="action_switch_space">Växla Utrymme</string>
     <string name="action_take_photo">Ta foto</string>
     <string name="action_take_new_photo">Ta nytt foto</string>
@@ -116,24 +103,19 @@
     <string name="common_food">Mat</string>
     <string name="common_group_by">Grupperad av</string>
     <string name="common_hour_short">h</string>
-    <string name="common_image">Bild</string>
     <string name="common_info">Information</string>
     <string name="common_ingredients">Ingredienser</string>
     <string name="common_instance_url">Instans URL</string>
     <string name="common_keywords">Nyckelord</string>
     <string name="common_learn_more">Lär mer</string>
     <string name="common_loading">Laddar</string>
-    <string name="common_loading_short">Laddar …</string>
     <string name="common_manage_space">Hantera Utrymme</string>
     <string name="common_meal_type">Typ av måltid</string>
-    <string name="common_menu">Meny</string>
     <string name="common_minute_min">min</string>
-    <string name="common_minutes">minuter</string>
     <string name="common_name">Namn</string>
     <string name="common_new">Ny</string>
     <string name="common_none">Ingen</string>
     <string name="common_not_reachable">Ej nåbar</string>
-    <string name="common_not_supported">Stöds inte</string>
     <string name="common_note">Anteckning</string>
     <string name="common_okay">Okej</string>
     <string name="common_option_requires_restart">Det här alternativet kräver en omstart för att gälla</string>
@@ -149,7 +131,6 @@
     <string name="common_recipe">Recept</string>
     <string name="common_recipe_url">Recept URL</string>
     <string name="common_review">Recension</string>
-    <string name="common_search">Sök</string>
     <string name="common_select">Välj</string>
     <string name="common_selected">Vald</string>
     <string name="common_select_users_for_sharing">Välj användare för delning</string>
@@ -186,7 +167,6 @@
     <string name="shopping_list_empty">Det finns för närvarande inga varor på inköpslistan.</string>
     <string name="shopping_list_items_done">Klar</string>
     <string name="common_unknown_meal_type">Okänd måltidstyp</string>
-    <string name="common_unknown_recipe">Okänt recept</string>
     <string name="common_unsaved_changes">Osparade ändringar</string>
     <string name="common_unsaved_changes_description">Om du fortsätter kommer dina ändringar att gå förlorade. Vill du ignorera dina ändringar?</string>
     <string name="common_username">Användarnamn</string>
@@ -201,11 +181,8 @@
     <string name="error_outdated_v1_instance_title">Instans som inte stöds</string>
     <string name="error_outdated_v1_instance">Den här versionen av kitshn stöder inte Tandoor v1. Uppdatera antingen till Tandoor v2 eller installera en äldre version av kitshn.</string>
     <string name="error_recipe_could_not_be_loaded">Receptet kunde inte laddas.</string>
-    <string name="error_request">Felaktig begäran</string>
-    <string name="error_request_description">Servern kunde inte nås / Förfrågan kunde inte behandlas av servern.</string>
     <string name="error_unallocated_ingredients">Ej tilldelade ingredienser</string>
     <string name="error_unallocated_ingredients_description">Det finns fortfarande ingredienser som måste tilldelas ett steg innan du kan spara ändringarna.</string>
-    <string name="error_video_playback_not_supported">Videouppspelning stöds inte på den här plattformen.</string>
     <string name="expand_more">Expandera mer</string>
     <string name="form_error_description_max_512">Beskrivningen får innehålla maximalt 512 tecken.</string>
     <string name="form_error_field_empty">Detta fält måste fyllas i.</string>
@@ -278,7 +255,6 @@
     <string name="onboarding_sign_in_title">Logga in på Tandoor</string>
     <string name="onboarding_sign_in_using_web_browser">Logga in med webbläsare</string>
     <string name="onboarding_welcome">Ha kul att laga mat med kitshn. För buggar, feedback och funktionsidéer, kolla sidan » Om « i inställningarna för kontaktalternativ.</string>
-    <string name="permissions_camera_alert">Tillåt kitshn att komma åt din kamera för att använda den här funktionen.</string>
     <string name="recipe_book_empty">Inga recept har lagts till i denna kokbok ännu.</string>
     <string name="recipe_book_favorites_description">Samling av dina favoritrecept</string>
     <string name="recipe_books_empty">Inga kokböcker har skapats ännu – skapa din första kokbok!</string>
