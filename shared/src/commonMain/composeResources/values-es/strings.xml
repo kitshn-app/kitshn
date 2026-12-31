@@ -370,4 +370,10 @@
     <string name="settings_section_appearance_hide_activity_label">Ocultar la sección de actividad</string>
     <string name="settings_section_appearance_hide_activity_description">Oculta la sección de actividades en la vista de detalles de la receta</string>
     <string name="common_activity">Actividad</string>
+    <string name="action_shop_later">Comprar después</string>
+    <string name="action_shop_now">Comprar ahora</string>
+    <string name="common_tomorrow_inline">mañana</string>
+    <string name="common_default">Por defecto</string>
+    <string name="error_recipe_name_required">Por favor, introduce un nombre de receta antes de importar.</string>
+    <string name="error_social_media_post_unavailable">No se pudo leer la publicación. Puede no estar disponible, ser privada o requerir que inicies sesión.</string>
 </resources>
