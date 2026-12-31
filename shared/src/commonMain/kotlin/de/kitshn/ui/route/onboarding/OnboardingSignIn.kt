@@ -89,6 +89,7 @@ import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.input.ImeAction
 import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.unit.dp
+import androidx.lifecycle.compose.LifecycleResumeEffect
 import co.touchlab.kermit.Logger
 import com.eygraber.uri.Uri
 import de.kitshn.Platforms
@@ -240,6 +241,13 @@ fun RouteOnboardingSignIn(
             instanceUrlRequiresClientCert = client.needsClientCertificate && !isMtlsConfigured
             showMtlsRequiredDialog = instanceUrlRequiresClientCert
         }
+    }
+
+    // iOS blocks the first request to a local server while it asks for local network access,
+    // so check again once the app is active after the permission alert
+    LifecycleResumeEffect(Unit) {
+        if (instanceUrlState == ErrorLoadingSuccessState.ERROR) instanceUrlRetryToken++
+        onPauseOrDispose { }
     }
 
     var usernameValue by rememberSaveable { mutableStateOf("") }
