@@ -376,4 +376,5 @@
     <string name="common_default">Por defecto</string>
     <string name="error_recipe_name_required">Por favor, introduce un nombre de receta antes de importar.</string>
     <string name="error_social_media_post_unavailable">No se pudo leer la publicación. Puede no estar disponible, ser privada o requerir que inicies sesión.</string>
+    <string name="error_social_media_invalid_url">Ingresa un enlace a una publicación.</string>
 </resources>
