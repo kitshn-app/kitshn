@@ -438,7 +438,7 @@
     <string name="settings_section_behavior_keep_screen_on_in_recipe_details_description">Prevent the screen from sleeping while viewing recipe details, just like in Cooking Mode</string>
     <string name="settings_section_behavior_keep_screen_on_in_recipe_details_label">Keep screen on in recipe overview</string>
     <string name="settings_section_behavior_shopping_item_double_click_check_label">Double-click to check shopping items</string>
-    <string name="settings_section_behavior_shopping_item_double_click_check_description">Quickly mark shopping items as completed by double-clicking</string>
+    <string name="settings_section_behavior_shopping_item_double_click_check_description">Mark items as completed by double-clicking them in the shopping list. In shopping mode, a single tap always marks items as completed</string>
     <string name="settings_section_behavior_label">Behavior</string>
     <string name="settings_section_behavior_promote_tomorrows_meal_plan_description">Show the entries of tomorrow instead of today's entries</string>
     <string name="settings_section_behavior_promote_tomorrows_meal_plan_label">Promote tomorrow's meal plan instead</string>

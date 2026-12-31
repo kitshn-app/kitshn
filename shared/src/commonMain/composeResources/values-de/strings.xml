@@ -367,7 +367,7 @@
     <string name="settings_section_behavior_keep_screen_on_in_recipe_details_description">Verhindert, dass der Bildschirm beim Ansehen von Rezeptdetails in den Ruhezustand wechselt – genau wie im Kochmodus</string>
     <string name="settings_section_behavior_keep_screen_on_in_recipe_details_label">Bildschirm in Rezeptübersicht eingeschaltet lassen</string>
     <string name="settings_section_behavior_shopping_item_double_click_check_label">Einkäufe per Doppelklick abhaken</string>
-    <string name="settings_section_behavior_shopping_item_double_click_check_description">Einkaufslisteneinträge durch schnelles Doppelklicken als erledigt markieren</string>
+    <string name="settings_section_behavior_shopping_item_double_click_check_description">Einträge in der Einkaufsliste durch Doppelklicken als erledigt markieren. Im Einkaufsmodus genügt immer ein einfaches Tippen</string>
     <string name="settings_section_behavior_label">Verhalten</string>
     <string name="settings_section_behavior_properties_show_fractional_values_description">Eventuell einfacher zu lesen, allerdings weniger akkurat</string>
     <string name="settings_section_behavior_properties_show_fractional_values_label">Werte für Eigenschaften als Brüche anzeigen</string>
