@@ -24,7 +24,8 @@ class RecipeImportCommonStateDataTest {
     fun firstWebImageIsPreselected() {
         val data = data(response(imageUrl = "https://img.example/main.jpg", images = listOf("https://img.example/2.jpg")))
 
-        assertEquals(listOf("https://img.example/main.jpg", "https://img.example/2.jpg"), data.availableImageUrls)
+        // toList(): SnapshotStateList has no content-based equals, and Kotlin/Native compares actual == expected
+        assertEquals(listOf("https://img.example/main.jpg", "https://img.example/2.jpg"), data.availableImageUrls.toList())
         assertEquals(RecipeImportImageChoice.Url("https://img.example/main.jpg"), data.selectedImage)
     }
 
