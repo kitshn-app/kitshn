@@ -15,6 +15,7 @@ import de.kitshn.api.tandoor.TandoorApiException
 import de.kitshn.crash.reportHandledException
 import de.kitshn.repo.FavoritesRepo
 import de.kitshn.repo.FoodRepo
+import de.kitshn.repo.KeywordRepo
 import de.kitshn.repo.ShoppingListRepo
 import de.kitshn.repo.ShoppingRepo
 import de.kitshn.repo.SupermarketCategoryRepo
@@ -62,6 +63,7 @@ class KitshnViewModel(
     val unitRepo: UnitRepo,
     val supermarketCategoryRepo: SupermarketCategoryRepo,
     val foodRepo: FoodRepo,
+    val keywordRepo: KeywordRepo,
     val shoppingRepo: ShoppingRepo,
     val shoppingListRepo: ShoppingListRepo,
     val supermarketRepo: SupermarketRepo,

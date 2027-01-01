@@ -11,6 +11,7 @@ import androidx.sqlite.driver.bundled.BundledSQLiteDriver
 import androidx.sqlite.execSQL
 import de.kitshn.db.Converters
 import de.kitshn.db.dao.FoodDao
+import de.kitshn.db.dao.KeywordIdDao
 import de.kitshn.db.dao.RepoMetaDao
 import de.kitshn.db.dao.ShoppingDao
 import de.kitshn.db.dao.ShoppingListDao
@@ -19,6 +20,7 @@ import de.kitshn.db.dao.SupermarketDao
 import de.kitshn.db.dao.UnitDao
 import de.kitshn.db.entity.FoodEntity
 import de.kitshn.db.entity.FoodPendingDeleteEntity
+import de.kitshn.db.entity.KeywordIdEntity
 import de.kitshn.db.entity.RepoMetaEntity
 import de.kitshn.db.entity.ShoppingItemEntity
 import de.kitshn.db.entity.ShoppingListEntity
@@ -47,12 +49,15 @@ import kotlinx.coroutines.IO
         SupermarketEntity::class,
         SupermarketCategoryToSupermarketEntity::class,
         RepoMetaEntity::class,
+        KeywordIdEntity::class,
     ],
-    version = 2,
+    version = 3,
     exportSchema = true,
     autoMigrations = [
         // ShoppingItemEntity.delay_until
         AutoMigration(from = 1, to = 2),
+        // KeywordIdEntity
+        AutoMigration(from = 2, to = 3),
     ]
 )
 @TypeConverters(Converters::class)
@@ -65,6 +70,7 @@ abstract class AppDatabase: RoomDatabase() {
     abstract fun shoppingListDao(): ShoppingListDao
     abstract fun supermarketDao(): SupermarketDao
     abstract fun repoMetaDao(): RepoMetaDao
+    abstract fun keywordIdDao(): KeywordIdDao
 
     // Fallback for platforms where Room does not generate clearAllTables. Prefer wipeAllData
     // Also make sure the order of foreign restrictions is correct.
@@ -81,6 +87,7 @@ abstract class AppDatabase: RoomDatabase() {
         unitDao().deleteAll()
         unitDao().deleteAllPendingDeletes()
         repoMetaDao().deleteAll()
+        keywordIdDao().deleteAll()
     }
 }
 

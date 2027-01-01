@@ -8,12 +8,12 @@ import androidx.compose.runtime.setValue
 import de.kitshn.api.tandoor.TandoorClient
 import de.kitshn.api.tandoor.TandoorApiException
 import de.kitshn.api.tandoor.UserMessageException
-import de.kitshn.cache.KeywordNameIdMapCache
 import de.kitshn.homepage.builder.HomePageSectionEnum
 import de.kitshn.homepage.builder.HomePageSectionEnumCheckData
 import de.kitshn.homepage.model.HomePage
 import de.kitshn.homepage.model.HomePageSection
 import de.kitshn.repo.FoodRepo
+import de.kitshn.repo.KeywordRepo
 import kotlinx.datetime.TimeZone
 import kotlinx.datetime.toLocalDateTime
 import kotlin.coroutines.cancellation.CancellationException
@@ -32,7 +32,7 @@ class HomePageBuilder(
     )
 
     suspend fun build(
-        keywordNameIdMapCache: KeywordNameIdMapCache,
+        keywordRepo: KeywordRepo,
         foodRepo: FoodRepo
     ) {
         val checkData = HomePageSectionEnumCheckData(
@@ -59,7 +59,7 @@ class HomePageBuilder(
             for (sectionEnum in it.value) {
                 val section = try {
                     val s = sectionEnum.toHomePageSection(
-                        keywordNameIdMapCache,
+                        keywordRepo,
                         foodRepo
                     )
 

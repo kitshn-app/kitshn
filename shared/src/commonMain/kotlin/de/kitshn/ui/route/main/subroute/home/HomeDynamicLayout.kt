@@ -23,11 +23,9 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.input.nestedscroll.nestedScroll
 import androidx.compose.ui.unit.dp
-import coil3.compose.LocalPlatformContext
 import de.kitshn.android.homepage.builder.HomePageBuilder
 import de.kitshn.api.tandoor.TandoorRequestState
 import de.kitshn.api.tandoor.TandoorRequestStateState
-import de.kitshn.cache.KeywordNameIdMapCache
 import de.kitshn.homepage.builder.HomePageSectionEnum
 import de.kitshn.homepage.model.HomePage
 import de.kitshn.homepage.model.HomePageSection
@@ -74,7 +72,6 @@ fun HomeDynamicLayout(
     ) -> Unit
 ) {
     val coroutineScope = rememberCoroutineScope()
-    val context = LocalPlatformContext.current
 
     var pageLoadingState by rememberErrorLoadingSuccessState()
     val scrollState = rememberForeverScrollState(key = "RouteMainSubrouteHome/columnScrollState")
@@ -89,18 +86,10 @@ fun HomeDynamicLayout(
         if (p.vm.tandoorClient == null) return@LaunchedEffect
         if (homePage != null) return@LaunchedEffect
 
-        val keywordNameIdMapCache = KeywordNameIdMapCache(context, p.vm.tandoorClient!!)
-
-        TandoorRequestState(reportErrors = false).wrapRequest {
-            withContext(Dispatchers.Default) {
-                if (!keywordNameIdMapCache.isValid()) keywordNameIdMapCache.update(coroutineScope)
-            }
-        }
-
         if (p.vm.isTest) {
             TandoorRequestState(reportErrors = false).wrapRequest {
                 val section = HomePageSectionEnum.NEW.toHomePageSection(
-                    keywordNameIdMapCache = keywordNameIdMapCache,
+                    keywordRepo = p.vm.keywordRepo,
                     foodRepo = p.vm.foodRepo
                 )
 
@@ -122,7 +111,7 @@ fun HomeDynamicLayout(
                 requestState.wrapRequest {
                     homePage = this.homePage
                     withContext(Dispatchers.Default) {
-                        build(keywordNameIdMapCache, p.vm.foodRepo)
+                        build(p.vm.keywordRepo, p.vm.foodRepo)
                     }
 
                     pageLoadingState = ErrorLoadingSuccessState.SUCCESS

@@ -4,6 +4,7 @@ import de.kitshn.KitshnViewModel
 import de.kitshn.KitshnViewModelArgs
 import de.kitshn.settings.SettingsRepo
 import de.kitshn.repo.FoodRepo
+import de.kitshn.repo.KeywordRepo
 import de.kitshn.repo.RecipeImportRepo
 import de.kitshn.repo.TandoorRecipeImportRepo
 import de.kitshn.repo.ShoppingListRepo
@@ -97,6 +98,7 @@ private val repositoryModule = module {
         )
     }
     single<RecipeImportRepo> { TandoorRecipeImportRepo(session = get()) }
+    single { KeywordRepo(db = get(), session = get()) }
 }
 
 private val viewModelModule = module {
@@ -108,6 +110,7 @@ private val viewModelModule = module {
             unitRepo = get(),
             supermarketCategoryRepo = get(),
             foodRepo = get(),
+            keywordRepo = get(),
             shoppingRepo = get(),
             shoppingListRepo = get(),
             supermarketRepo = get(),

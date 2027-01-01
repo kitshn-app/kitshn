@@ -2,9 +2,9 @@ package de.kitshn.homepage.builder
 
 import de.kitshn.api.tandoor.route.TandoorRecipeQueryParameters
 import de.kitshn.api.tandoor.route.TandoorRecipeQueryParametersSortOrder
-import de.kitshn.cache.KeywordNameIdMapCache
 import de.kitshn.homepage.model.HomePageSection
 import de.kitshn.repo.FoodRepo
+import de.kitshn.repo.KeywordRepo
 import kitshn.shared.generated.resources.Res
 import kitshn.shared.generated.resources.home_section_american
 import kitshn.shared.generated.resources.home_section_asian
@@ -311,14 +311,14 @@ enum class HomePageSectionEnum(
     );
 
     suspend fun toHomePageSection(
-        keywordNameIdMapCache: KeywordNameIdMapCache,
+        keywordRepo: KeywordRepo,
         foodRepo: FoodRepo
     ): HomePageSection {
         val queryParametersList = mutableListOf<TandoorRecipeQueryParameters>()
 
         queryParameters.forEach { qp ->
             val keywordList =
-                qp.keywords?.mapNotNull { keywordNameIdMapCache.retrieve(it) } ?: listOf()
+                qp.keywords?.let { keywordRepo.idsByNames(it) } ?: listOf()
             // Tandoor's recipe filter wants server ids; stubs (no remoteId) are silently
             // skipped — they'll show up after the next syncPendingCreates.
             val foodList = qp.foods?.mapNotNull { foodRepo.remoteIdByName(it) } ?: listOf()
