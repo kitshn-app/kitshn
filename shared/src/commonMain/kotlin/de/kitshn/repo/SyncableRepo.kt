@@ -175,9 +175,9 @@ abstract class SyncableRepo(
         onLocalDatabaseError?.invoke(e)
     }
 
-    open suspend fun syncPendingBefore() {}
+    protected open suspend fun syncPendingBefore() {}
 
-    open suspend fun syncPendingAfter() {}
+    protected open suspend fun syncPendingAfter() {}
 
     /**
      * Item-level refresh. Used by [use] or manual calls.

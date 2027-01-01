@@ -250,27 +250,26 @@ class FoodRepo(
                 Logger.w(e, tag = repoTag) { "Failed pending create for localId=${stub.localId}" }
                 continue
             }
-            mutex.withLock {
-                supermarketCategoryRepo.upsertAll(listOfNotNull(server.supermarket_category))
-                unitRepo.upsertAll(listOfNotNull(server.properties_food_unit))
-                val current = dao.findByLocalId(stub.localId) ?: return@withLock
-                dao.update(
-                    server.toEntity(
-                        localId = current.localId,
-                        unitLocalId = server.properties_food_unit?.id?.let {
-                            unitRepo.localIdByRemoteId(
-                                it
-                            )
-                        },
-                        categoryLocalId = server.supermarket_category?.id?.let {
-                            supermarketCategoryRepo.localIdByRemoteId(
-                                it
-                            )
-                        },
-                    )
+            // runs inside sync(), which already holds the (non-reentrant) mutex
+            supermarketCategoryRepo.upsertAll(listOfNotNull(server.supermarket_category))
+            unitRepo.upsertAll(listOfNotNull(server.properties_food_unit))
+            val current = dao.findByLocalId(stub.localId) ?: continue
+            dao.update(
+                server.toEntity(
+                    localId = current.localId,
+                    unitLocalId = server.properties_food_unit?.id?.let {
+                        unitRepo.localIdByRemoteId(
+                            it
+                        )
+                    },
+                    categoryLocalId = server.supermarket_category?.id?.let {
+                        supermarketCategoryRepo.localIdByRemoteId(
+                            it
+                        )
+                    },
                 )
-                markItemSynced(server.id)
-            }
+            )
+            markItemSynced(server.id)
         }
     }
 
