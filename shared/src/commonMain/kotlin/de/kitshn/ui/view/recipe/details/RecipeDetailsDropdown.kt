@@ -55,19 +55,6 @@ fun RecipeDetailsDropdownContent(
 ) {
     DropdownMenuItem(
         leadingIcon = {
-            Icon(Icons.Rounded.Edit, stringResource(Res.string.action_edit))
-        },
-        text = {
-            Text(stringResource(Res.string.action_edit))
-        },
-        onClick = {
-            onDismiss()
-            onEdit()
-        }
-    )
-
-    DropdownMenuItem(
-        leadingIcon = {
             Icon(Icons.Rounded.Book, stringResource(Res.string.action_manage_recipe_books))
         },
         text = {
@@ -89,6 +76,19 @@ fun RecipeDetailsDropdownContent(
         onClick = {
             onDismiss()
             onAllocateIngredients()
+        }
+    )
+
+    DropdownMenuItem(
+        leadingIcon = {
+            Icon(Icons.Rounded.Edit, stringResource(Res.string.action_edit))
+        },
+        text = {
+            Text(stringResource(Res.string.action_edit))
+        },
+        onClick = {
+            onDismiss()
+            onEdit()
         }
     )
 
