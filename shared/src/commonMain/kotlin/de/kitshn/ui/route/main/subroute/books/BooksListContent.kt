@@ -43,7 +43,7 @@ fun RouteMainSubrouteBooksListContent(
     background: Color,
     onSelect: (id: String) -> Unit
 ) {
-    if(pageLoadingState == ErrorLoadingSuccessState.SUCCESS && books.isEmpty()) {
+    if(pageLoadingState == ErrorLoadingSuccessState.SUCCESS && books.isEmpty() && favoritesBook == null) {
         Box(
             Modifier
                 .padding(pv)
