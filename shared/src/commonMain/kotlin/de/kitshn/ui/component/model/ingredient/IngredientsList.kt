@@ -26,6 +26,7 @@ fun IngredientsList(
     itemModifier: (ingredient: TandoorIngredient) -> Modifier = { Modifier },
     itemTrailingContent: @Composable (ingredient: TandoorIngredient) -> Unit = {},
     onItemClick: ((ingredient: TandoorIngredient) -> Unit)? = null,
+    headersClickable: Boolean = true,
 
     factor: Double = 1.0,
     loadingState: ErrorLoadingSuccessState = ErrorLoadingSuccessState.SUCCESS,
@@ -121,7 +122,9 @@ fun IngredientsList(
                     IngredientItem(
                         modifier = itemModifier(ingredient),
                         trailingContent = { itemTrailingContent(ingredient) },
-                        onClick = onItemClick?.let { { it(ingredient) } },
+                        onClick = onItemClick
+                            ?.takeIf { !ingredient.is_header || headersClickable }
+                            ?.let { { it(ingredient) } },
 
                         ingredient = ingredient,
                         servingsFactor = factor,

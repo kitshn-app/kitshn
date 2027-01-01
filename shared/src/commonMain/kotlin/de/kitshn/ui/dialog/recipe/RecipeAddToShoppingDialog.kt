@@ -54,7 +54,10 @@ class RecipeAddToShoppingDialogState(
         selectedIngredients.clear()
 
         ingredients.addAll(recipe.steps.flatMap { it.ingredients })
-        selectedIngredients.addAll(ingredients.filter { it.food?.ignore_shopping != true })
+        // headers are section titles, not shopping entries
+        selectedIngredients.addAll(ingredients.filter {
+            !it.is_header && it.food?.ignore_shopping != true
+        })
 
         this.recipe.value = recipe
         this.servings.value = servings
@@ -126,7 +129,7 @@ fun RecipeAddToShoppingDialog(
                         itemModifier = {
                             Modifier
                                 .alpha(
-                                    if(state.selectedIngredients.contains(it)) {
+                                    if(it.is_header || state.selectedIngredients.contains(it)) {
                                         1f
                                     } else {
                                         0.2f
@@ -140,8 +143,9 @@ fun RecipeAddToShoppingDialog(
                                 state.selectedIngredients.add(it)
                             }
                         },
+                        headersClickable = false,
                         itemTrailingContent = {
-                            Checkbox(
+                            if(!it.is_header) Checkbox(
                                 checked = state.selectedIngredients.contains(it),
                                 onCheckedChange = { value ->
                                     if(value) {
