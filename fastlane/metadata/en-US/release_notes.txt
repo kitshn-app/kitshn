@@ -1,18 +1,18 @@
 New
-- Errors now show up in one consistent place with Tandoor's own explanation, and you can select and copy them
-- Shop later / shop now: postpone shopping list entries and they come back on their own
+- Reworked social media import: reads the full post (including the author's comments on Instagram), supports TikTok, YouTube, Facebook, Threads and Pinterest, and always lets you review and edit the prompt before the AI runs
+- Add to shopping list and add to meal plan are now right in the recipe toolbar, edit and delete moved to the menu
 
 Fixed
-- No more crash on launch when sync runs into conflicting local data
-- Going offline or a server error no longer crashes the app on several screens
-- Adding a meal plan's recipe to the shopping list works again
-- Creating a new recipe after saving one no longer overwrites the saved recipe
-- Shopping list entries deleted on the server no longer block syncing, so adding single items works again
-- Recipes shared from servers on a non-default port open correctly
-- Unit and food dropdowns behave better and no longer steal focus
-- Social media import is more reliable and lets you edit the recipe name
-- Tapping anywhere on a row or chip in ingredient dialogs and meal plan cards works
-- The back gesture uses the right animations
-- Unchecked Tandoor versions show as "Compatibility unknown"
-- mTLS client certificates work, including on servers with an untrusted certificate
-- Meal plan day labels are no longer off by one west of UTC
+- Share links to recipes from another space on your own server open again
+- Ingredient headers are shown as section titles
+- "Add to shopping" no longer offers ingredient headers
+- The ingredient overview no longer merges ingredients across section headers
+- Adding shopping items with a new food no longer hangs after foods were created offline
+- Home screen sections no longer use keywords from a previously used server
+- Favorites show up in the Books tab when it's the only recipe book
+- Cooking mode text is no longer oversized, and headings scale with it
+- More space between paragraphs in step instructions
+- Server addresses with umlauts in the domain work without typing punycode
+- The double-tap setting now says it only applies to the shopping list
+- The Swedish translation is now included
+- kitshn asks for local network access and checks the server again right after you allow it

@@ -1,0 +1,16 @@
+New
+- Reworked social media import, more platforms
+- Shopping & meal plan in the recipe toolbar
+
+Fixed
+- Share links from other spaces on your server
+- Ingredient headers as section titles
+- No headers in "Add to shopping"
+- Overview keeps headers apart
+- No hang with offline-created foods
+- Home keywords from the right server
+- Favorites shown if it's the only book
+- Smaller cooking mode text
+- More spacing in step text
+- Server URLs with umlauts
+- Swedish translation included
