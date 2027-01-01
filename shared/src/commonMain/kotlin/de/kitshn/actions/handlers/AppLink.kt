@@ -19,8 +19,11 @@ sealed interface AppLink {
         val shareToken: String?
     ) : AppLink
 
-    /** Recipe on the user's own Tandoor server. */
-    data class Recipe(val recipeId: String) : AppLink
+    /**
+     * Recipe on the user's own Tandoor server. [shareToken] is set for share links: the recipe may
+     * be in another space the user can't see, then it's opened via the token (see handleAppLink).
+     */
+    data class Recipe(val recipeId: String, val shareToken: String? = null) : AppLink
 
     /** Link to a Tandoor server the user isn't signed in to and that isn't a share link. */
     data object InaccessibleInstance : AppLink
@@ -35,7 +38,7 @@ sealed interface AppLink {
  * - legacy: `/view/recipe/{id}/` and shared `/view/recipe/{id}/{token}`
  *
  * @param ownInstanceUrl the signed-in Tandoor server, if any. Links to the same
- * host and port are treated as the user's own recipes.
+ * host and port are treated as the user's own recipes (share links keep their token).
  */
 fun parseAppLink(
     data: String,
@@ -82,13 +85,13 @@ fun parseAppLink(
         return AppLink.InaccessibleInstance
     }
 
-    // legacy: /view/recipe/{id}/
+    // legacy: /view/recipe/{id}/ and shared /view/recipe/{id}/{token}
     if((linkArgs.size == 3 || linkArgs.size == 4) && linkArgs[0] == "view" && linkArgs[1] == "recipe")
-        return AppLink.Recipe(linkArgs[2])
+        return AppLink.Recipe(linkArgs[2], linkArgs.getOrNull(3)?.takeIf { it.isNotBlank() })
 
-    // v2: /recipe/{id}/
+    // v2: /recipe/{id}/ and shared /recipe/{id}/?share={token}
     if((linkArgs.size == 2 || linkArgs.size == 3) && linkArgs[0] == "recipe")
-        return AppLink.Recipe(linkArgs[1])
+        return AppLink.Recipe(linkArgs[1], linkUri.getQueryParameter("share")?.takeIf { it.isNotBlank() })
 
     return null
 }

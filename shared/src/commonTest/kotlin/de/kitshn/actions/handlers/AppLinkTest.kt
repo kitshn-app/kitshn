@@ -72,9 +72,14 @@ class AppLinkTest {
     fun ownRecipe() {
         assertEquals(Recipe("5"), parse("kitshn://https://recipes.example.com/recipe/5/"))
         assertEquals(Recipe("5"), parse("kitshn://https://recipes.example.com/view/recipe/5/"))
-        // a share link to the own server opens the normal recipe view
-        assertEquals(Recipe("5"), parse("kitshn://https://recipes.example.com/recipe/5/?share=abc"))
-        assertEquals(Recipe("5"), parse("kitshn://https://recipes.example.com/view/recipe/5/abc"))
+    }
+
+    @Test
+    fun ownServerShareLinkKeepsToken() {
+        // the recipe may be in another space of the same server, then only the token works (#463)
+        assertEquals(Recipe("5", "abc"), parse("kitshn://https://recipes.example.com/recipe/5/?share=abc"))
+        assertEquals(Recipe("5", "abc"), parse("kitshn://https://recipes.example.com/view/recipe/5/abc"))
+        assertEquals(Recipe("5"), parse("kitshn://https://recipes.example.com/recipe/5/?share="))
     }
 
     @Test
