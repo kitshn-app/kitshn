@@ -1,10 +1,8 @@
 package de.kitshn.ui.component.model.recipe.step
 
-import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.PaddingValues
-import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
@@ -25,7 +23,6 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.blur
-import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.RectangleShape
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.platform.LocalUriHandler
@@ -35,7 +32,7 @@ import coil3.compose.AsyncImage
 import coil3.compose.AsyncImagePainter
 import de.kitshn.api.tandoor.model.TandoorStep
 import de.kitshn.api.tandoor.model.recipe.TandoorRecipe
-import de.kitshn.ui.dialog.AdaptiveFullscreenDialog
+import de.kitshn.ui.dialog.ImageViewerDialog
 import de.kitshn.ui.modifier.loadingPlaceHolder
 import de.kitshn.ui.state.translateState
 import kitshn.shared.generated.resources.Res
@@ -153,49 +150,23 @@ private fun ImageDialog(
     onDismiss: () -> Unit,
     step: TandoorStep
 ) {
-    var imageLoadingState by remember {
-        mutableStateOf<AsyncImagePainter.State>(
-            AsyncImagePainter.State.Loading(
-                null
-            )
-        )
-    }
-
-    AdaptiveFullscreenDialog(
-        onDismiss = {
-            onDismiss()
-        },
-        title = {
-            Text(step.file!!.name)
-        },
+    ImageViewerDialog(
+        model = step.loadFilePreview(),
+        contentDescription = step.name,
+        title = step.file!!.name,
         topAppBarActions = {
             val uriHandler = LocalUriHandler.current
 
             IconButton(
                 onClick = {
-                    uriHandler.openUri(step.file!!.file_download)
+                    uriHandler.openUri(step.file.file_download)
                 }
             ) {
                 Icon(Icons.Rounded.Download, stringResource(Res.string.action_download))
             }
-        }
-    ) { _, _, _ ->
-        AsyncImage(
-            model = step.loadFilePreview(),
-            onState = {
-                imageLoadingState = it
-            },
-            contentDescription = step.name,
-            contentScale = ContentScale.Fit,
-            modifier = Modifier
-                .loadingPlaceHolder(
-                    loadingState = imageLoadingState.translateState(),
-                    shape = RectangleShape
-                )
-                .fillMaxSize()
-                .background(Color.Black)
-        )
-    }
+        },
+        onDismiss = onDismiss
+    )
 }
 
 @Composable

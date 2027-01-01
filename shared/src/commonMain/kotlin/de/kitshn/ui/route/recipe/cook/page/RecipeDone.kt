@@ -2,6 +2,7 @@ package de.kitshn.ui.route.recipe.cook.page
 
 import androidx.compose.animation.AnimatedContent
 import androidx.compose.foundation.background
+import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -38,6 +39,7 @@ import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberCoroutineScope
+import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -55,6 +57,7 @@ import de.kitshn.api.tandoor.TandoorRequestStateState
 import de.kitshn.api.tandoor.model.recipe.TandoorRecipe
 import de.kitshn.api.tandoor.rememberTandoorRequestState
 import de.kitshn.ui.component.input.StarRatingSelectionInput
+import de.kitshn.ui.dialog.ImageViewerDialog
 import de.kitshn.ui.handleTandoorRequestState
 import de.kitshn.ui.layout.ResponsiveSideBySideLayout
 import de.kitshn.ui.theme.Typography
@@ -84,6 +87,10 @@ fun RouteRecipeCookPageDone(
     var commentValue by remember { mutableStateOf("") }
 
     var openCommentBottomSheet by remember { mutableStateOf(false) }
+
+    val recipeImageRequest = recipe.loadThumbnail()
+    val hasRecipeImage = !recipe.image.isNullOrBlank() && recipeImageRequest != null
+    var showImageDialog by rememberSaveable(recipe.id) { mutableStateOf(false) }
 
     fun sendRating() {
         coroutineScope.launch {
@@ -126,13 +133,16 @@ fun RouteRecipeCookPageDone(
                     verticalArrangement = Arrangement.Center
                 ) {
                     AsyncImage(
-                        model = recipe.loadThumbnail(),
+                        model = recipeImageRequest,
                         contentDescription = recipe.name,
                         contentScale = ContentScale.Crop,
                         modifier = Modifier
                             .fillMaxWidth()
                             .height(180.dp)
                             .clip(RoundedCornerShape(24.dp))
+                            .clickable(enabled = hasRecipeImage) {
+                                showImageDialog = true
+                            }
                     )
 
                     Text(
@@ -285,5 +295,14 @@ fun RouteRecipeCookPageDone(
         LaunchedEffect(Unit) {
             focusRequester.requestFocus()
         }
+    }
+
+    if (showImageDialog && hasRecipeImage) {
+        ImageViewerDialog(
+            model = recipeImageRequest,
+            contentDescription = recipe.name,
+            title = recipe.name,
+            onDismiss = { showImageDialog = false }
+        )
     }
 }
