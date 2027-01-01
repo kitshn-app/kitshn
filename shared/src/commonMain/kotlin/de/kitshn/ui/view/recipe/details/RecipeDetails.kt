@@ -331,55 +331,8 @@ fun ViewRecipeDetails(
 
         sortedStepsList.addAll(recipe.sortSteps())
 
-        sortedStepsList.forEach {
-            sortedIngredientsList.addAll(it.ingredients)
-
-            // merge ingredients if they have equal food, unit and note
-            it.ingredients.forEachIndexed { index, ingredient ->
-                val duplicateIngredientIndex =
-                    sortedAndMergedIngredientsList.indexOfFirst { duplIngredient ->
-                        if(duplIngredient.is_header) return@indexOfFirst false
-                        if(duplIngredient.no_amount) return@indexOfFirst false
-                        if(ingredient.food?.id != duplIngredient.food?.id) return@indexOfFirst false
-                        if(ingredient.unit?.id != duplIngredient.unit?.id) return@indexOfFirst false
-                        if(ingredient.note != duplIngredient.note) return@indexOfFirst false
-                        return@indexOfFirst true
-                    }
-
-                if(duplicateIngredientIndex != -1) {
-                    val shouldMerge = (index..duplicateIngredientIndex).none { index ->
-                        sortedIngredientsList[index].is_header
-                    }
-
-                    if(shouldMerge) {
-                        val duplicateIngredient =
-                            sortedAndMergedIngredientsList[duplicateIngredientIndex]
-
-                        sortedAndMergedIngredientsList.removeAt(duplicateIngredientIndex)
-                        sortedAndMergedIngredientsList.add(
-                            duplicateIngredientIndex,
-                            TandoorIngredient(
-                                id = -1,
-                                food = ingredient.food,
-                                unit = ingredient.unit,
-                                amount = ingredient.amount + duplicateIngredient.amount,
-                                note = ingredient.note,
-                                order = -1,
-                                is_header = ingredient.is_header,
-                                no_amount = ingredient.no_amount,
-                                original_text = "-1"
-                            )
-                        )
-
-                        return@forEachIndexed
-                    }
-                }
-
-                sortedAndMergedIngredientsList.add(ingredient)
-            }
-
-            sortedIngredientsList.addAll(it.ingredients)
-        }
+        sortedStepsList.forEach { sortedIngredientsList.addAll(it.ingredients) }
+        sortedAndMergedIngredientsList.addAll(mergeIngredients(sortedIngredientsList))
 
         val delay = 400 - (Clock.System.now().toEpochMilliseconds() - beginLoading)
         if(delay > 0L) delay(delay)
@@ -994,7 +947,9 @@ fun ViewRecipeDetails(
                         recipe = recipe,
                         step = step,
                         stepIndex = index,
-                        hideIngredients = step.ingredients.size == sortedIngredientsList.size,
+                        // the overview above already lists them, it's only shown for several steps
+                        hideIngredients = recipe?.steps?.size != 1 &&
+                                step.ingredients.size == sortedIngredientsList.size,
                         servingsFactor = servingsFactor,
                         enableTickingOff = true,
                         showFractionalValues = ingredientsShowFractionalValues.value,
