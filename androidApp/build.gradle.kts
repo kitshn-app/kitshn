@@ -2,6 +2,7 @@ plugins {
     alias(libs.plugins.android.application)
     alias(libs.plugins.compose.compiler)
     alias(libs.plugins.compose)
+    alias(libs.plugins.ksp)
 }
 
 val kitshnVersionName: String by rootProject.extra
@@ -12,8 +13,15 @@ val date: String by rootProject.extra
 dependencies {
     implementation(projects.shared)
     implementation(libs.androidx.activityCompose)
+    implementation(libs.androidx.appfunctions)
+    implementation(libs.kotlinx.datetime)
+    ksp(libs.androidx.appfunctions.compiler)
     debugImplementation(libs.ui.tooling)
     coreLibraryDesugaring(libs.desugar.jdk.libs)
+}
+
+ksp {
+    arg("appfunctions:aggregateAppFunctions", "true")
 }
 
 android {
