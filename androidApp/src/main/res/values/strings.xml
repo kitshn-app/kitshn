@@ -1,6 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="app_name">kitshn</string>
+    <string name="app_function_display_description">kitshn recipe search, shopping list, and meal planning</string>
 
     <string name="common_import_recipe">Import recipe</string>
 

@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<AppFunctionAppMetadata xmlns:appfn="http://schemas.android.com/apk/androidx.appfunctions"
+    appfn:description="This app manages recipes, shopping lists, and meal planning.
+    Operational Patterns:
+    - Use 'searchRecipes' to find recipes matching keyword queries and preparation time limits.
+    - Use 'addIngredientsToShoppingList' to append ingredients of a recipe to the shopping list.
+    - Use 'scheduleMeal' to schedule a recipe into the meal plan for a specific date.
+    Constraints:
+    - Call 'searchRecipes' first to obtain valid recipe IDs if not already known."
+    appfn:displayDescription="@string/app_function_display_description" />

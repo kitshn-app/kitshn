@@ -11,6 +11,7 @@ plugins {
     alias(libs.plugins.kotlinx.serialization).apply(false)
     alias(libs.plugins.buildConfig).apply(false)
     alias(libs.plugins.aboutlibraries) apply false
+    alias(libs.plugins.ksp).apply(false)
 }
 
 val prop by extra(Properties().apply {
